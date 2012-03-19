@@ -13,7 +13,7 @@ The foundation document contains UML diagrams specifying relationships between t
 
 _Figure 1. Core Model UML as shown in the Foundation Document Specification Document._
 
-Note the relationship named 'relatedDocument' between DerivedArtifactType and DocumentArtifactType. This specifies that the DerivedArtifactType can have a reference to a DocumentArtifactType. The [coremodel.xsd](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/s-ramp-api/src/main/resources/s-ramp/coremodel.xsd) models this relationship using a Target, where that target is defined as an element with any number of attributes:
+Note the relationship named 'relatedDocument' between DerivedArtifactType and DocumentArtifactType. This specifies that the DerivedArtifactType can have a reference to a DocumentArtifactType. The [coremodel.xsd](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/s-ramp-api/src/main/resources/s-ramp/coremodel.xsd) models this relationship using a Target element, where that target element is defined as a complexType with a String value with any number of attributes:
 
     <xsd:complexType name="target">
         <xsd:simpleContent>
@@ -23,6 +23,9 @@ Note the relationship named 'relatedDocument' between DerivedArtifactType and Do
         </xsd:simpleContent>
     </xsd:complexType>
 
+_Figure 2. Definition of the target element.
+
+the atom-binding document shows a valid XML fragment 
 
 
 
