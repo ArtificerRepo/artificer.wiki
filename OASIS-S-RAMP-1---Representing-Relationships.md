@@ -31,8 +31,8 @@ the atom-binding document shows a valid XML fragment, where 'aaaaaaaa-aaaa-aaaa-
         aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa6b
     </s-ramp:target>
 
-_Figure 3. XML Fragment of a target_
+_Figure 3. XML Fragment of a target._
 
-
+Now we generate java objects from the given xsd and then generate the UML representation of these objects
 
 
