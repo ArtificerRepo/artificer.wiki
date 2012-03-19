@@ -7,6 +7,6 @@ Reference: OASIS JIRA entry [SRAMP-1](http://tools.oasis-open.org/issues/browse/
 The relationships as described in the Foundation Document may or may not be able to be fully represented in schema. The relationships need to be looked in to and evaluated to make sure that all relationships defined in the foundation document and possibly the atom document can be properly described in the XML Schemas. If they can not be properly described then we may need to explore other mechanism to better model these relationships."
 
 # Background
-The foundation document contains UML diagrams specifying relationships between the various artifacts. For example the core model is represented by figure ![core model uml](https://github.com/Governance/s-ramp/blob/oasis-spec-s-ramp-1/simple/images/core-model-original.png)
+The foundation document contains UML diagrams specifying relationships between the various artifacts. For example the core model is represented by figure ![core model uml](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/simple/images/core-model-original.png)
 
-![core model uml](https://github.com/Governance/s-ramp/blob/oasis-spec-s-ramp-1/simple/images/core-model-original.png)
+
