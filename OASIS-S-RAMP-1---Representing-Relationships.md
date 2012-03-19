@@ -50,7 +50,7 @@ The 'target' element in the xml schemas is capable of modelling references to Ar
 
 In order for the xml schemas to express the relationships we propose to add a required  'attributeType' attribute to Target which would contain the type of artifact the value (uuid) is referencing. The attibuteType would be of type 'Enumeration'. The attributeType enumeration would be a list of all possible artifacts that Target is allowed to reference. Furthermore since the different Target relationships only allow a subset of enumerations we'd create different enumerated lists to go with each Target.
 
-Let's try to visualize the above with a simplified core-model, which only contains the Base-, Derived- and Document-Artifact Types, as well as the generic Target element.
+Let's try to visualize the above with a simplified core-model, which only contains the Base-, Derived- and Document-Artifact Types, as well as the generic Target element. Check the The simplified [https://raw.github.com/Governance/s-ramp/oasis-spec-s-ramp-1/simple/src/main/resources/s-ramp/coremodel.original](simplified core model XML Schema) can be found 
 
 
 
