@@ -35,4 +35,6 @@ _Figure 3. XML Fragment of a target._
 
 Now we generate java objects from the given xsd and then generate the UML representation of these objects
 
+![core model generated UML](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/simple/images/core-model-uml-from-xsd.png)
+
 
