@@ -23,9 +23,15 @@ Note the relationship named 'relatedDocument' between DerivedArtifactType and Do
         </xsd:simpleContent>
     </xsd:complexType>
 
-_Figure 2. Definition of the target element.
+_Figure 2. Definition of the target element._
 
-the atom-binding document shows a valid XML fragment 
+the atom-binding document shows a valid XML fragment
+ 
+    <s-ramp:target xlink:href="http://example.org/s-ramp/xsd/XsdDocument/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa6b">
+        aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa6b
+    </s-ramp:target>
+
+_Figure 3. XML Fragment of a target_
 
 
 
