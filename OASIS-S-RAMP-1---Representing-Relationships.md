@@ -7,6 +7,22 @@ Reference: OASIS JIRA entry [SRAMP-1](http://tools.oasis-open.org/issues/browse/
 The relationships as described in the Foundation Document may or may not be able to be fully represented in schema. The relationships need to be looked in to and evaluated to make sure that all relationships defined in the foundation document and possibly the atom document can be properly described in the XML Schemas. If they can not be properly described then we may need to explore other mechanism to better model these relationships."
 
 # Background
-The foundation document contains UML diagrams specifying relationships between the various artifacts. For example the core model is represented by figure ![core model uml](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/simple/images/core-model-original.png)
+The foundation document contains UML diagrams specifying relationships between the various artifacts. For example the core model is represented by figure 1.
+
+![core model uml](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/simple/images/core-model-original.png)
+
+_Figure 1. Core Model UML as shown in the Foundation Document Specification Document._
+
+Note the relationship named 'relatedDocument' between DerivedArtifactType and DocumentArtifactType. This specifies that the DerivedArtifactType can have a reference to a DocumentArtifactType. The [coremodel.xsd](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/s-ramp-api/src/main/resources/s-ramp/coremodel.xsd) models this relationship using a Target, where that target is defined as an element with any number of attributes:
+`
+	<xsd:complexType name="target">
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:string">
+				<xsd:anyAttribute namespace="##any" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+`
+
 
 
