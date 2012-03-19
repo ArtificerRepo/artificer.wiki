@@ -48,14 +48,29 @@ The 'target' element in the xml schemas is capable of modelling references to Ar
 
 # Proposed Solution
 
-In order for the xml schemas to express the relationships we propose to add a required  'attributeType' attribute to Target which would contain the type of artifact the value (uuid) is referencing. The attibuteType would be of type 'Enumeration'. The attributeType enumeration would be a list of all possible artifacts that Target is allowed to reference. Furthermore since the different Target relationships only allow a subset of enumerations we'd create different enumerated lists to go with each Target.
+In order for the xml schemas to express the relationships we propose to add a required  'artifactType' attribute to Target which would contain the type of artifact the value (uuid) is referencing. The artifactType would be of type 'Enumeration'. The artifactType enumeration would be a list of all possible artifacts that Target is allowed to reference. Furthermore since the different Target relationships only allow a subset of enumerations we'd create different enumerated lists to go with each Target.
 
+## Simplified core model
 Let's try to visualize the above with a simplified core-model, which only contains the Base-, Derived- and Document-Artifact Types, as well as the generic Target element. Check the The simplified [simplified core model XML Schema](https://raw.github.com/Governance/s-ramp/oasis-spec-s-ramp-1/simple/src/main/resources/s-ramp/coremodel.original) on the [oasis-spec-s-ramp-1 branch](https://github.com/Governance/s-ramp/tree/oasis-spec-s-ramp-1). When we generate the Java objects and the UML from those objects we get the schematic show in Figure 5.
 
 ![simple core model uml](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/simple/images/simple-core-model-uml.png)
-
 _Figure 5. UML diagram of the simplified core model._
 
+## Simplified core model with artifactType attributes.
+We now enhance the simple coremodel. The XML Schema is called [coremodel.typed](https://raw.github.com/Governance/s-ramp/oasis-spec-s-ramp-1/simple/src/main/resources/s-ramp/coremodel.typed). We add two enumerations:
+
+     <xsd:simpleType name="baseArtifactEnum" >
+        <xsd:restriction base="xsd:string">
+        <xsd:enumeration value="BaseArtifactType" />
+        <xsd:enumeration value="DocumentArtifactType" />
+        <xsd:enumeration value="DerivedArtifactType" />
+    </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:simpleType name="documentArtifactEnum">
+      <xsd:restriction base="s-ramp:baseArtifactEnum">
+        <xsd:enumeration value="DocumentArtifactType" />
+      </xsd:restriction>
+    </xsd:simpleType>
 
 
 
