@@ -33,8 +33,25 @@ the atom-binding document shows a valid XML fragment, where 'aaaaaaaa-aaaa-aaaa-
 
 _Figure 3. XML Fragment of a target._
 
-Now we generate java objects from the given xsd and then generate the UML representation of these objects
+It must be noted that the target objects only specifies the value of the uuid, and the href. This data only captures the UML relationship by convention, and it is by no means an object relation, or typed relation.
+Now we generate Java objects from the given xsd and then generate the UML representation from the Java objects.
 
 ![core model generated UML](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/simple/images/core-model-uml-from-xsd.png)
+
+_Figure 4. Generated UML (based on Java objects which where generated from the core-model.xsd)._
+
+When looking at Figure 4 it is clear that there is a relationship from 'DerivedArtifactType' to 'Target' but as expected the object model does not capture the relation from 'Target' to 'DocumentArtifactType'. 
+
+# Statement of the problem
+
+The 'target' element in the xml schemas is capable of modelling references to ArtifactTypes, but the relation is based on UUID reference only (and an additional href when using atom bind). The xsds themselves do not express the relationships.
+
+# Proposed Solution
+
+In order for the xml schemas to express the relationships we propose to add a required  'attributeType' attribute to Target which would contain the type of artifact the value (uuid) is referencing. The attibuteType would be of type 'Enumeration'. The attributeType enumeration would be a list of all possible artifacts that Target is allowed to reference. Furthermore since the different Target relationships only allow a subset of enumerations we'd create different enumerated lists to go with each Target.
+
+Let's try to visualize the above with a simplified core-model, which only contains the Base-, Derived- and Document-Artifact Types, as well as the generic Target element.
+
+
 
 
