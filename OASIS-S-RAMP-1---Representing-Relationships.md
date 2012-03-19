@@ -25,7 +25,7 @@ Note the relationship named 'relatedDocument' between DerivedArtifactType and Do
 
 _Figure 2. Definition of the target element._
 
-the atom-binding document shows a valid XML fragment
+the atom-binding document shows a valid XML fragment, where 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa6b' is a reference to a uuid value of a XsdDocument in this case. Also it contains one attribute 'href' in the 'xlink' namepace.
  
     <s-ramp:target xlink:href="http://example.org/s-ramp/xsd/XsdDocument/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa6b">
         aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa6b
