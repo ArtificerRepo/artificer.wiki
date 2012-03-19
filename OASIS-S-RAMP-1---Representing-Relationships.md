@@ -8,3 +8,5 @@ The relationships as described in the Foundation Document may or may not be able
 
 # Background
 The foundation document contains UML diagrams specifying relationships between the various artifacts. For example the core model is represented by figure ![core model uml](https://github.com/Governance/s-ramp/blob/oasis-spec-s-ramp-1/simple/images/core-model-original.png)
+
+![core model uml](https://github.com/Governance/s-ramp/blob/oasis-spec-s-ramp-1/simple/images/core-model-original.png)
