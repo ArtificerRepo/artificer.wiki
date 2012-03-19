@@ -15,6 +15,8 @@ _Figure 1. Core Model UML as shown in the Foundation Document Specification Docu
 
 Note the relationship named 'relatedDocument' between DerivedArtifactType and DocumentArtifactType. This specifies that the DerivedArtifactType can have a reference to a DocumentArtifactType. The [coremodel.xsd](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/s-ramp-api/src/main/resources/s-ramp/coremodel.xsd) models this relationship using a Target, where that target is defined as an element with any number of attributes:
 `
+javacode
+javadoc
 	<xsd:complexType name="target">
 		<xsd:simpleContent>
 			<xsd:extension base="xsd:string">
