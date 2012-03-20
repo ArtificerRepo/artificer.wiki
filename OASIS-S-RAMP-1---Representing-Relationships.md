@@ -54,10 +54,11 @@ In order for the xml schemas to express the relationships we propose to add a re
 Let's try to visualize the above with a simplified core-model, which only contains the Base-, Derived- and Document-Artifact Types, as well as the generic Target element. Check the The simplified [simplified core model XML Schema](https://raw.github.com/Governance/s-ramp/oasis-spec-s-ramp-1/simple/src/main/resources/s-ramp/coremodel.original) on the [oasis-spec-s-ramp-1 branch](https://github.com/Governance/s-ramp/tree/oasis-spec-s-ramp-1). When we generate the Java objects and the UML from those objects we get the schematic show in Figure 5.
 
 ![simple core model uml](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/simple/images/simple-core-model-uml.png)
+
 _Figure 5. UML diagram of the simplified core model._
 
 ## Simplified core model with artifactType attributes.
-We now enhance the simple coremodel. The XML Schema is called [coremodel.typed](https://raw.github.com/Governance/s-ramp/oasis-spec-s-ramp-1/simple/src/main/resources/s-ramp/coremodel.typed). We add two enumerations:
+We now enhance the simple coremodel. The XML Schema is called [coremodel.typed](https://raw.github.com/Governance/s-ramp/oasis-spec-s-ramp-1/simple/src/main/resources/s-ramp/coremodel.typed). We add two enumerations; baseArtifactEnum and documentArtifactEnum:
 
      <xsd:simpleType name="baseArtifactEnum" >
         <xsd:restriction base="xsd:string">
@@ -72,5 +73,24 @@ We now enhance the simple coremodel. The XML Schema is called [coremodel.typed](
       </xsd:restriction>
     </xsd:simpleType>
 
+_Figure 7. Two new enumerations; baseArtifactEnum and documentArtifactEnum._
 
+Also we add an attributeType attribute to all ArtifactType definitions and we create a new DocumentArtifactTarget. DocumentArtifactTarget extends Target and is defined in Figure 8.
+
+    <xsd:complexType name="documentArtifactTarget">
+      <xsd:simpleContent>
+         <xsd:extension base="xsd:string" >
+                <xsd:attribute name="artifactType" type="s-ramp:documentArtifactEnum" />
+                <xsd:anyAttribute namespace="##any" />
+         </xsd:extension>
+     </xsd:simpleContent>
+    </xsd:complexType>
+
+_Figure 8. A new documentArtifactTarget which contains an artifactType attribute of type 'documentArtifactEnum'._
+
+When generating the Java objects and the UML from that we get the diagram shown in Figure 9.
+
+![simple core model uml typed](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/simple/images/simple-core-model-uml-typed.png)
+
+_Figure 9. Generated UML using the typed core model version._
 
