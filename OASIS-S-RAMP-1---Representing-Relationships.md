@@ -94,3 +94,12 @@ When generating the Java objects and the UML from that we get the diagram shown 
 
 _Figure 9. Generated UML using the typed core model version._
 
+The UML diagram of Figure 9 now show the relation between DocumentTypeTarget and DocumentArtifact, even better in code where the Enumeration only shows 'DocumentArtifactEnum'
+
+![DocumentArtifactEnum](https://github.com/Governance/s-ramp/raw/oasis-spec-s-ramp-1/simple/images/DocumentArtifactEnum.png)
+
+_Figure 10. DocumentArtifactEnum options._
+
+
+
+ 
