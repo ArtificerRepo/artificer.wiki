@@ -29,7 +29,7 @@ See also : http://tools.ietf.org/html/rfc4287#section-4.1.2
          [MIMEREG], but is not an XML media type [RFC3023], does not 
          begin with "text/", and does not end with "/xml" or "+xml". 
 
-The <entry> required field is on the *response* (not the request), and so as long as the response has them we should be fine.
+The &lt;entry&gt; required field is on the *response* (not the request), and so as long as the response has them we should be fine.
 
 # Recommendation Conclusion
 Nothing to be done.
