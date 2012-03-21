@@ -101,7 +101,7 @@ The UML diagram of Figure 9 now show the relation between DocumentTypeTarget and
 _Figure 10. DocumentArtifactEnum options only lists the DocumentArtifactType._
 
 # Conclusion
-Using the Enumerations and the Typed Target Element seem to create the relationship specified in the UML quite well. It also provides a convenient coding model and it will reduce the ambiguity of the content of the Target element. This change has been applied across the s-ramp xsds. The new schemas are checked into the [oasis-spec-s-ramp-1 branch](https://github.com/Governance/s-ramp/traee/oasis-spec-s-ramp-1/s-ramp-api/src/main/resources/s-ramp).
+Using the Enumerations and the Typed Target Element seem to create the relationship specified in the UML quite well. It also provides a convenient coding model and it will reduce the ambiguity of the content of the Target element. This change has been applied across the s-ramp xsds. The new schemas are checked into the [oasis-spec-s-ramp-1 branch](https://github.com/Governance/s-ramp/tree/oasis-spec-s-ramp-1/s-ramp-api/src/main/resources).
 
 
 
