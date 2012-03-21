@@ -13,15 +13,14 @@ ATOM specs and we should verify that we have not missed any.
 # Background
 See also : http://tools.ietf.org/html/rfc4287#section-4.1.2 
 
-  o atom:entry elements MUST contain exactly one atom:id element 
-  o atom:entry elements MUST contain exactly one atom:title element. 
-  o atom:entry elements MUST contain exactly one atom:updated element. 
-
-  o atom:entry elements MUST contain one or more atom:author elements, 
+  * atom:entry elements MUST contain exactly one atom:id element 
+  * atom:entry elements MUST contain exactly one atom:title element. 
+  * atom:entry elements MUST contain exactly one atom:updated element. 
+  * atom:entry elements MUST contain one or more atom:author elements, 
       unless the atom:entry contains an atom:source element that 
       contains an atom:author element or, in an Atom Feed Document, the 
       atom:feed element contains an atom:author element itself. 
-  o atom:entry elements MUST contain an atom:summary element in either 
+  * atom:entry elements MUST contain an atom:summary element in either 
       of the following cases: 
       * the atom:entry contains an atom:content that has a "src" 
          attribute (and is thus empty). 
