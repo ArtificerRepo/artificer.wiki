@@ -5,4 +5,16 @@ Based on discussion in the March 16, 2011 meeting it was decided that the import
 
 We agreed to raise an issue to have further discussion on this topic and determine if we need to have the XLink attribute or if we should include in the content of the target element the fully qualified URL.
 
-#
+# Background
+A Target element is used to build relations between S-RAMP artifacts. The value field contains a String referencing the UUID value of the target artifact, and the element can have any number of attributes. 
+
+    <xsd:complexType name="target">
+      <xsd:simpleContent>
+        <xsd:extension base="xsd:string">
+          <xsd:anyAttribute namespace="##any" />
+        </xsd:extension>
+      </xsd:simpleContent>
+    </xsd:complexType>
+
+_Figure 1. XSD Fragment showing the current definition of the Target element._
+
