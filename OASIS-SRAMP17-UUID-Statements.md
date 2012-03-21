@@ -31,7 +31,7 @@ See also : http://tools.ietf.org/html/rfc4287#section-4.1.2
 
 The &lt;entry&gt; required field is on the *response* (not the request), and so as long as the response has them we should be fine.
 
-# Recommendation Conclusion
+# Recommendation
 Nothing to be done.
 
 # Conclusion
