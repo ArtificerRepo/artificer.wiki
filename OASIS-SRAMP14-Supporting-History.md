@@ -40,8 +40,8 @@ _Figure 2. Adding modifiedTimestamp and modifiedBy elements to BaseArtifactType.
 I recommend:
 
 1. to keep the current lastModifiedTimestamp and lastModifiedBy attributes, and
-1. that by default these elements are not returned. Only when a certain flag is set on the request the full history should be returned.
+1. to add modifiedTimestamp and modifiedBy element which by default are _not_ returned. Only when a certain flag is set on the request the full history should be returned.
 
 
 # Conclusion
-Don't change the current implementation but add two element references modifiedTimestamp and modifiedBy.
+Don't change the current implementation but add two optional element references modifiedTimestamp and modifiedBy.
