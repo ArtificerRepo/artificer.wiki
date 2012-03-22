@@ -10,6 +10,16 @@ The question is should we change these attributes in the Core Model to their own
 sequence of them in the BaseArtifactType? 
 
 # Background
+Current the model support single attributes for LastModifiedTimestamp and lastModifiedBy. 
+
+    <xsd:complexType abstract="true" name="BaseArtifactType">
+        ...
+        <xsd:attribute name="lastModifiedTimestamp" type="xsd:dateTime" use="required" />
+        <xsd:attribute name="lastModifiedBy" type="xsd:string" use="required" />
+        ...
+    </xsd:complexType>
+_Figure 1. Coremodel XSD Fragment showing the single attributes for lastModifiedTimestamp and lastModifiedBy._
+
 
 
 # Recommendation
