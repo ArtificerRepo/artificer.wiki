@@ -23,7 +23,7 @@ _Figure 1. Coremodel XSD Fragment showing the single attributes for lastModified
 I think it makes sense for the repository to store the full history (modified by whom and when), however the downside is that this list could grow very large.  
 
 # Recommendation
-We recommend to leave the lastModifiedTimestamp and lastModifiedBy attributes but to add two optional Elements modifiedTimestamp and modifiedBy containing the full history. Figure 2 shows the two added element references.
+I recommend to leave the lastModifiedTimestamp and lastModifiedBy attributes but to add two optional Elements modifiedTimestamp and modifiedBy containing the full history. Figure 2 shows the two added element references.
 
     <xsd:complexType abstract="true" name="BaseArtifactType">
         <xsd:sequence>
@@ -37,9 +37,11 @@ We recommend to leave the lastModifiedTimestamp and lastModifiedBy attributes bu
     <xsd:element name="modifiedBy" type="xsd:string" />
 _Figure 2. Adding modifiedTimestamp and modifiedBy elements to BaseArtifactType._
 
-I recommend that
- * by default these elements are not returned. Only when a certain flag is set on the request the full history should be returned, and
- * to keep the current lastModifiedTimestamp and lastModifiedBy attributes.
+I recommend:
+
+1. to keep the current lastModifiedTimestamp and lastModifiedBy attributes, and
+1. that by default these elements are not returned. Only when a certain flag is set on the request the full history should be returned.
+
 
 # Conclusion
 Don't change the current implementation but add two element references modifiedTimestamp and modifiedBy.
