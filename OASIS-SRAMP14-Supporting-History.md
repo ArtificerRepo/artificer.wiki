@@ -44,4 +44,4 @@ I recommend:
 
 
 # Conclusion
-Don't change the current implementation but add two optional element references modifiedTimestamp and modifiedBy.
+Don't change the current implementation but add two optional element references modifiedTimestamp and modifiedBy. Branch [oasis-spec-s-ramp-14](https://github.com/Governance/s-ramp/tree/oasis-spec-s-ramp-14) contains the proposed changes.  
