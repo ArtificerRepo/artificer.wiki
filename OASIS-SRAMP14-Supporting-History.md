@@ -37,9 +37,9 @@ We recommend to leave the lastModifiedTimestamp and lastModifiedBy attributes bu
     <xsd:element name="modifiedBy" type="xsd:string" />
 _Figure 2. Adding modifiedTimestamp and modifiedBy elements to BaseArtifactType._
 
-We recommend that
-1. by default these elements are not returned. Only when a certain flag is set on the request the full history should be returned, and
-1. to keep the current lastModifiedTimestamp and lastModifiedBy attributes.
+I recommend that
+ * by default these elements are not returned. Only when a certain flag is set on the request the full history should be returned, and
+ * to keep the current lastModifiedTimestamp and lastModifiedBy attributes.
 
 # Conclusion
 Don't change the current implementation but add two element references modifiedTimestamp and modifiedBy.
