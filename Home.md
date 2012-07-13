@@ -1,4 +1,3 @@
-
 # Project Overview
 
 The Governance/s-ramp project is an open source implementation of the [S-RAMP specification](https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=s-ramp).
@@ -19,7 +18,7 @@ We also have an automated Jenkins build system on CloudBees.
 If you find a bug, make sure to [report it](https://issues.jboss.org/browse/SRAMP)!
 
 ## Community
-We'd love to have you participate in the JBoss Overlord (Governance) [community](http://www.jboss.org/overlord)!
+We'd love to have you participate in the [JBoss Overlord (Governance) community](http://www.jboss.org/overlord)!
 
 # Other Useful Links
 ### OASIS S-RAMP Specification work
