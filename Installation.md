@@ -9,7 +9,7 @@
 ## Install jBPM-5.3 and JBossAS-7.0.2.Final
 The jBPM-5 installer will give you jBPM-5.3 installed on JBossAS-7.0.2.Final. It is recommended to use this installer. You can download it from [SourceForge](http://sourceforge.net/projects/jbpm/files/jBPM%205/jbpm-5.3.0.Final/jbpm-5.3.0.Final-installer-full.zip/download). After the download completes simply unzip it and open the install.html. This will tell you to issue:
 
-ant install.demo
+    ant install.demo
 
 This will:
 
@@ -20,4 +20,6 @@ This will:
     Install the jBPM Console into JBoss AS
     Install the jBPM Eclipse plugin
     Install the Drools Eclipse plugin
+
+Technically you would not need to have it get you eclipse, but it might come in handy.
 
