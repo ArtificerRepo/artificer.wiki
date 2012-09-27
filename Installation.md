@@ -2,7 +2,7 @@
 
 ## Prerequisites
 * Java JDK 1.6 or newer
-* A servlet engine (i.e Tomcat 6, or [JBossAS 7.1](http://www.jboss.org/jbossas))
+* A servlet engine (i.e Tomcat 6, or [JBossAS 7.x](http://www.jboss.org/jbossas))
 * A BPMN2 compliant Workflow Engine, if you want to run Governance Workflows. The first BPMN2 compliant engine we are using is [jBPM-5](http://www.jboss.org/jbpm), but it should be possible to plug in other Workflow Engines.
 * Apache Ant 1.7+ if you are using jBPM-5.
 
