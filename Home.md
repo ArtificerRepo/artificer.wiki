@@ -22,4 +22,4 @@ We'd love to have you participate in the [JBoss Overlord (Governance) community]
 
 # Other Useful Links
 ### OASIS S-RAMP Specification work
-[S-RAMP-OASIS](wiki/S-RAMP-OASIS)
+[OASIS-S-RAMP](wiki/OASIS-S-RAMP)
