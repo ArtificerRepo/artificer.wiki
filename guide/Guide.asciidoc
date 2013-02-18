@@ -36,14 +36,14 @@ indexterm:[Example index entry]
 
 Chapters can have their own bibliography, glossary and index.
 
-include::Introduction.asciidoc[]
+include::GuideIntroduction.asciidoc[]
 
-include::GettingStarted.asciidoc[]
+include::GuideGettingStarted.asciidoc[]
 
-include::SrampDataStructures.asciidoc[]
+include::GuideSrampDataStructures.asciidoc[]
 
-include::SrampRestAPI.asciidoc[]
+include::GuideSrampRestAPI.asciidoc[]
 
-include::SrampSamples.asciidoc[]
+include::GuideSrampSamples.asciidoc[]
 
-include::Governance.asciidoc[]
+include::GuideGovernance.asciidoc[]
