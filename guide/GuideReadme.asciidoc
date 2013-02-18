@@ -7,5 +7,9 @@ asciidoc Guide.asciidoc
 
 To build a docbook version
 
+asciidoc -a docinfo -b docbook Guide.asciidoc 
+
+This will produce a docbook formatted file called Guide.xml
+
 
 

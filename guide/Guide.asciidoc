@@ -1,7 +1,5 @@
 S-RAMP Guide
 ============
-Kurt Stam Eric Wittmann
-v0.1.1, 2013
 :doctype: book
 
 [dedication]

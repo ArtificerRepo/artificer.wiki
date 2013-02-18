@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN" "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd">
+<?asciidoc-toc?>
+<?asciidoc-numbered?>
+
+<book lang="en">
+<bookinfo>
+    <title>S-RAMP Guide</title>
+    <authorgroup>
+
+    <author>
+    <honorific>Dr</honorific>
+    <firstname>Kurt</firstname>
+    <surname>Stam</surname>
+    <othername role='mi'>T</othername>
+    <affiliation>
+      <shortaffil>Red Hat</shortaffil>
+      <jobtitle>Integration Magician</jobtitle>
+      <orgname>JBoss</orgname>
+
+    </affiliation>
+    </author>
+
+    <author>
+     <honorific>Mr</honorific>
+     <firstname>Eric</firstname>
+     <surname>Wittmann</surname>
+     <affiliation>
+       <shortaffil>Red Hat</shortaffil>
+       <jobtitle>Developer</jobtitle>
+       <orgname>JBoss</orgname>
+       <orgdiv>SOA </orgdiv>
+     </affiliation>
+     </author>
+
+     </authorgroup>
+
+     <copyright>
+     <year>2012-2013</year>
+     </copyright>
+
+     <legalnotice>
+     <simpara>
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+     </simpara>
+     </legalnotice>
+
+     <revhistory>
+     <revision>
+     <revnumber>0.1.1</revnumber>
+     <date>Feb 2013</date>
+     <authorinitials>KS</authorinitials>
+     <revremark>
+       1st Draft
+     </revremark>
+     </revision>
+
+     </revhistory>
+</bookinfo>
+<dedication id="_example_dedication">
+<title>Example Dedication</title>
+<simpara>Optional dedication.</simpara>
+<simpara>This document is an AsciiDoc book skeleton containing briefly
+annotated example elements plus a couple of example index entries and
+footnotes.</simpara>
+<simpara>Books are normally used to generate DocBook markup and the titles of
+the preface, appendix, bibliography, glossary and index sections are
+significant (<emphasis>specialsections</emphasis>).</simpara>
+</dedication>
+<preface id="_example_preface">
+<title>Example Preface</title>
+<simpara>Optional preface.</simpara>
+<section id="_preface_sub_section">
+<title>Preface Sub-section</title>
+<simpara>Preface sub-section body.</simpara>
+</section>
+</preface>
+<chapter id="_the_first_chapter">
+<title>The First Chapter</title>
+<simpara>Chapters can contain sub-sections nested up to three deep.
+<footnote><simpara>An example footnote.</simpara></footnote>
+<indexterm>
+  <primary>Example index entry</primary>
+</indexterm></simpara>
+<simpara>Chapters can have their own bibliography, glossary and index.</simpara>
+</chapter>
+<chapter id="_intro_to_s_ramp">
+<title>Intro to S-RAMP</title>
+<simpara>blah blah</simpara>
+</chapter>
+<chapter id="_getting_started">
+<title>Getting Started</title>
+<section id="_installation">
+<title>Installation</title>
+<itemizedlist><title>Prerequisites</title>
+<listitem>
+<simpara>
+Java JDK 1.6 or newer.
+</simpara>
+</listitem>
+<listitem>
+<simpara>
+A servlet engine (i.e Tomcat 6, or
+  <ulink url="http://www.jboss.org/jbossas">JBossAS 7.x</ulink>)
+</simpara>
+</listitem>
+<listitem>
+<simpara>
+A BPMN2 compliant Workflow Engine, if you want to run Governance
+  Workflows. The first BPMN2 compliant engine we are using is
+  <ulink url="http://www.jboss.org/jbpm">jBPM-5</ulink>, but it should be possible to
+  plug in other Workflow Engines.
+</simpara>
+</listitem>
+<listitem>
+<simpara>
+Apache Ant 1.7+ if you are using jBPM-5.
+</simpara>
+</listitem>
+</itemizedlist>
+<section id="_install_jbpm_5_4_and_jbossas_7_1_1_final">
+<title>Install jBPM-5.4 and JBossAS-7.1.1.Final</title>
+<simpara>The jBPM-5 installer will give you jBPM-5.4 installed on
+JBossAS-7.1.1.Final. It is recommended to use this installer. You
+can download it from
+<ulink url="http://sourceforge.net/projects/jbpm/files/jBPM%205/jbpm-5.4.0.Final/jbpm-5.4.0.Final-installer-full.zip/download">SourceForge</ulink>
+After the download completes simply unzip it and open the
+install.html. This will tell you to issue</simpara>
+<simpara>ant install.demo</simpara>
+<simpara>This will</simpara>
+<simpara>Download JBoss AS
+Download Eclipse
+Install Drools Guvnor into JBoss AS
+Install jBPM Designer into JBoss AS
+Install the jBPM Console into JBoss AS
+Install the jBPM Eclipse plugin
+Install the Drools Eclipse plugin</simpara>
+<simpara>Technically you would not need to
+have it get you eclipse, but it
+might come in handy.</simpara>
+</section>
+</section>
+</chapter>
+<chapter id="_s_ramp_data_structures">
+<title>S-RAMP Data Structures</title>
+</chapter>
+<chapter id="_s_ramp_rest_api">
+<title>S-RAMP REST API</title>
+</chapter>
+<chapter id="_s_ramp_samples">
+<title>S-RAMP Samples</title>
+</chapter>
+<chapter id="_governance">
+<title>Governance</title>
+</chapter>
+</book>
