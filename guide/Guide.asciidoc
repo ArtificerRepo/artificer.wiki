@@ -1,0 +1,49 @@
+S-RAMP Guide
+============
+Kurt Stam Eric Wittmann
+v0.1.1, 2013
+:doctype: book
+
+[dedication]
+Example Dedication
+------------------
+Optional dedication.
+
+This document is an AsciiDoc book skeleton containing briefly
+annotated example elements plus a couple of example index entries and
+footnotes.
+
+Books are normally used to generate DocBook markup and the titles of
+the preface, appendix, bibliography, glossary and index sections are
+significant ('specialsections').
+
+
+[preface]
+Example Preface
+---------------
+Optional preface.
+
+Preface Sub-section
+~~~~~~~~~~~~~~~~~~~
+Preface sub-section body.
+
+
+The First Chapter
+-----------------
+Chapters can contain sub-sections nested up to three deep.
+footnote:[An example footnote.]
+indexterm:[Example index entry]
+
+Chapters can have their own bibliography, glossary and index.
+
+include::Introduction.asciidoc[]
+
+include::GettingStarted.asciidoc[]
+
+include::SrampDataStructures.asciidoc[]
+
+include::SrampRestAPI.asciidoc[]
+
+include::SrampSamples.asciidoc[]
+
+include::Governance.asciidoc[]

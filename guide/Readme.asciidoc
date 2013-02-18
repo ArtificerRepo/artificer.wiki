@@ -1,0 +1,11 @@
+How to build the S-RAMP Guide
+=============================
+
+To build a quick HTML version
+
+asciidoc Guide.asciidoc
+
+To build a docbook version
+
+
+
