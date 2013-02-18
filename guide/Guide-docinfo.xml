@@ -1,0 +1,60 @@
+    <authorgroup>
+
+    <author>
+    <honorific>Dr</honorific>
+    <firstname>Kurt</firstname>
+    <surname>Stam</surname>
+    <othername role='mi'>T</othername>
+    <affiliation>
+      <shortaffil>Red Hat</shortaffil>
+      <jobtitle>Integration Magician</jobtitle>
+      <orgname>JBoss</orgname>
+
+    </affiliation>
+    </author>
+
+    <author>
+     <honorific>Mr</honorific>
+     <firstname>Eric</firstname>
+     <surname>Wittmann</surname>
+     <affiliation>
+       <shortaffil>Red Hat</shortaffil>
+       <jobtitle>Developer</jobtitle>
+       <orgname>JBoss</orgname>
+       <orgdiv>SOA </orgdiv>
+     </affiliation>
+     </author>
+
+     </authorgroup>
+
+     <copyright>
+     <year>2012-2013</year>
+     </copyright>
+
+     <legalnotice>
+     <simpara>
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+   
+     http://www.apache.org/licenses/LICENSE-2.0
+   
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+     </simpara>
+     </legalnotice>
+
+     <revhistory>
+     <revision>
+     <revnumber>0.1.1</revnumber>
+     <date>Feb 2013</date>
+     <authorinitials>KS</authorinitials>
+     <revremark>
+       1st Draft
+     </revremark>
+     </revision>
+
+     </revhistory>
