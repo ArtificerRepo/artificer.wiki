@@ -9,7 +9,14 @@ To build a docbook version
 
 asciidoc -a docinfo -b docbook Guide.asciidoc 
 
-This will produce a docbook formatted file called Guide.xml
+This will produce a docbook formatted file called Guide.xml. Open the
+file and remove the lang="en" attribute from the book element. Now you
+can run
+
+mvn clean install
+
+and it will build HTML and PDF versions in the target dir.
+
 
 
 
