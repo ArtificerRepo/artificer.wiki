@@ -1,4 +1,4 @@
-.S-RAMP Guide
+.Contents
 * link:GuideIntroduction[Introduction]
 * link:GuideGettingStarted[Getting Started]
 * link:GuideSrampDataStructures[S-RAMP Data Structures]
