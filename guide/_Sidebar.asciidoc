@@ -1,7 +1,7 @@
 .S-RAMP Guide
-link:GuideIntroduction[Introduction]
-link:GuideGettingStarted[Getting Started]
-link:GuideSrampDataStructures[S-RAMP Data Structures]
-link:GuideSrampRestAPI[S-RAMP REST API]
-link:GuideSrampSamples[S-RAMP Samples]
-link:GuideGovernance[Governance]
+* link:GuideIntroduction[Introduction]
+* link:GuideGettingStarted[Getting Started]
+* link:GuideSrampDataStructures[S-RAMP Data Structures]
+* link:GuideSrampRestAPI[S-RAMP REST API]
+* link:GuideSrampSamples[S-RAMP Samples]
+* link:GuideGovernance[Governance]
