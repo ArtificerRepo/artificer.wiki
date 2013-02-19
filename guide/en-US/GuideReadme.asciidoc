@@ -1,20 +1,18 @@
 How to build the S-RAMP Guide
 =============================
 
-To build a quick HTML version
-
+In the en-US/guide directory, to build a quick HTML version
+----
 asciidoc Guide.asciidoc
-
+----
 To build a docbook version
-
+----
 asciidoc -a docinfo -b docbook Guide.asciidoc 
-
-This will produce a docbook formatted file called Guide.xml. Open the
-file and remove the lang="en" attribute from the book element. Now you
-can run
-
+----
+This will produce a docbook formatted file called Guide.xml. Now, in the en-US directory you can run
+----
 mvn clean install
-
+----
 and it will build HTML and PDF versions in the target dir.
 
 
