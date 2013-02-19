@@ -1,7 +1,10 @@
 .Contents
-* link:GuideIntroduction[Introduction]
-* link:GuideGettingStarted[Getting Started]
-* link:GuideSrampDataStructures[S-RAMP Data Structures]
-* link:GuideSrampRestAPI[S-RAMP REST API]
-* link:GuideSrampSamples[S-RAMP Samples]
-* link:GuideGovernance[Governance]
+****
+*Sidebar* Block
+link:GuideIntroduction[Introduction]
+link:GuideGettingStarted[Getting Started]
+link:GuideSrampDataStructures[S-RAMP Data Structures]
+link:GuideSrampRestAPI[S-RAMP REST API]
+link:GuideSrampSamples[S-RAMP Samples]
+link:GuideGovernance[Governance]
+****
