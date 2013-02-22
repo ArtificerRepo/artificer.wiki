@@ -4,7 +4,7 @@ Getting Started
 Prerequisites
 ~~~~~~~~~~~~
 
-The S-RAMP application is written in Java. To get started make sure your system has
+The S-RAMP application is written in Java. To get started make sure your system has the following:
 
 * Java JDK 1.6 or newer
 * Apache Ant 1.7 or newer to use the installer
@@ -14,7 +14,7 @@ Download, Installation and Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The `s-ramp-<version>.zip` (or tar.gz) archive can be downloaded from the http://www.jboss.org/overlord[http://www.jboss.org/overlord]
-website. Grab the latest, extract the archive and run
+website. Grab the latest, extract the archive and run:
 ....
 ant install
 ....
@@ -23,21 +23,20 @@ http://www.jboss.org/modeshape[ModeShape] from sourceforge.
 
 NOTE: This download is slow and can take up to 15 minutes.
 
-The downloads will be stored in the jbpm5 directory, so future installs will be faster. In this same directory
-it will create a `jbpm-installer` directory with jBPM and a subdir containing the application server `jboss-as-7.1.1.Final`.
-The application server has ModeShape and RESTEasy installed as modules. Next run
+The downloads will be stored in the jbpm5 directory, so future installs will be faster. In this same directory it will create a `jbpm-installer` directory with jBPM and a sub-directory containing the application server `jboss-as-7.1.1.Final`.
+The application server has ModeShape and RESTEasy installed as modules. Next run:
 ....
 ant configure
 ....
-which will add some S-RAMP specific services to jBPM, it deploys the `s-ramp-server.war`, the `s-ramp-ui` and the `governance.war` and finally it points jBPM to obtain its workflow data from the S-RAMP repository, rather then BRMS/Drools Guvnor. At this point we want to populate the S-RAMP repository with some initial data, for this the repository needs to be up and running. Go ahead and start the application server by running
+This will add some S-RAMP specific services to jBPM.  It deploys the `s-ramp-server.war`, the `s-ramp-ui.war` and the `governance.war`.  Finally, it points jBPM to obtain its workflow data from the S-RAMP repository, rather than BRMS/Drools-Guvnor. At this point we want to populate the S-RAMP repository with some initial data.  For this the repository needs to be up and running.  Go ahead and start the JBoss application server by running:
 ....
 ant start
 ....
-If your system support the `tail` command, you can run
+If your system support the `tail` command, you can run:
 ....
 ant tail
 ....
-to monitor the startup process. It should be ready when you see
+This will monitor the startup process. It should be ready as soon as you see the following in the application server console output:
 ....
 [exec] 12:00:13,905 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-ui.war"
      [exec] 12:00:13,910 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-server.war"
@@ -49,9 +48,9 @@ to monitor the startup process. It should be ready when you see
      [exec] 12:00:13,931 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "drools-guvnor.war"
      [exec] 12:00:13,933 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "designer.war"
 ....
-TIP: S-RAMP can be configured to use a remote jBPM server, so to cut down on bootup time you can deploy the S-RAMP applications on a dedicated application server. 
+TIP: S-RAMP can be configured to use a remote jBPM server, so to cut down on bootup time you can deploy the S-RAMP applications on a dedicated application server.
 
-Now you can upload the bootstrap data by running
+Now you can upload the bootstrap data by running:
 ....
 ant upload
 ....
