@@ -1,0 +1,12 @@
+The Governance/S-RAMP project is an open source implementation of the https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=s-ramp[S-RAMP specification]. The project is part of the http://www.jboss.org/overlord[JBoss Overlord] umbrella aiming to bring governance to the http://www.jboss.com/resources/soa?intcmp=1004[JBoss SOA Platform] and eventually beyond. The code and documentation are licensed under the http://www.apache.org/licenses/LICENSE-2.0[Apache 2 License]. We'd love for you to participate in the project. Check out our http://community.jboss.org/en/overlord?view=discussions[user] and http://community.jboss.org/en/overlord/dev?view=discussions[developer] forums. If you are ready to look at some code or you just want to file a bug or feature request, then https://github.com/KurtStam/s-ramp#readme[here] is a little explanation on our processes.
+
+.Documentation
+The link:wiki/Guide[S-RAMP Guide] is written is http://www.methods.co.nz/asciidoc/[asciidoc] and is published right in this wiki. The GitHub wiki supports the asciidoc format, and so you can edit the documentation right here and send us a pull request (the github wiki is a git repository by itself), and will merge it into the master.
+
+.Useful links
+* We also have an automated Jenkins build system on CloudBees. 
+
+image:http://www.cloudbees.com/sites/default/files/Button-Built-on-CB-1.png[Built on CloudBees]
+
+* OASIS S-RAMP Specification work
+[OASIS-S-RAMP](wiki/OASIS-S-RAMP)
