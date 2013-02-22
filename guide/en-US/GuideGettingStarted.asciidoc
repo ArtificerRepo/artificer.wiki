@@ -60,11 +60,11 @@ Check your Installation
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 To make sure your installation works you can fire up the http://localhost:8080/s-ramp-ui[s-ramp-ui]. You
-should see the GUI 
+should see the GUI:
 
 image::images/srampui.png[s-ramp-ui]
 
-You can click on `Browse Artifacts` and see a list of files related to S-RAMP default workflows. Alternatively you can fire up the `s-ramp shell` in the `bin` directory of the distribution
+You can click on `Browse Artifacts` and see a list of files related to the S-RAMP default workflows. Alternatively you can fire up the `s-ramp shell` in the `bin` directory of the distribution:
 ....
 ./s-ramp.sh
 **********************************************************************
@@ -82,7 +82,7 @@ s-ramp>
 ....
 To connect the shell to the server type `connect` and hit the tab key. It should auto-complete
 to say `s-ramp:connect http://localhost:8080/s-ramp-server` and when hitting the return key
-the cursor should go from red to green. To browse the artifacts in the repository run the query
+the cursor should go from red to green. To browse the artifacts in the repository run the following query:
 ....
 s-ramp> s-ramp:query /s-ramp
 Querying the S-RAMP repository:
