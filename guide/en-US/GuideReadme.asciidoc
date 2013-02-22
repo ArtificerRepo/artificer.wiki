@@ -14,3 +14,10 @@ This will produce a docbook formatted file called Guide.xml. Now, go back up in 
 mvn clean install
 ----
 and it will build HTML and PDF versions in the target/docbook/publish/en-US directory.
+
+FAQ
+~~~
+
+* _How do I add an image?_ Images can not be uploaded through the github UI. Instead you need to add them to the `images` directory in the root of the s-ramp.wiki repo and then push it up to github. You can then reference your image on the page using `image::images/<myimage>.ext`. 
+NOTE: Make sure to add an empty line before and after this image reference.
+* _How do I add a chapter to the book in docbook?_
