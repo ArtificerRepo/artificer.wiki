@@ -53,3 +53,10 @@ to monitor the startup process. It should be ready when you see
 ....
 TIP: S-RAMP can be configured to use a remote jBPM server, so to cut down on bootup time you can deploy the S-RAMP applications on a dedicated application server. 
 
+Now we can upload the bootstrap data by running
+....
+ant upload
+....
+This completes the installation process.
+
+
