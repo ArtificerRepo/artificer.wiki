@@ -8,6 +8,7 @@ Prerequisites
 ^^^^^^^^^^^^^
 
 The S-RAMP application is written in Java. To get started make sure your system has
+
 * Java JDK 1.6 or newer
 * Apache Ant 1.7 or newer to use the installer
 * Maven 3.0.3 or newer to build and run the examples
