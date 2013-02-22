@@ -1,11 +1,8 @@
 Getting Started
 ---------------
 
-Installation
-~~~~~~~~~~~~
-
 Prerequisites
-^^^^^^^^^^^^^
+~~~~~~~~~~~~
 
 The S-RAMP application is written in Java. To get started make sure your system has
 
@@ -13,8 +10,8 @@ The S-RAMP application is written in Java. To get started make sure your system 
 * Apache Ant 1.7 or newer to use the installer
 * Maven 3.0.3 or newer to build and run the examples
 
-Download and Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+Download, Installation and Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The `s-ramp-<version>.zip` (or tar.gz) archive can be downloaded from the http://www.jboss.org/overlord[http://www.jboss.org/overlord]
 website. Grab the latest, extract the archive and run
@@ -61,7 +58,7 @@ ant upload
 This completes the installation process.
 
 Check your Installation
-^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~
 
 To make sure your installation works you can fire up the http://localhost:8080/s-ramp-ui[s-ramp-ui]. You
 should see the GUI 
