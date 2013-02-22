@@ -8,6 +8,7 @@ Prerequisites
 ^^^^^^^^^^^^^
 
 The S-RAMP application is written in Java. To get started make sure your system has
+
 * Java JDK 1.6 or newer
 * Apache Ant 1.7 or newer to use the installer
 * Maven 3.0.3 or newer to build and run the examples
@@ -16,10 +17,10 @@ Download and Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The `s-ramp-<version>.zip` (or tar.gz) archive can be downloaded from the http://www.jboss.org/overlord[http://www.jboss.org/overlord]
-website. Extract the archive and run
+website. Grab the latest, extract the archive and run
 ....
 ant install
-...
+....
 The first thing this does is to download http://www.jboss.org/jbpm[jBPM], http://www.jboss.org/resteasy[RESTEasy] and 
 http://www.jboss.org/modeshape[ModeShape] from sourceforge. 
 
@@ -31,5 +32,74 @@ The application server has ModeShape and RESTEasy installed as modules. Next run
 ....
 ant configure
 ....
-which will add some S-RAMP specific services to jBPM and it will deploy the `s-ramp-server.war`, the `s-ramp-ui` 
-and the `governance.war`. 
+which will add some S-RAMP specific services to jBPM, it deploys the `s-ramp-server.war`, the `s-ramp-ui` and the `governance.war` and finally it points jBPM to obtain its workflow data from the S-RAMP repository, rather then BRMS/Drools Guvnor. At this point we want to populate the S-RAMP repository with some initial data, for this the repository needs to be up and running. Go ahead and start the application server by running
+....
+ant start
+....
+If your system support the `tail` command, you can run
+....
+ant tail
+....
+to monitor the startup process. It should be ready when you see
+....
+[exec] 12:00:13,905 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-ui.war"
+     [exec] 12:00:13,910 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-server.war"
+     [exec] 12:00:13,915 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-governance.war"
+     [exec] 12:00:13,918 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-human-task-war.war"
+     [exec] 12:00:13,922 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console.war"
+     [exec] 12:00:13,925 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console-server.war"
+     [exec] 12:00:13,928 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-form-builder.war"
+     [exec] 12:00:13,931 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "drools-guvnor.war"
+     [exec] 12:00:13,933 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "designer.war"
+....
+TIP: S-RAMP can be configured to use a remote jBPM server, so to cut down on bootup time you can deploy the S-RAMP applications on a dedicated application server. 
+
+Now you can upload the bootstrap data by running
+....
+ant upload
+....
+This completes the installation process.
+
+Check your Installation
+^^^^^^^^^^^^^^^^^^^^^^^
+
+To make sure your installation works you can fire up the http://localhost:8080/s-ramp-ui[s-ramp-ui]. You
+should see the GUI 
+
+alternatively you can fire up the s-ramp shell in the `bin` directory of the distribution
+....
+./s-ramp.sh
+**********************************************************************
+           _____       ______  ___ ___  ________  
+          /  ___|      | ___ \/ _ \|  \/  | ___ \ 
+          \ `--. ______| |_/ / /_\ \ .  . | |_/ / 
+           `--. \______|    /|  _  | |\/| |  __/  
+          /\__/ /      | |\ \| | | | |  | | |     
+          \____/       \_| \_\_| |_|_|  |_|_|     
+                                                  
+  JBoss S-RAMP Kurt Stam and Eric Wittmann, Licensed under the
+  Apache License, V2.0, Copyright 2012
+**********************************************************************
+s-ramp>
+....
+To connect the shell to the server type `connect` and hit the tab key. It should auto-complete
+to say 's-ramp:connect http://localhost:8080/s-ramp-server` and when hitting the return key
+the cursor should go from red to green. To browse the artifacts in the repository run the query
+....
+s-ramp> s-ramp:query /s-ramp
+Querying the S-RAMP repository:
+	/s-ramp
+Atom Feed (9 entries)
+  Idx                    Type Name
+  ---                    ---- ----
+    1           ImageDocument user-properties.png                     
+    2                Document overlord.demo.CheckDeployment-taskform.flt
+    3         BrmsPkgDocument SRAMPPackage.pkg                        
+    4           ImageDocument overlord.demo.SimpleReleaseProcess-image.png
+    5           ImageDocument run-build-install.png                   
+    6                Document overlord.demo.SimpleReleaseProcess-taskform.flt
+    7           ImageDocument audio-input-microphone-3.png            
+    8            BpmnDocument overlord.demo.SimpleReleaseProcess.bpmn 
+    9            TextDocument HttpClientWorkDefinitions.wid  
+....
+In later chapters will go into more detail, but if this all worked you can be sure that your installation is in good working order.
