@@ -68,9 +68,7 @@ should see the GUI
 
 image::images/srampui.png[s-ramp-ui]
 
-image::images/grouptasks.png[grouptasks]
-
-alternatively you can fire up the s-ramp shell in the `bin` directory of the distribution
+You can click on `Browse Artifacts` and see a list of files related to S-RAMP default workflows. Alternatively you can fire up the `s-ramp shell` in the `bin` directory of the distribution
 ....
 ./s-ramp.sh
 **********************************************************************
