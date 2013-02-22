@@ -1,8 +1,17 @@
 Introduction to S-RAMP
 ----------------------
 
+The S-RAMP Specification
+~~~~~~~~~~~~~~~~~~~~~~~~
+
 S-RAMP stands for SOA Repository Artifact Model and Protocol. https://www.oasis-open.org/committees/s-ramp/charter.php[S-RAMP] is a new specification worked on by the OASIS Technical Committee. 
 [quote, OASIS Charter, https://www.oasis-open.org/committees/s-ramp/charter.php]
 ____
 The SOA Repository Artifact Model and Protocol (S-RAMP) TC defines a common data model for SOA repositories as well as an interaction protocol to facilitate the use of common tooling and sharing of data. The TC will define an ATOM binding which documents the syntax for interaction with a compliant repository for create, read, update, delete and query operations.
 ____
+The first version of the specification (1.0) should be finalized in the first half of 2013. Two of the developers on the project participated in the Technical Committee. 
+
+
+
+High Level Architecture
+~~~~~~~~~~~~~~~~~~~~~~~
