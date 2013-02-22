@@ -4,38 +4,32 @@ Getting Started
 Installation
 ~~~~~~~~~~~~
 
-.Prerequisites
-* Java JDK 1.6 or newer.
-* A servlet engine (i.e Tomcat 6, or
-  http://www.jboss.org/jbossas[JBossAS 7.x])
-* A BPMN2 compliant Workflow Engine, if you want to run Governance
-  Workflows. The first BPMN2 compliant engine we are using is
-  http://www.jboss.org/jbpm[jBPM-5], but it should be possible to
-  plug in other Workflow Engines.
-* Apache Ant 1.7+ if you are using jBPM-5.
+Prerequisites
+^^^^^^^^^^^^^
 
-Install jBPM-5.4 and JBossAS-7.1.1.Final
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The S-RAMP application is written in Java. To get started make sure your system has
+* Java JDK 1.6 or newer
+* Apache Ant 1.7 or newer to use the installer
+* Maven 3.0.3 or newer to build and run the examples
 
-The jBPM-5 installer will give you jBPM-5.4 installed on
-JBossAS-7.1.1.Final. It is recommended to use this installer. You
-can download it from
-http://sourceforge.net/projects/jbpm/files/jBPM%205/jbpm-5.4.0.Final/jbpm-5.4.0.Final-installer-full.zip/download[SourceForge]
-After the download completes simply unzip it and open the
-install.html. This will tell you to issue
+Download and Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ant install.demo
+The `s-ramp-<version>.zip` (or tar.gz) archive can be downloaded from the http://www.jboss.org/overlord[http://www.jboss.org/overlord]
+website. Extract the archive and run
+....
+ant install
+...
+The first thing this does is to download http://www.jboss.org/jbpm[jBPM], http://www.jboss.org/resteasy[RESTEasy] and 
+http://www.jboss.org/modeshape[ModeShape] from sourceforge. 
 
-This will
+NOTE: This download is slow and can take up to 15 minutes.
 
-Download JBoss AS
-Download Eclipse
-Install Drools Guvnor into JBoss AS
-Install jBPM Designer into JBoss AS
-Install the jBPM Console into JBoss AS
-Install the jBPM Eclipse plugin
-Install the Drools Eclipse plugin
-
-Technically you would not need to
-have it get you eclipse, but it
-might come in handy.
+The downloads will be stored in the jbpm5 directory, so future installs will be faster. In this same directory
+it will create a `jbpm-installer` directory with jBPM and a subdir containing the application server `jboss-as-7.1.1.Final`.
+The application server has ModeShape and RESTEasy installed as modules. Next run
+....
+ant configure
+....
+which will add some S-RAMP specific services to jBPM and it will deploy the `s-ramp-server.war`, the `s-ramp-ui` 
+and the `governance.war`. 
