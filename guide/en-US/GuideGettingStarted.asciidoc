@@ -54,10 +54,52 @@ to monitor the startup process. It should be ready when you see
 ....
 TIP: S-RAMP can be configured to use a remote jBPM server, so to cut down on bootup time you can deploy the S-RAMP applications on a dedicated application server. 
 
-Now we can upload the bootstrap data by running
+Now you can upload the bootstrap data by running
 ....
 ant upload
 ....
 This completes the installation process.
 
+Check your Installation
+^^^^^^^^^^^^^^^^^^^^^^^
 
+To make sure your installation works you can fire up the http://localhost:8080/s-ramp-ui[s-ramp-ui]. You
+should see the GUI 
+
+alternatively you can fire up the s-ramp shell in the `bin` directory of the distribution
+....
+./s-ramp.sh
+**********************************************************************
+           _____       ______  ___ ___  ________  
+          /  ___|      | ___ \/ _ \|  \/  | ___ \ 
+          \ `--. ______| |_/ / /_\ \ .  . | |_/ / 
+           `--. \______|    /|  _  | |\/| |  __/  
+          /\__/ /      | |\ \| | | | |  | | |     
+          \____/       \_| \_\_| |_|_|  |_|_|     
+                                                  
+  JBoss S-RAMP Kurt Stam and Eric Wittmann, Licensed under the
+  Apache License, V2.0, Copyright 2012
+**********************************************************************
+s-ramp>
+....
+To connect the shell to the server type `connect` and hit the tab key. It should auto-complete
+to say 's-ramp:connect http://localhost:8080/s-ramp-server` and when hitting the return key
+the cursor should go from red to green. To browse the artifacts in the repository run the query
+....
+s-ramp> s-ramp:query /s-ramp
+Querying the S-RAMP repository:
+	/s-ramp
+Atom Feed (9 entries)
+  Idx                    Type Name
+  ---                    ---- ----
+    1           ImageDocument user-properties.png                     
+    2                Document overlord.demo.CheckDeployment-taskform.flt
+    3         BrmsPkgDocument SRAMPPackage.pkg                        
+    4           ImageDocument overlord.demo.SimpleReleaseProcess-image.png
+    5           ImageDocument run-build-install.png                   
+    6                Document overlord.demo.SimpleReleaseProcess-taskform.flt
+    7           ImageDocument audio-input-microphone-3.png            
+    8            BpmnDocument overlord.demo.SimpleReleaseProcess.bpmn 
+    9            TextDocument HttpClientWorkDefinitions.wid  
+....
+In later chapters will go into more detail, but if this all worked you can be sure that your installation is in good working order.
