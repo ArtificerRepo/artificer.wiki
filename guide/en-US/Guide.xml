@@ -54,14 +54,6 @@
 <dedication id="_example_dedication">
 <title>Example Dedication</title>
 <simpara>Optional dedication.</simpara>
-<informalfigure>
-<mediaobject>
-  <imageobject>
-  <imagedata fileref="images/grouptasks.png"/>
-  </imageobject>
-  <textobject><phrase>grouptasks</phrase></textobject>
-</mediaobject>
-</informalfigure>
 <simpara>This document is an AsciiDoc book skeleton containing briefly
 annotated example elements plus a couple of example index entries and
 footnotes.</simpara>
@@ -94,52 +86,103 @@ significant (<emphasis>specialsections</emphasis>).</simpara>
 <title>Getting Started</title>
 <section id="_installation">
 <title>Installation</title>
-<itemizedlist><title>Prerequisites</title>
+<section id="_prerequisites">
+<title>Prerequisites</title>
+<simpara>The S-RAMP application is written in Java. To get started make sure your system has</simpara>
+<itemizedlist>
 <listitem>
 <simpara>
-Java JDK 1.6 or newer.
+Java JDK 1.6 or newer
 </simpara>
 </listitem>
 <listitem>
 <simpara>
-A servlet engine (i.e Tomcat 6, or
-  <ulink url="http://www.jboss.org/jbossas">JBossAS 7.x</ulink>)
+Apache Ant 1.7 or newer to use the installer
 </simpara>
 </listitem>
 <listitem>
 <simpara>
-A BPMN2 compliant Workflow Engine, if you want to run Governance
-  Workflows. The first BPMN2 compliant engine we are using is
-  <ulink url="http://www.jboss.org/jbpm">jBPM-5</ulink>, but it should be possible to
-  plug in other Workflow Engines.
-</simpara>
-</listitem>
-<listitem>
-<simpara>
-Apache Ant 1.7+ if you are using jBPM-5.
+Maven 3.0.3 or newer to build and run the examples
 </simpara>
 </listitem>
 </itemizedlist>
-<section id="_install_jbpm_5_4_and_jbossas_7_1_1_final">
-<title>Install jBPM-5.4 and JBossAS-7.1.1.Final</title>
-<simpara>The jBPM-5 installer will give you jBPM-5.4 installed on
-JBossAS-7.1.1.Final. It is recommended to use this installer. You
-can download it from
-<ulink url="http://sourceforge.net/projects/jbpm/files/jBPM%205/jbpm-5.4.0.Final/jbpm-5.4.0.Final-installer-full.zip/download">SourceForge</ulink>
-After the download completes simply unzip it and open the
-install.html. This will tell you to issue</simpara>
-<simpara>ant install.demo</simpara>
-<simpara>This will</simpara>
-<simpara>Download JBoss AS
-Download Eclipse
-Install Drools Guvnor into JBoss AS
-Install jBPM Designer into JBoss AS
-Install the jBPM Console into JBoss AS
-Install the jBPM Eclipse plugin
-Install the Drools Eclipse plugin</simpara>
-<simpara>Technically you would not need to
-have it get you eclipse, but it
-might come in handy.</simpara>
+</section>
+<section id="_download_and_configuration">
+<title>Download and Configuration</title>
+<simpara>The <literal>s-ramp-&lt;version&gt;.zip</literal> (or tar.gz) archive can be downloaded from the <ulink url="http://www.jboss.org/overlord">http://www.jboss.org/overlord</ulink>
+website. Grab the latest, extract the archive and run</simpara>
+<literallayout class="monospaced">ant install</literallayout>
+<simpara>The first thing this does is to download <ulink url="http://www.jboss.org/jbpm">jBPM</ulink>, <ulink url="http://www.jboss.org/resteasy">RESTEasy</ulink> and
+<ulink url="http://www.jboss.org/modeshape">ModeShape</ulink> from sourceforge.</simpara>
+<note><simpara>This download is slow and can take up to 15 minutes.</simpara></note>
+<simpara>The downloads will be stored in the jbpm5 directory, so future installs will be faster. In this same directory
+it will create a <literal>jbpm-installer</literal> directory with jBPM and a subdir containing the application server <literal>jboss-as-7.1.1.Final</literal>.
+The application server has ModeShape and RESTEasy installed as modules. Next run</simpara>
+<literallayout class="monospaced">ant configure</literallayout>
+<simpara>which will add some S-RAMP specific services to jBPM, it deploys the <literal>s-ramp-server.war</literal>, the <literal>s-ramp-ui</literal> and the <literal>governance.war</literal> and finally it points jBPM to obtain its workflow data from the S-RAMP repository, rather then BRMS/Drools Guvnor. At this point we want to populate the S-RAMP repository with some initial data, for this the repository needs to be up and running. Go ahead and start the application server by running</simpara>
+<literallayout class="monospaced">ant start</literallayout>
+<simpara>If your system support the <literal>tail</literal> command, you can run</simpara>
+<literallayout class="monospaced">ant tail</literallayout>
+<simpara>to monitor the startup process. It should be ready when you see</simpara>
+<literallayout class="monospaced">[exec] 12:00:13,905 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-ui.war"
+     [exec] 12:00:13,910 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-server.war"
+     [exec] 12:00:13,915 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-governance.war"
+     [exec] 12:00:13,918 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-human-task-war.war"
+     [exec] 12:00:13,922 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console.war"
+     [exec] 12:00:13,925 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console-server.war"
+     [exec] 12:00:13,928 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-form-builder.war"
+     [exec] 12:00:13,931 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "drools-guvnor.war"
+     [exec] 12:00:13,933 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "designer.war"</literallayout>
+<tip><simpara>S-RAMP can be configured to use a remote jBPM server, so to cut down on bootup time you can deploy the S-RAMP applications on a dedicated application server.</simpara></tip>
+<simpara>Now you can upload the bootstrap data by running</simpara>
+<literallayout class="monospaced">ant upload</literallayout>
+<simpara>This completes the installation process.</simpara>
+</section>
+<section id="_check_your_installation">
+<title>Check your Installation</title>
+<simpara>To make sure your installation works you can fire up the <ulink url="http://localhost:8080/s-ramp-ui">s-ramp-ui</ulink>. You
+should see the GUI</simpara>
+<informalfigure>
+<mediaobject>
+  <imageobject>
+  <imagedata fileref="images/srampui.png"/>
+  </imageobject>
+  <textobject><phrase>s-ramp-ui</phrase></textobject>
+</mediaobject>
+</informalfigure>
+<simpara>You can click on <literal>Browse Artifacts</literal> and see a list of files related to S-RAMP default workflows. Alternatively you can fire up the <literal>s-ramp shell</literal> in the <literal>bin</literal> directory of the distribution</simpara>
+<literallayout class="monospaced">./s-ramp.sh
+**********************************************************************
+           _____       ______  ___ ___  ________
+          /  ___|      | ___ \/ _ \|  \/  | ___ \
+          \ `--. ______| |_/ / /_\ \ .  . | |_/ /
+           `--. \______|    /|  _  | |\/| |  __/
+          /\__/ /      | |\ \| | | | |  | | |
+          \____/       \_| \_\_| |_|_|  |_|_|
+
+  JBoss S-RAMP Kurt Stam and Eric Wittmann, Licensed under the
+  Apache License, V2.0, Copyright 2012
+**********************************************************************
+s-ramp&gt;</literallayout>
+<simpara>To connect the shell to the server type <literal>connect</literal> and hit the tab key. It should auto-complete
+to say <literal>s-ramp:connect http://localhost:8080/s-ramp-server</literal> and when hitting the return key
+the cursor should go from red to green. To browse the artifacts in the repository run the query</simpara>
+<literallayout class="monospaced">s-ramp&gt; s-ramp:query /s-ramp
+Querying the S-RAMP repository:
+        /s-ramp
+Atom Feed (9 entries)
+  Idx                    Type Name
+  ---                    ---- ----
+    1           ImageDocument user-properties.png
+    2                Document overlord.demo.CheckDeployment-taskform.flt
+    3         BrmsPkgDocument SRAMPPackage.pkg
+    4           ImageDocument overlord.demo.SimpleReleaseProcess-image.png
+    5           ImageDocument run-build-install.png
+    6                Document overlord.demo.SimpleReleaseProcess-taskform.flt
+    7           ImageDocument audio-input-microphone-3.png
+    8            BpmnDocument overlord.demo.SimpleReleaseProcess.bpmn
+    9            TextDocument HttpClientWorkDefinitions.wid</literallayout>
+<simpara>In later chapters will go into more detail, but if this all worked you can be sure that your installation is in good working order.</simpara>
 </section>
 </section>
 </chapter>
@@ -154,5 +197,13 @@ might come in handy.</simpara>
 </chapter>
 <chapter id="_governance">
 <title>Governance</title>
+<informalfigure>
+<mediaobject>
+  <imageobject>
+  <imagedata fileref="images/grouptasks.png"/>
+  </imageobject>
+  <textobject><phrase>grouptasks</phrase></textobject>
+</mediaobject>
+</informalfigure>
 </chapter>
 </book>
