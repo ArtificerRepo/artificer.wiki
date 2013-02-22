@@ -54,6 +54,14 @@
 <dedication id="_example_dedication">
 <title>Example Dedication</title>
 <simpara>Optional dedication.</simpara>
+<informalfigure>
+<mediaobject>
+  <imageobject>
+  <imagedata fileref="images/grouptasks.png"/>
+  </imageobject>
+  <textobject><phrase>grouptasks</phrase></textobject>
+</mediaobject>
+</informalfigure>
 <simpara>This document is an AsciiDoc book skeleton containing briefly
 annotated example elements plus a couple of example index entries and
 footnotes.</simpara>

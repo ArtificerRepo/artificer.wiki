@@ -70,7 +70,7 @@
                     <sourceDocumentName>Guide.xml</sourceDocumentName>
 		    <sourceDirectory>.</sourceDirectory>
                     <imageResource>
-		        <directory>.</directory>
+		        <directory>../</directory>
                         <includes>
                             <include>images/*</include>
                         </includes>

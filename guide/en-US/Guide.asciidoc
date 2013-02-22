@@ -7,7 +7,7 @@ Example Dedication
 ------------------
 Optional dedication.
 
-image::guide/images/grouptasks.png[grouptasks]
+image::images/grouptasks.png[grouptasks]
 
 This document is an AsciiDoc book skeleton containing briefly
 annotated example elements plus a couple of example index entries and
