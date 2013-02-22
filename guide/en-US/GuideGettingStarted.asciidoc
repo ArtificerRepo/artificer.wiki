@@ -16,10 +16,10 @@ Download and Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The `s-ramp-<version>.zip` (or tar.gz) archive can be downloaded from the http://www.jboss.org/overlord[http://www.jboss.org/overlord]
-website. Extract the archive and run
+website. Grab the latest, extract the archive and run
 ....
 ant install
-...
+....
 The first thing this does is to download http://www.jboss.org/jbpm[jBPM], http://www.jboss.org/resteasy[RESTEasy] and 
 http://www.jboss.org/modeshape[ModeShape] from sourceforge. 
 
@@ -31,5 +31,25 @@ The application server has ModeShape and RESTEasy installed as modules. Next run
 ....
 ant configure
 ....
-which will add some S-RAMP specific services to jBPM and it will deploy the `s-ramp-server.war`, the `s-ramp-ui` 
-and the `governance.war`. 
+which will add some S-RAMP specific services to jBPM, it deploys the `s-ramp-server.war`, the `s-ramp-ui` and the `governance.war` and finally it points jBPM to obtain its workflow data from the S-RAMP repository, rather then BRMS/Drools Guvnor. At this point we want to populate the S-RAMP repository with some initial data, for this the repository needs to be up and running. Go ahead and start the application server by running
+....
+ant start
+....
+If your system support the `tail` command, you can run
+....
+ant tail
+....
+to monitor the startup process. It should be ready when you see
+....
+[exec] 12:00:13,905 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-ui.war"
+     [exec] 12:00:13,910 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-server.war"
+     [exec] 12:00:13,915 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-governance.war"
+     [exec] 12:00:13,918 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-human-task-war.war"
+     [exec] 12:00:13,922 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console.war"
+     [exec] 12:00:13,925 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console-server.war"
+     [exec] 12:00:13,928 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-form-builder.war"
+     [exec] 12:00:13,931 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "drools-guvnor.war"
+     [exec] 12:00:13,933 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "designer.war"
+....
+TIP: S-RAMP can be configured to use a remote jBPM server, so to cut down on bootup time you can deploy the S-RAMP applications on a dedicated application server. 
+
