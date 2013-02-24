@@ -55,13 +55,9 @@
 <title>Dedication</title>
 <simpara>TBD</simpara>
 </dedication>
-<preface id="_example_preface">
-<title>Example Preface</title>
-<simpara>TBD preface.</simpara>
-<section id="_preface_sub_section">
-<title>Preface Sub-section</title>
-<simpara>TBD Preface sub-section body.</simpara>
-</section>
+<preface id="_preface">
+<title>Preface</title>
+<simpara>TBD</simpara>
 </preface>
 <chapter id="_introduction_to_s_ramp">
 <title>Introduction to S-RAMP</title>
