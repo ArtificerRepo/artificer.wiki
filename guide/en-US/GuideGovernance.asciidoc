@@ -1,5 +1,0 @@
-Governance
-----------
-
-
-image::images/grouptasks.png[grouptasks]

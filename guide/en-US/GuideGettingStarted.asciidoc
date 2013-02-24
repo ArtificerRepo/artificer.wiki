@@ -18,13 +18,13 @@ website. Grab the latest, extract the archive and run:
 ....
 ant install
 ....
-The first thing this does is to download http://www.jboss.org/jbpm[jBPM], http://www.jboss.org/resteasy[RESTEasy] and 
+The first thing this does is to indexterm:[download] http://www.jboss.org/jbpm[jBPM], http://www.jboss.org/resteasy[RESTEasy] and 
 http://www.jboss.org/modeshape[ModeShape] from sourceforge. 
 
 NOTE: This download is slow and can take up to 15 minutes.
 
 The downloads will be stored in the jbpm5 directory, so future installs will be faster. In this same directory it will create a `jbpm-installer` directory with jBPM and a sub-directory containing the application server `jboss-as-7.1.1.Final`.
-The application server has ModeShape and RESTEasy installed as modules. Next run:
+The application server has ModeShape and RESTEasy indexterm:[install]ed as modules. Next run:
 ....
 ant configure
 ....
@@ -39,18 +39,18 @@ ant tail
 This will monitor the startup process. It should be ready as soon as you see the following in the application server console output:
 ....
 [exec] 12:00:13,905 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-ui.war"
-     [exec] 12:00:13,910 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-server.war"
-     [exec] 12:00:13,915 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-governance.war"
-     [exec] 12:00:13,918 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-human-task-war.war"
-     [exec] 12:00:13,922 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console.war"
-     [exec] 12:00:13,925 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console-server.war"
-     [exec] 12:00:13,928 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-form-builder.war"
-     [exec] 12:00:13,931 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "drools-guvnor.war"
-     [exec] 12:00:13,933 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "designer.war"
+[exec] 12:00:13,910 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-server.war"
+[exec] 12:00:13,915 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-governance.war"
+[exec] 12:00:13,918 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-human-task-war.war"
+[exec] 12:00:13,922 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console.war"
+[exec] 12:00:13,925 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console-server.war"
+[exec] 12:00:13,928 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-form-builder.war"
+[exec] 12:00:13,931 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "drools-guvnor.war"
+[exec] 12:00:13,933 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "designer.war"
 ....
 TIP: S-RAMP can be configured to use a remote jBPM server, so to cut down on bootup time you can deploy the S-RAMP applications on a dedicated application server.
 
-Now you can upload the bootstrap data by running:
+Now you can upload the indexterm:[bootstrap data] by running:
 ....
 ant upload
 ....
@@ -60,9 +60,11 @@ Check your Installation
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 To make sure your installation works you can fire up the http://localhost:8080/s-ramp-ui[s-ramp-ui]. You
-should see the GUI:
+should see the GUI as shown in <<figure-gs-screenshot-of-the-s-ramp-ui>>:
 
-image::images/srampui.png[s-ramp-ui]
+[[figure-gs-screenshot-of-the-s-ramp-ui]]
+.Welcome screen of the s-ramp-ui.
+image::images/srampui.png[Screenshot of the s-ramp-ui]
 
 You can click on `Browse Artifacts` and see a list of files related to the S-RAMP default workflows. Alternatively you can fire up the `s-ramp shell` in the `bin` directory of the distribution:
 ....
@@ -90,14 +92,14 @@ Querying the S-RAMP repository:
 Atom Feed (9 entries)
   Idx                    Type Name
   ---                    ---- ----
-    1           ImageDocument user-properties.png                     
+    1           ImageDocument user-properties.png
     2                Document overlord.demo.CheckDeployment-taskform.flt
-    3         BrmsPkgDocument SRAMPPackage.pkg                        
+    3         BrmsPkgDocument SRAMPPackage.pkg
     4           ImageDocument overlord.demo.SimpleReleaseProcess-image.png
-    5           ImageDocument run-build-install.png                   
+    5           ImageDocument run-build-install.png
     6                Document overlord.demo.SimpleReleaseProcess-taskform.flt
-    7           ImageDocument audio-input-microphone-3.png            
+    7           ImageDocument audio-input-microphone-3.png
     8            BpmnDocument overlord.demo.SimpleReleaseProcess.bpmn 
-    9            TextDocument HttpClientWorkDefinitions.wid  
+    9            TextDocument HttpClientWorkDefinitions.wid
 ....
 In later chapters will go into more detail, but if this all worked you can be sure that your installation is in good working order.

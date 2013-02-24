@@ -5,7 +5,7 @@ link:GuideGettingStarted[Getting Started] +
 link:GuideSrampDataStructures[S-RAMP Data Structures] +
 link:GuideSrampRestAPI[S-RAMP REST API] +
 link:GuideSrampSamples[S-RAMP Samples] +
-link:GuideGovernance[Governance] +
+link:GuideSOAGovernance[Governance] +
 ****
 
-link:GuideReadme[How to build a docbook version] +
+link:GuideReadme[Readme] +
