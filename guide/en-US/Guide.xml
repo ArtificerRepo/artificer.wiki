@@ -194,6 +194,29 @@ Atom Feed (9 entries)
 </chapter>
 <chapter id="_soa_governance">
 <title>SOA Governance</title>
+<section id="_introduction">
+<title>Introduction</title>
+<simpara>To support SOA Governance management a governance application monitors a S-RAMP
+compliant repository for certain events. These events can then be used to kickoff
+governance workflows.</simpara>
+</section>
+<section id="_concepts">
+<title>Concepts</title>
+<simpara>TBD</simpara>
+</section>
+<section id="_workflow">
+<title>Workflow</title>
+<simpara>Organizations define policies and processes to managing artifacts. These policies
+and processes will be different for each organization. We therefore enlisted the
+help of a BPMN workflow engine. This should give users the needed flexibility to
+implement their specific workflow. We ship a number of best practices workflow
+that users can copy and or modify to their needs.</simpara>
+<section id="_repository_events_using_s_ramp_queries">
+<title>Repository Events using S-RAMP Queries</title>
+<simpara>Events in the repository can be used to kickoff workflows. The governance application
+monitors an S-RAMP compliant repository using S-RAMP queries.</simpara>
+</section>
+</section>
 </chapter>
 <appendix id="_example_appendix">
 <title>Example Appendix</title>
