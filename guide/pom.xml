@@ -4,7 +4,7 @@
 
     <groupId>org.overlord.sramp</groupId>
     <artifactId>sramp-reference-guide</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2-SNAPSHOT</version>
     <packaging>jdocbook</packaging>
     <name>S-RAMP Reference Guide</name>
     <description />
