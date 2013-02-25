@@ -10,6 +10,19 @@
     <packaging>jdocbook</packaging>
     <name>S-RAMP Reference Guide</name>
     <description/>
+
+  <properties>
+    <!-- Distribution URLs -->
+    <jboss.releases.repo.url>https://repository.jboss.org/nexus/service/local/staging/deploy/maven2/</jboss.releases.repo.url>
+    <jboss.snapshots.repo.url>https://repository.jboss.org/nexus/content/repositories/snapshots/</jboss.snapshots.repo.url>
+  </properties>
+
+  <scm>
+    <connection>scm:git:git@github.com:Governance/s-ramp.git</connection>
+    <developerConnection>scm:git:git@github.com:Governance/s-ramp.wiki.git</developerConnection>
+    <url>scm:git:git@github.com:Governance/s-ramp.git</url>
+  </scm>
+
     <repositories>
         <repository>
             <id>jboss</id>
@@ -43,6 +56,19 @@
         </pluginRepository>
         -->
     </pluginRepositories>
+
+  <distributionManagement>
+    <repository>
+      <id>jboss-releases-repository</id>
+      <name>JBoss Releases Repository</name>
+      <url>${jboss.releases.repo.url}</url>
+    </repository>
+    <snapshotRepository>
+      <id>jboss-snapshots-repository</id>
+      <name>JBoss Snapshots Repository</name>
+      <url>${jboss.snapshots.repo.url}</url>
+    </snapshotRepository>
+  </distributionManagement>
 
     <build>
         <plugins>
