@@ -5,10 +5,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.overlord.sramp</groupId>
-    <artifactId>sramp-reference-guide</artifactId>
+    <artifactId>sramp-wiki</artifactId>
     <version>0.1.1-SNAPSHOT</version>
     <packaging>jdocbook</packaging>
-    <name>S-RAMP Reference Guide</name>
+    <name>S-RAMP Wiki</name>
     <description/>
 
   <properties>
@@ -28,33 +28,12 @@
             <id>jboss</id>
             <url>http://repository.jboss.org/nexus/content/groups/public/</url>
         </repository>
-        <!--
-       <repository>
-           <id>repo1.maven.org</id>
-           <url>http://repo1.maven.org/maven2</url>
-       </repository> -->
     </repositories>
     <pluginRepositories>
         <pluginRepository>
             <id>jboss</id>
             <url>http://repository.jboss.org/nexus/content/groups/public/</url>
         </pluginRepository>
-        <!--
-        <pluginRepository>
-            <id>maven2-repository.dev.java.net</id>
-            <url>http://download.java.net/maven/2</url>
-        </pluginRepository>
-        <pluginRepository>
-            <id>plugin repo1.maven.org</id>
-            <url>http://repo1.maven.org/maven2</url>
-        </pluginRepository>
-        <pluginRepository>
-            <id>maven-repository.dev.java.net</id>
-            <name>Java.net Maven 1 Repository (legacy)</name>
-            <url>http://download.java.net/maven/1</url>
-            <layout>legacy</layout>
-        </pluginRepository>
-        -->
     </pluginRepositories>
 
   <distributionManagement>
@@ -69,6 +48,7 @@
       <url>${jboss.snapshots.repo.url}</url>
     </snapshotRepository>
   </distributionManagement>
+
 
     <build>
         <plugins>
@@ -94,9 +74,9 @@
                     <!--minmemory>1024m</minmemory>
                     <maxmemory>1024m</maxmemory -->
                     <sourceDocumentName>Guide.xml</sourceDocumentName>
-		    <sourceDirectory>.</sourceDirectory>
+		    <sourceDirectory>guide</sourceDirectory>
                     <imageResource>
-		        <directory>../</directory>
+		        <directory>.</directory>
                         <includes>
                             <include>images/*</include>
                         </includes>
