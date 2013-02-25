@@ -4,7 +4,7 @@
 
     <groupId>org.overlord.sramp</groupId>
     <artifactId>sramp-wiki</artifactId>
-    <version>0.1.1</version>
+    <version>0.1.2-SNAPSHOT</version>
     <packaging>jdocbook</packaging>
     <name>S-RAMP Wiki</name>
     <description>The documentation for S-RAMP.</description>
