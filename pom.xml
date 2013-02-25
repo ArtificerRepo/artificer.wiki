@@ -4,22 +4,59 @@
 
     <groupId>org.overlord.sramp</groupId>
     <artifactId>sramp-wiki</artifactId>
-    <version>0.1.2-SNAPSHOT</version>
+    <version>0.1.1-SNAPSHOT</version>
     <packaging>jdocbook</packaging>
     <name>S-RAMP Wiki</name>
-    <description />
+    <description>The documentation for S-RAMP.</description>
+    <url>https://github.com/Governance/s-ramp/wiki</url>
+    <inceptionYear>2013</inceptionYear>
 
-  <properties>
-    <!-- Distribution URLs -->
-    <jboss.releases.repo.url>https://repository.jboss.org/nexus/service/local/staging/deploy/maven2/</jboss.releases.repo.url>
-    <jboss.snapshots.repo.url>https://repository.jboss.org/nexus/content/repositories/snapshots/</jboss.snapshots.repo.url>
-  </properties>
+  <organization>
+    <name>JBoss, a division of Red Hat</name>
+    <url>http://www.jboss.org</url>
+  </organization>
 
-  <scm>
-    <connection>scm:git:git@github.com:Governance/s-ramp.git</connection>
-    <developerConnection>scm:git:git@github.com:Governance/s-ramp.wiki.git</developerConnection>
-    <url>scm:git:git@github.com:Governance/s-ramp.git</url>
-  </scm>
+  <licenses>
+    <license>
+      <name>Apache License Version 2.0</name>
+      <url>http://repository.jboss.org/licenses/apache-2.0.txt</url>
+      <!--url>http://www.gnu.org/licenses/lgpl.html</url -->
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+    <properties>
+      <!-- Distribution URLs -->
+      <jboss.releases.repo.url>https://repository.jboss.org/nexus/service/local/staging/deploy/maven2/</jboss.releases.repo.url>
+      <jboss.snapshots.repo.url>https://repository.jboss.org/nexus/content/repositories/snapshots/</jboss.snapshots.repo.url>
+    </properties>
+
+    <scm>
+      <connection>scm:git:git@github.com:Governance/s-ramp.git</connection>
+      <developerConnection>scm:git:git@github.com:Governance/s-ramp.wiki.git</developerConnection>
+      <url>scm:git:git@github.com:Governance/s-ramp.git</url>
+    </scm>
+
+  <developers>
+    <developer>
+      <name>Kurt Stam</name>
+      <id>kstam</id>
+      <email>kstam@jboss.com</email>
+      <organization>JBoss, a division of Red Hat</organization>
+      <roles>
+        <role>Developer</role>
+      </roles>
+    </developer>
+    <developer>
+      <name>Eric Wittmann</name>
+      <id>ewittman</id>
+      <email>eric.wittmann@redhat.com</email>
+      <organization>Red Hat</organization>
+      <roles>
+        <role>Developer</role>
+      </roles>
+    </developer>
+  </developers>
 
     <repositories>
         <repository>
