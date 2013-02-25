@@ -6,14 +6,13 @@ The link:wiki/Guide[S-RAMP Guide] is written is http://www.methods.co.nz/asciido
 
 S-RAMP Data model
 ~~~~~~~~~~~~~~~~~~
-.XMLSpy diagrams
-. http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/coremodel.html[CoreModel] +
-. http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/xsdmodel.html[XsdModel] +
-. http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/wsdlmodel.html[WsdlModel] +
-. http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/serviceimplementationmodel.html[ServiceImplementationModel] +
-. http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/policymodel.html[PolicyModel] +
-. http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/soamodel.html[SoaModel] +
-. http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/soapwsdlmodel.html[SoapWsdlModel] +
+.XMLSpy diagrams: http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/coremodel.html[CoreModel], 
+http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/xsdmodel.html[XsdModel], 
+http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/wsdlmodel.html[WsdlModel],
+http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/serviceimplementationmodel.html[ServiceImplementationModel],
+http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/policymodel.html[PolicyModel],
+http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/soamodel.html[SoaModel],
+http://governance.github.com/s-ramp/spec/s-ramp-v1.0/documentation/soapwsdlmodel.html[SoapWsdlModel].
 
 .Useful links
 * We also have an automated Jenkins build system on CloudBees. 
