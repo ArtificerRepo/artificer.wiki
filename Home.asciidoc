@@ -2,7 +2,7 @@ The Governance/S-RAMP project is an open source implementation of the https://ww
 
 S-RAMP User Guide
 ~~~~~~~~~~~~~~~~~
-The link:wiki/Guide[S-RAMP Guide] is written is http://www.methods.co.nz/asciidoc/[asciidoc] and the source is published right in this wiki. So, you can edit the documentation right on master, see the link:wiki/GuideReadme[Readme] for more detail on this.
+The link:wiki/Guide[S-RAMP Guide] is written is http://www.methods.co.nz/asciidoc/[asciidoc] and the source is published right in this wiki. So, you can edit the documentation right on master, see the link:wiki/GuideReadme[Readme] for more detail on this. The http://powerman.name/doc/asciidoc[Asciidoc cheat-sheet] is a nice place to start learning about Asciidoc itself.
 
 S-RAMP Data model
 ~~~~~~~~~~~~~~~~~~
