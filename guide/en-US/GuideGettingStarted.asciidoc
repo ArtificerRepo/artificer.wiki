@@ -18,7 +18,7 @@ website. Grab the latest, extract the archive and run:
 ....
 ant install
 ....
-The first thing this does is to indexterm:[download] http://www.jboss.org/jbpm[jBPM], http://www.jboss.org/resteasy[RESTEasy] and 
+The first thing this does is to download indexterm:[download] http://www.jboss.org/jbpm[jBPM], http://www.jboss.org/resteasy[RESTEasy] and 
 http://www.jboss.org/modeshape[ModeShape] from sourceforge. 
 
 NOTE: This download is slow and can take up to 15 minutes.
