@@ -71,9 +71,7 @@ To update a property on the artifact use `s-ramp:property set` and hit the `tab`
 s-ramp> s-ramp:property set 
 description       name           version 
 ....
-this shows a list of properties that can be updated.
-....
-To add a description to this artifact use
+this shows a list of properties that can be updated. To add a description to this artifact use
 ....
 s-ramp> s-ramp:property set description "BPMN2 artifact representing the SimpleReleaseProcess"
 Successfully set property description.
