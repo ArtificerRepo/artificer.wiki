@@ -165,3 +165,51 @@ BPMN2 artifact representing the SimpleReleaseProcess
   kurt: stam
 s-ramp>
 ....
+
+Querying the S-RAMP Repository using XPath2 Syntax
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+S-RAMP supports an XPath2 Syntax for querying. For example to obtain all WSDL models in the repository use
+....
+s-ramp> s-ramp:query /s-ramp/wsdl/WsdlDocument
+Querying the S-RAMP repository:
+	/s-ramp/wsdl/WsdlDocument
+Atom Feed (1 entries)
+  Idx                    Type Name
+  ---                    ---- ----
+    1            WsdlDocument OrderService.wsdl                       
+s-ramp> 
+....
+When this WSDL file was uploaded `derived` information was extracted from it and stored a WSDL model. TO see the various data structures it derived simply hit the tab on `s-ramp:query /s-ramp/wsdl`
+....
+s-ramp> s-ramp:query /s-ramp/wsdl/
+Binding                  BindingOperation         BindingOperationFault    BindingOperationInput    BindingOperationOutput   
+Fault                    Message                  Operation                OperationInput           OperationOutput          
+Part                     Port                     PortType                 WsdlDocument             WsdlExtension            
+WsdlService              
+s-ramp> 
+....
+Note that derived data is `read only`, and cannot be updated by the user. 
+
+To obtain all Operations in this WSDL use
+....
+s-ramp:query /s-ramp/wsdl/Operation
+Querying the S-RAMP repository:
+	/s-ramp/wsdl/Operation
+Atom Feed (1 entries)
+  Idx                    Type Name
+  ---                    ---- ----
+    1               Operation submitOrder
+....
+
+You can narrow this query down even more by adding that the name needs to start with `submit`
+....
+s-ramp:query "/s-ramp/wsdl/Operation[xp2:matches(@name, 'submit.*')]"
+Querying the S-RAMP repository:
+	/s-ramp/wsdl/Operation[xp2:matches(@name, 'submit.*')]
+Atom Feed (1 entries)
+  Idx                    Type Name
+  ---                    ---- ----
+    1               Operation submitOrder                             
+s-ramp> 
+....
+don't forget to use the surrounding quotes, and a `.` after submit as required by XPath2.
