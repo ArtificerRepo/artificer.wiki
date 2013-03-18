@@ -19,15 +19,16 @@ In the `bin` directory of the distribution you can find the `s-ramp.sh`. Run thi
 **********************************************************************
 s-ramp>
 ....
+The shell supports auto-completion and keeps a command history for duration of the session.
 
 Connect to S-RAMP server
 ~~~~~~~~~~~~~~~~~~~~~~~~
 To connect the shell to the server type `connect` and hit the tab key. It should auto-complete
 to say `s-ramp:connect http://localhost:8080/s-ramp-server` and when hitting the return key
-the cursor should go from red to green. 
+the cursor should go from red to green. Of course you will need to update the server and port information if your S-RAMP repository runs elsewhere.
 
-Query the S-RAMP repository
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Browsing the S-RAMP repository
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 To browse the artifacts in the repository run the following query:
 ....
 s-ramp> s-ramp:query /s-ramp
@@ -46,4 +47,78 @@ Atom Feed (9 entries)
     8            BpmnDocument overlord.demo.SimpleReleaseProcess.bpmn 
     9            TextDocument HttpClientWorkDefinitions.wid
 ....
+To obtain the metaData of `overlord.demo.SimpleReleaseProcess.bpmn`, which is number 8 in the list issue
+....
+s-ramp> s-ramp:getMetaData feed:8
+Meta Data for: 31b3acbc-cda8-4856-9e34-d3e645283035
+--------------
+  -- Core S-RAMP Info --
+  Type: BpmnDocument
+  Model: ext
+  UUID: 31b3acbc-cda8-4856-9e34-d3e645283035
+  Name: overlord.demo.SimpleReleaseProcess.bpmn
+  Derived: false
+  Created By: <anonymous>
+  Created On: 2013-03-08T14:00:37.036-05:00
+  Modified By: <anonymous>
+  Modified On: 2013-03-18T14:58:46.328-04:00
+s-ramp> 
 
+Updating artifact MetaData
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+....
+To add a description to this artifact use
+....
+s-ramp> s-ramp:property set description "BPMN2 artifact representing the SimpleReleaseProcess"
+Successfully set property description.
+s-ramp> s-ramp:updateMetaData 
+Successfully updated artifact overlord.demo.SimpleReleaseProcess.bpmn.
+....
+To verify issue
+....
+s-ramp> s-ramp:getMetaData feed:8
+Meta Data for: 31b3acbc-cda8-4856-9e34-d3e645283035
+--------------
+  -- Core S-RAMP Info --
+  Type: BpmnDocument
+  Model: ext
+  UUID: 31b3acbc-cda8-4856-9e34-d3e645283035
+  Name: overlord.demo.SimpleReleaseProcess.bpmn
+  Derived: false
+  Created By: <anonymous>
+  Created On: 2013-03-08T14:00:37.036-05:00
+  Modified By: <anonymous>
+  Modified On: 2013-03-18T16:09:56.879-04:00
+  -- Description --
+BPMN2 artifact representing the SimpleReleaseProcess
+....
+and you can see the added description at the bottom of the printout.
+
+To add a custom property called `kurt` with value `stam` you can run
+....
+s-ramp> s-ramp:property set kurt stam
+Successfully set property kurt.
+s-ramp> s-ramp:updateMetaData 
+Successfully updated artifact overlord.demo.SimpleReleaseProcess.bpmn.
+....
+and to verify that the custom property was added issue
+....
+s-ramp> s-ramp:getMetaData feed:8
+Meta Data for: 31b3acbc-cda8-4856-9e34-d3e645283035
+--------------
+  -- Core S-RAMP Info --
+  Type: BpmnDocument
+  Model: ext
+  UUID: 31b3acbc-cda8-4856-9e34-d3e645283035
+  Name: overlord.demo.SimpleReleaseProcess.bpmn
+  Derived: false
+  Created By: <anonymous>
+  Created On: 2013-03-08T14:00:37.036-05:00
+  Modified By: <anonymous>
+  Modified On: 2013-03-18T16:21:16.119-04:00
+  -- Description --
+BPMN2 artifact representing the SimpleReleaseProcess
+  -- Custom Properties --
+  kurt: stam
+s-ramp> 
+....
