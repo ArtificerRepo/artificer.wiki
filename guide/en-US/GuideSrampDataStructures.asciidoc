@@ -207,6 +207,7 @@ Atom Feed (1 entries)
   Idx                    Type Name
   ---                    ---- ----
     1               Operation submitOrder
+s-ramp> 
 ....
 
 You can narrow this query down even more by adding that the name needs to start with `submit`
