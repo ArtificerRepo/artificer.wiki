@@ -21,7 +21,7 @@ s-ramp>
 ....
 The shell supports auto-completion and keeps a command history for duration of the session.
 
-Connect to S-RAMP server
+Connecting to S-RAMP server
 ~~~~~~~~~~~~~~~~~~~~~~~~
 To connect the shell to the server type `connect` and hit the tab key. It should auto-complete
 to say `s-ramp:connect http://localhost:8080/s-ramp-server` and when hitting the return key
@@ -66,6 +66,12 @@ s-ramp>
 
 Updating artifact MetaData
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+To update a property on the artifact use `s-ramp:property set` and hit the `tab` key
+....
+s-ramp> s-ramp:property set 
+description       name           version 
+....
+this shows a list of properties that can be updated.
 ....
 To add a description to this artifact use
 ....
@@ -94,14 +100,14 @@ BPMN2 artifact representing the SimpleReleaseProcess
 ....
 and you can see the added description at the bottom of the printout.
 
-To add a custom property called `kurt` with value `stam` you can run
+To add a `custom property` called `kurt` with value `stam` you can run
 ....
 s-ramp> s-ramp:property set kurt stam
 Successfully set property kurt.
 s-ramp> s-ramp:updateMetaData 
 Successfully updated artifact overlord.demo.SimpleReleaseProcess.bpmn.
 ....
-and to verify that the custom property was added issue
+and to verify that the `custom property` was added issue
 ....
 s-ramp> s-ramp:getMetaData feed:8
 Meta Data for: 31b3acbc-cda8-4856-9e34-d3e645283035
@@ -121,4 +127,41 @@ BPMN2 artifact representing the SimpleReleaseProcess
   -- Custom Properties --
   kurt: stam
 s-ramp> 
+....
+When hitting the `tab` key on `s-ramp:property set` results in
+....
+s-ramp> s-ramp:property set 
+description    kurt           name           version 
+....
+which now had the added `custom property` `kurt`.
+
+To add a `classification` of `deployment-status` to your artifact use
+....
+s-ramp> s-ramp:classification add "http://www.jboss.org/overlord/deployment-status.owl#Dev"
+Successfully added classification 'http://www.jboss.org/overlord/deployment-status.owl#Dev'.
+s-ramp> s-ramp:updateMetaData 
+Successfully updated artifact overlord.demo.SimpleReleaseProcess.bpmn.
+....
+and to verify that it was added
+....
+s-ramp> s-ramp:getMetaData feed:8
+Meta Data for: 31b3acbc-cda8-4856-9e34-d3e645283035
+--------------
+  -- Core S-RAMP Info --
+  Type: BpmnDocument
+  Model: ext
+  UUID: 31b3acbc-cda8-4856-9e34-d3e645283035
+  Name: overlord.demo.SimpleReleaseProcess.bpmn
+  Derived: false
+  Created By: <anonymous>
+  Created On: 2013-03-08T14:00:37.036-05:00
+  Modified By: <anonymous>
+  Modified On: 2013-03-18T16:30:42.641-04:00
+  -- Description --
+BPMN2 artifact representing the SimpleReleaseProcess
+  -- Classifications --
+  Classified By: http://www.jboss.org/overlord/deployment-status.owl#Dev
+  -- Custom Properties --
+  kurt: stam
+s-ramp>
 ....
