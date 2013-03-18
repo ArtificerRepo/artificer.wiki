@@ -168,6 +168,8 @@ s-ramp>
 
 Querying the S-RAMP Repository using XPath2 Syntax
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TBD - reference to generic section on XPath2 query syntax
+
 S-RAMP supports an XPath2 Syntax for querying. For example to obtain all WSDL models in the repository use
 ....
 s-ramp> s-ramp:query /s-ramp/wsdl/WsdlDocument
