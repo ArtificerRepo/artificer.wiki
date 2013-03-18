@@ -1,2 +1,49 @@
 S-RAMP Data Structures
 ----------------------
+
+Using the S-RAMP cmdline tool `s-ramp.sh`
+-----------------------------------------
+In the `bin` directory of the distribution you can find the `s-ramp.sh`. Run this command to fire up the shell
+....
+./s-ramp.sh
+**********************************************************************
+           _____       ______  ___ ___  ________  
+          /  ___|      | ___ \/ _ \|  \/  | ___ \ 
+          \ `--. ______| |_/ / /_\ \ .  . | |_/ / 
+           `--. \______|    /|  _  | |\/| |  __/  
+          /\__/ /      | |\ \| | | | |  | | |     
+          \____/       \_| \_\_| |_|_|  |_|_|     
+                                                  
+  JBoss S-RAMP Kurt Stam and Eric Wittmann, Licensed under the
+  Apache License, V2.0, Copyright 2012
+**********************************************************************
+s-ramp>
+....
+
+Connect to S-RAMP server
+~~~~~~~~~~~~~~~~~~~~~~~~
+To connect the shell to the server type `connect` and hit the tab key. It should auto-complete
+to say `s-ramp:connect http://localhost:8080/s-ramp-server` and when hitting the return key
+the cursor should go from red to green. 
+
+Query the S-RAMP repository
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+To browse the artifacts in the repository run the following query:
+....
+s-ramp> s-ramp:query /s-ramp
+Querying the S-RAMP repository:
+	/s-ramp
+Atom Feed (9 entries)
+  Idx                    Type Name
+  ---                    ---- ----
+    1           ImageDocument user-properties.png
+    2                Document overlord.demo.CheckDeployment-taskform.flt
+    3         BrmsPkgDocument SRAMPPackage.pkg
+    4           ImageDocument overlord.demo.SimpleReleaseProcess-image.png
+    5           ImageDocument run-build-install.png
+    6                Document overlord.demo.SimpleReleaseProcess-taskform.flt
+    7           ImageDocument audio-input-microphone-3.png
+    8            BpmnDocument overlord.demo.SimpleReleaseProcess.bpmn 
+    9            TextDocument HttpClientWorkDefinitions.wid
+....
+
