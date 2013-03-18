@@ -212,4 +212,4 @@ Atom Feed (1 entries)
     1               Operation submitOrder                             
 s-ramp> 
 ....
-don't forget to use the surrounding quotes, and a `.` after submit as required by XPath2.
+don't forget to use the surrounding quotes, and a `.` after `submit` as required by XPath2.
