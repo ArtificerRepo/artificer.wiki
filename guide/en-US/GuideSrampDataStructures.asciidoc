@@ -67,6 +67,9 @@ s-ramp>
 
 Updating artifact MetaData
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Properties
+^^^^^^^^^^
 To update a property on the artifact use `s-ramp:property set` and hit the `tab` key
 ....
 s-ramp> s-ramp:property set 
@@ -99,6 +102,8 @@ BPMN2 artifact representing the SimpleReleaseProcess
 ....
 and you can see the added description at the bottom of the printout.
 
+Custom Properties
+^^^^^^^^^^^^^^^^^
 To add a `custom property` called `kurt` with value `stam` you can run
 ....
 s-ramp> s-ramp:property set kurt stam
@@ -134,6 +139,8 @@ description    kurt           name           version
 ....
 which now had the added `custom property` `kurt`.
 
+Classifications
+^^^^^^^^^^^^^^^
 To add a `classification` of `deployment-status` to your artifact use
 ....
 s-ramp> s-ramp:classification add "http://www.jboss.org/overlord/deployment-status.owl#Dev"
