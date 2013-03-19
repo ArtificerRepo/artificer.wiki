@@ -22,7 +22,7 @@ s-ramp>
 The shell supports auto-completion and keeps a command history for duration of the session.
 
 Connecting to S-RAMP server
-~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 To connect the shell to the server type `connect` and hit the tab key. It should auto-complete
 to say `s-ramp:connect http://localhost:8080/s-ramp-server` and when hitting the return key
 the cursor should go from red to green. Of course you will need to update the server and port information if your S-RAMP repository runs elsewhere.
