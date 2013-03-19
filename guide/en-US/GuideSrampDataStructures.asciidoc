@@ -47,7 +47,7 @@ Atom Feed (9 entries)
     8            BpmnDocument overlord.demo.SimpleReleaseProcess.bpmn 
     9            TextDocument HttpClientWorkDefinitions.wid
 ....
-To obtain the metaData of `overlord.demo.SimpleReleaseProcess.bpmn`, which is number 8 in the list issue
+To obtain the metaData of `overlord.demo.SimpleReleaseProcess.bpmn`, which is number 8 in the list, issue
 ....
 s-ramp> s-ramp:getMetaData feed:8
 Meta Data for: 31b3acbc-cda8-4856-9e34-d3e645283035
