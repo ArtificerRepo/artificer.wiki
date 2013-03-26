@@ -7,7 +7,7 @@ The S-RAMP project is using http://jenkins-ci.org/[Jenkins] on an https://www.op
 
 Jenkins Setup
 ^^^^^^^^^^^^^
-Login to your OpenShift account and under create a new 'Instant App' select Jenkins'. Note that you cannot change your gear size once your gear is created. In our case we ended up a medium gear for the Jenkins gear and a medium gear for the builder node gear. 
+Login to your OpenShift account and under create a new 'https://openshift.redhat.com/app/console/application_types[Instant App]' select Jenkins'. Note that you cannot change your gear size once your gear is created. In our case we ended up a medium gear for the Jenkins gear and a medium gear for the builder node gear. 
 [[figure-os-screenshot-of-openshift]]
 .Create a Jenkins Gear on Openshift.
 image::images/jenkins.png[Screenshot of Jenkins]
