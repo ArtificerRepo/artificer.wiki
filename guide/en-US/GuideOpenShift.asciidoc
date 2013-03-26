@@ -14,7 +14,7 @@ image::images/jenkins.png[Screenshot of Jenkins]
 
 Job Setup
 ^^^^^^^^^
-
+Next navigate to the URL you chose in the previous step to login into the 
 
 A Public S-RAMP instance
 ~~~~~~~~~~~~~~~~~~~~~~~~
