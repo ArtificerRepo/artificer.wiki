@@ -7,5 +7,5 @@ link:GuideSrampRestAPI[S-RAMP REST API] +
 link:GuideSrampSamples[S-RAMP Samples] +
 link:GuideSOAGovernance[SOA Governance] +
 ****
-
+link:GuideOpenShift[OpenShift] +
 link:GuideReadme[Readme] +
