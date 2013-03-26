@@ -1,1 +1,6 @@
+Using Red Hat's OpenShift Cloud
+-------------------------------
 
+Continuous Integration using Jenkins
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The S-RAMP project is using http://jenkins-ci.org/[Jenkins] on an https://www.openshift.com/[OpenShift] Gear for continuous integration (ci). Our Jenkins installation can be found at address http://jenkins-jbossoverlord.rhcloud.com/[http://jenkins-jbossoverlord.rhcloud.com/].
