@@ -1,10 +1,14 @@
 .Contents
 ****
-link:GuideIntroduction[Introduction] +
 link:GuideGettingStarted[Getting Started] +
-link:GuideSrampDataStructures[S-RAMP Data Structures] +
+link:GuideIntroduction[Introduction] +
+link:GuideSrampDataModels[S-RAMP Data Models] +
+link:GuideSrampQueryLanguage[S-RAMP Query Language] +
 link:GuideSrampRestAPI[S-RAMP REST API] +
-link:GuideSrampSamples[S-RAMP Samples] +
+link:GuideOverlordSrampImplementation[Overlord S-RAMP Implementation] +
+link:GuideOverlordSrampRestAPIEndpoints[Overlord S-RAMP REST API Endpoints] +
+link:GuideOverlordSrampBrowser[Overlord S-RAMP Browser] +
+link:GuideOverlordSrampCLI[Overlord S-RAMP Command Line] +
 link:GuideSOAGovernance[SOA Governance] +
 ****
 link:GuideOpenShift[OpenShift] +

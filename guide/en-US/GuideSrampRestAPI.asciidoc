@@ -1,3 +1,76 @@
 S-RAMP REST API
 ---------------
 
+The intent of the S-RAMP specification is to outline a data model and protocol designed to define
+how a repository should store and manipulate artifacts.  The foundation document defines the former,
+while various protocol binding documents define the latter.  Version 1 of the S-RAMP specification
+includes a single, Atom based protocol binding.
+
+This section of the guide describes the highlights of the Atom API.
+
+TIP: For more information on the S-RAMP Atom API, see the S-RAMP Atom Binding document.
+
+
+Overview
+~~~~~~~~
+
+The S-RAMP specification does not dictate the format of the Atom REST endpoints.  Instead, the 
+client is expected to query a service document endpoint and inspect it to find the various relevant
+endpoints.  The specification does present a notional format, but implementations are not required
+to follow it.  This Guide will give examples based on this notional format.  But it bears repeating
+that for any given server implementation, a client should first query the Atom service document
+at the following endpoint:
+
+----
+/s-ramp/servicedocument
+----
+
+The resulting service document will contain a set of workspaces representing the artifact 
+collections supported by the server, along with endpoints indicating how to manipulate them.
+
+However, the Atom Binding document does outline the inputs, outputs, and REST verbs that must be
+used for each of the supported operations.  In general, the Atom API data models are used to wrap
+custom S-RAMP specific XML structures.  Atom Entry documents are used when dealing with individual
+artifacts, while Atom Feed documents are used when dealing with lists of documents.
+
+
+Adding Artifacts
+~~~~~~~~~~~~~~~~
+
+There are two basic types of artifacts from the protocol standpoint:  document style artifacts
+(those artifacts that are based on files/binary content) and logical (direct instantiation) 
+artifacts.  In the case of a document-style artifact, the client must POST the binary content
+to the correct Atom Endpoint.  In the case of a direct artifact (no document content) the client
+must POST an Atom Entry containing an S-RAMP artifact XML entity to the appropriate endpoint.
+The server will respond with an Atom Entry containing the full meta data of the newly created
+artifact (if successful).
+
+
+Updating Artifacts
+~~~~~~~~~~~~~~~~~~
+
+A client can update the meta data (properties, classifiers, relationships) by performing a PUT
+request to the artifact's endpoint.  The artifact's endpoint can be found either by querying
+for the artifact or as part of the returned Atom Entry returned when the artifact was created.
+
+
+Deleting Artifacts
+~~~~~~~~~~~~~~~~~~
+
+Not surprisingly, an artifact can be deleted by a client by performing a DELETE request to the
+artifact's endpoint. 
+
+
+Querying
+~~~~~~~~
+TBD
+
+
+Getting Full Artifact
+~~~~~~~~~~~~~~~~~~~~~
+TBD
+
+
+Batch changes: S-RAMP Archives (Packages)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TBD

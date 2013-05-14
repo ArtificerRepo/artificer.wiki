@@ -1,0 +1,121 @@
+Overlord S-RAMP REST API Endpoints
+----------------------------------
+
+The S-RAMP Atom API protocol binding does not dictate the format of the API endpoints.  Clients
+must request the /servicedocument and then inspect the workspaces found therein.  However,
+the Overlord implementation's endpoints conform to the notional syntax described in the S-RAMP
+specification's foundation document.  The following table lists the endpoints available in the
+Overlord implementation:
+
+[width="100%",options="header"]
+|=============================
+|Endpoint                                    |Name
+|GET /s-ramp/servicedocument                 |<<api-get-service-document,Get Service Document>>
+|POST /s-ramp/\{model}/\{type}               |<<api-publish-artifact,Publish Artifact>>
+|PUT /s-ramp/\{model}/\{type}/\{uuid}        |<<api-update-artifact,Update Artifact>>
+|PUT /s-ramp/\{model}/\{type}/\{uuid}/media  |<<api-update-artifact-content,Update Artifact Content>>
+|GET /s-ramp/\{model}/\{type}/\{uuid}        |<<api-get-artifact,Get Artifact>>
+|GET /s-ramp/\{model}/\{type}/\{uuid}/media  |<<api-get-artifact-content,Get Artifact Content>>
+|DELETE /s-ramp/\{model}/\{type}/\{uuid}     |<<api-delete-artifact,Delete Artifact>>
+|GET /s-ramp/\{model}                        |<<api-get-artifact-feed-by-model,Get Artifact Feed (by model)>>
+|GET /s-ramp/\{model}/\{type}                |<<api-get-artifact-feed-by-type,Get Artifact Feed (by type)>>
+|GET /s-ramp                                 |<<api-query,Query>>
+|POST /s-ramp                                |<<api-query-1,Query>>
+|POST /s-ramp                                |<<api-batch-processing,Batch Processing>>
+|POST /s-ramp/ontology                       |<<api-add-ontology,Add Ontology>>
+|GET /s-ramp/ontology                        |<<api-list-ontologies,List Ontologies>>
+|PUT /s-ramp/ontology/\{uuid}                |<<api-update-ontology,Update Ontology>>
+|GET /s-ramp/ontology/\{uuid}                |<<api-get-ontology,Get Ontology>>
+|DELETE /s-ramp/ontology/\{uuid}             |<<api-delete-ontology,Delete Ontology>>
+|GET /s-ramp/audit/artifact/\{artifactUuid}  |<<api-get-artifact-audit-history,Get Artifact Audit History>>
+|GET /s-ramp/audit/user/\{username}          |<<api-get-user-audit-history,Get User Audit History>>
+|POST /s-ramp/audit/artifact/\{artifactUuid} |<<api-add-artifact-audit-entry,Add Artifact Audit Entry>>
+|GET /s-ramp/audit/artifact/\{artifactUuid}/\{auditEntryUuid} |<<api-get-artifact-audit-entry,Get Artifact Audit Entry>>
+|=============================
+
+API: Get Service Document
++++++++++++++++++++++++++
+Retrieves the service document.
+
+The service document contains a workspace for each of the S-RAMP data models supported by the 
+server.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#                      |#Response#
+|GET           |N/A                            |Atom Service Document
+|=============================
+
+*#Example Response#*
+----
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<app:service xmlns:atom="http://www.w3.org/2005/Atom" xmlns:app="http://www.w3.org/2007/app">
+    <app:workspace>
+        <atom:title>Core Model</atom:title>
+        <app:collection href="http://example.org/s-ramp/core">
+            <atom:title>Core Model Objects</atom:title>
+            <app:accept>application/zip</app:accept>
+            <app:categories fixed="yes">
+                <atom:category label="Document" scheme="urn:x-s-ramp:v1:type" term="Document"/>
+                <atom:category label="XML Document" scheme="urn:x-s-ramp:v1:type" term="XmlDocument"/>
+            </app:categories>
+        </app:collection>
+        <app:collection href="http://example.org/s-ramp/core/Document">
+            <atom:title>Documents</atom:title>
+            <app:accept>application/octet-stream</app:accept>
+            <app:categories fixed="yes">
+                <atom:category label="Document" scheme="urn:x-s-ramp:v1:type" term="Document"/>
+            </app:categories>
+        </app:collection>
+        <app:collection href="http://example.org/s-ramp/core/XmlDocument">
+            <atom:title>XML Documents</atom:title>
+            <app:accept>application/xml</app:accept>
+            <app:categories fixed="yes">
+                <atom:category label="XML Document" scheme="urn:x-s-ramp:v1:type" term="XmlDocument"/>
+            </app:categories>
+        </app:collection>
+    </app:workspace>
+</app:service>
+----
+TIP: The above example only includes the Core data model and thus the service document has a single workspace.  The full service document would have multiple workspaces.
+
+API: Publish Artifact
++++++++++++++++++++++
+API: Update Artifact
+++++++++++++++++++++
+API: Update Artifact Content
+++++++++++++++++++++++++++++
+API: Get Artifact
++++++++++++++++++
+API: Get Artifact Content
++++++++++++++++++++++++++
+API: Delete Artifact
+++++++++++++++++++++
+API: Get Artifact Feed (by model)
++++++++++++++++++++++++++++++++++
+API: Get Artifact Feed (by type)
+++++++++++++++++++++++++++++++++
+API: Query
+++++++++++
+API: Query
+++++++++++
+API: Batch Processing
++++++++++++++++++++++
+API: Add Ontology
++++++++++++++++++
+API: List Ontologies
+++++++++++++++++++++
+API: Update Ontology
+++++++++++++++++++++
+API: Get Ontology
++++++++++++++++++
+API: Delete Ontology
+++++++++++++++++++++
+API: Get Artifact Audit History
++++++++++++++++++++++++++++++++
+API: Get User Audit History
++++++++++++++++++++++++++++
+API: Add Artifact Audit Entry
++++++++++++++++++++++++++++++
+API: Get Artifact Audit Entry
++++++++++++++++++++++++++++++

@@ -1,8 +1,7 @@
-S-RAMP Data Structures
-----------------------
+Overlord S-RAMP Command Line
+----------------------------
+#Using the S-RAMP cmdline tool `s-ramp.sh`#
 
-Using the S-RAMP cmdline tool `s-ramp.sh`
------------------------------------------
 In the `bin` directory of the distribution you can find the `s-ramp.sh`. Run this command to fire up the shell
 ....
 ./s-ramp.sh
@@ -33,7 +32,7 @@ To browse the artifacts in the repository run the following query:
 ....
 s-ramp> s-ramp:query /s-ramp
 Querying the S-RAMP repository:
-	/s-ramp
+    /s-ramp
 Atom Feed (9 entries)
   Idx                    Type Name
   ---                    ---- ----
@@ -180,7 +179,7 @@ S-RAMP supports an XPath2 Syntax for querying. For example to obtain all WSDL mo
 ....
 s-ramp> s-ramp:query /s-ramp/wsdl/WsdlDocument
 Querying the S-RAMP repository:
-	/s-ramp/wsdl/WsdlDocument
+    /s-ramp/wsdl/WsdlDocument
 Atom Feed (1 entries)
   Idx                    Type Name
   ---                    ---- ----
@@ -202,7 +201,7 @@ To obtain all Operations in this WSDL use
 ....
 s-ramp:query /s-ramp/wsdl/Operation
 Querying the S-RAMP repository:
-	/s-ramp/wsdl/Operation
+    /s-ramp/wsdl/Operation
 Atom Feed (1 entries)
   Idx                    Type Name
   ---                    ---- ----
@@ -214,7 +213,7 @@ You can narrow this query down even more by adding that the name needs to start 
 ....
 s-ramp:query "/s-ramp/wsdl/Operation[xp2:matches(@name, 'submit.*')]"
 Querying the S-RAMP repository:
-	/s-ramp/wsdl/Operation[xp2:matches(@name, 'submit.*')]
+    /s-ramp/wsdl/Operation[xp2:matches(@name, 'submit.*')]
 Atom Feed (1 entries)
   Idx                    Type Name
   ---                    ---- ----
