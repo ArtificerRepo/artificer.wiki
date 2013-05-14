@@ -11,7 +11,7 @@ Overlord implementation:
 |=============================
 |Endpoint                                    |Name
 |GET /s-ramp/servicedocument                 |<<api-get-service-document,Get Service Document>>
-|POST /s-ramp/\{model}/\{type}               |<<api-publish-artifact,Publish Artifact>>
+|POST /s-ramp/\{model}/\{type}               |link:#api-publish-artifact[Publish Artifact]
 |PUT /s-ramp/\{model}/\{type}/\{uuid}        |<<api-update-artifact,Update Artifact>>
 |PUT /s-ramp/\{model}/\{type}/\{uuid}/media  |<<api-update-artifact-content,Update Artifact Content>>
 |GET /s-ramp/\{model}/\{type}/\{uuid}        |<<api-get-artifact,Get Artifact>>
