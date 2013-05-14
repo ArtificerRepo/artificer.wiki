@@ -10,29 +10,30 @@ Overlord implementation:
 [width="100%",options="header"]
 |=============================
 |Endpoint                                    |Name
-|GET /s-ramp/servicedocument                 |<<api-get-service-document,Get Service Document>>
-|POST /s-ramp/\{model}/\{type}               |link:#api-publish-artifact[Publish Artifact]
-|PUT /s-ramp/\{model}/\{type}/\{uuid}        |<<api-update-artifact,Update Artifact>>
-|PUT /s-ramp/\{model}/\{type}/\{uuid}/media  |<<api-update-artifact-content,Update Artifact Content>>
-|GET /s-ramp/\{model}/\{type}/\{uuid}        |<<api-get-artifact,Get Artifact>>
-|GET /s-ramp/\{model}/\{type}/\{uuid}/media  |<<api-get-artifact-content,Get Artifact Content>>
-|DELETE /s-ramp/\{model}/\{type}/\{uuid}     |<<api-delete-artifact,Delete Artifact>>
-|GET /s-ramp/\{model}                        |<<api-get-artifact-feed-by-model,Get Artifact Feed (by model)>>
-|GET /s-ramp/\{model}/\{type}                |<<api-get-artifact-feed-by-type,Get Artifact Feed (by type)>>
-|GET /s-ramp                                 |<<api-query,Query>>
-|POST /s-ramp                                |<<api-query-1,Query>>
-|POST /s-ramp                                |<<api-batch-processing,Batch Processing>>
-|POST /s-ramp/ontology                       |<<api-add-ontology,Add Ontology>>
-|GET /s-ramp/ontology                        |<<api-list-ontologies,List Ontologies>>
-|PUT /s-ramp/ontology/\{uuid}                |<<api-update-ontology,Update Ontology>>
-|GET /s-ramp/ontology/\{uuid}                |<<api-get-ontology,Get Ontology>>
-|DELETE /s-ramp/ontology/\{uuid}             |<<api-delete-ontology,Delete Ontology>>
-|GET /s-ramp/audit/artifact/\{artifactUuid}  |<<api-get-artifact-audit-history,Get Artifact Audit History>>
-|GET /s-ramp/audit/user/\{username}          |<<api-get-user-audit-history,Get User Audit History>>
-|POST /s-ramp/audit/artifact/\{artifactUuid} |<<api-add-artifact-audit-entry,Add Artifact Audit Entry>>
-|GET /s-ramp/audit/artifact/\{artifactUuid}/\{auditEntryUuid} |<<api-get-artifact-audit-entry,Get Artifact Audit Entry>>
+|GET /s-ramp/servicedocument                 |xref:api-get-service-document[Get Service Document]
+|POST /s-ramp/\{model}/\{type}               |xref:api-publish-artifact[Publish Artifact]
+|PUT /s-ramp/\{model}/\{type}/\{uuid}        |xref:api-update-artifact[Update Artifact]
+|PUT /s-ramp/\{model}/\{type}/\{uuid}/media  |xref:api-update-artifact-content[Update Artifact Content]
+|GET /s-ramp/\{model}/\{type}/\{uuid}        |xref:api-get-artifact[Get Artifact]
+|GET /s-ramp/\{model}/\{type}/\{uuid}/media  |xref:api-get-artifact-content[Get Artifact Content]
+|DELETE /s-ramp/\{model}/\{type}/\{uuid}     |xref:api-delete-artifact[Delete Artifact]
+|GET /s-ramp/\{model}                        |xref:api-get-artifact-feed-by-model[Get Artifact Feed (by model)]
+|GET /s-ramp/\{model}/\{type}                |xref:api-get-artifact-feed-by-type[Get Artifact Feed (by type)]
+|GET /s-ramp                                 |xref:api-query[Query]
+|POST /s-ramp                                |xref:api-query-1[Query]
+|POST /s-ramp                                |xref:api-batch-processing[Batch Processing]
+|POST /s-ramp/ontology                       |xref:api-add-ontology[Add Ontology]
+|GET /s-ramp/ontology                        |xref:api-list-ontologies[List Ontologies]
+|PUT /s-ramp/ontology/\{uuid}                |xref:api-update-ontology[Update Ontology]
+|GET /s-ramp/ontology/\{uuid}                |xref:api-get-ontology[Get Ontology]
+|DELETE /s-ramp/ontology/\{uuid}             |xref:api-delete-ontology[Delete Ontology]
+|GET /s-ramp/audit/artifact/\{artifactUuid}  |xref:api-get-artifact-audit-history[Get Artifact Audit History]
+|GET /s-ramp/audit/user/\{username}          |xref:api-get-user-audit-history[Get User Audit History]
+|POST /s-ramp/audit/artifact/\{artifactUuid} |xref:api-add-artifact-audit-entry[Add Artifact Audit Entry]
+|GET /s-ramp/audit/artifact/\{artifactUuid}/\{auditEntryUuid} |xref:api-get-artifact-audit-entry[Get Artifact Audit Entry]
 |=============================
 
+[[api-get-service-document]]
 API: Get Service Document
 +++++++++++++++++++++++++
 Retrieves the service document.
@@ -77,45 +78,84 @@ server.
     </app:workspace>
 </app:service>
 ----
-TIP: The above example only includes the Core data model and thus the service document has a single workspace.  The full service document would have multiple workspaces.
+TIP: The above example only includes the Core data model and thus the service document has a single workspace.  The full service document would have multiple workspaces - one for each data model supported by the server.
 
+[[api-publish-artifact]]
 API: Publish Artifact
 +++++++++++++++++++++
+
+[[api-update-artifact]]
 API: Update Artifact
 ++++++++++++++++++++
+
+[[api-update-artifact-content]]
 API: Update Artifact Content
 ++++++++++++++++++++++++++++
+
+[[api-get-artifact]]
 API: Get Artifact
 +++++++++++++++++
+
+[[api-get-artifact-content]]
 API: Get Artifact Content
 +++++++++++++++++++++++++
+
+[[api-delete-artifact]]
 API: Delete Artifact
 ++++++++++++++++++++
+
+[[api-get-artifact-feed-by-model]]
 API: Get Artifact Feed (by model)
 +++++++++++++++++++++++++++++++++
+
+[[api-get-artifact-feed-by-type]]
 API: Get Artifact Feed (by type)
 ++++++++++++++++++++++++++++++++
+
+[[api-query]]
 API: Query
 ++++++++++
+
+[[api-query-1]]
 API: Query
 ++++++++++
+
+[[api-batch-processing]]
 API: Batch Processing
 +++++++++++++++++++++
+
+[[api-add-ontology]]
 API: Add Ontology
 +++++++++++++++++
+
+[[api-list-ontologies]]
 API: List Ontologies
 ++++++++++++++++++++
+
+[[api-update-ontology]]
 API: Update Ontology
 ++++++++++++++++++++
+
+[[api-get-ontology]]
 API: Get Ontology
 +++++++++++++++++
+
+[[api-delete-ontology]]
 API: Delete Ontology
 ++++++++++++++++++++
+
+[[api-get-artifact-audit-history]]
 API: Get Artifact Audit History
 +++++++++++++++++++++++++++++++
+
+[[api-get-user-audit-history]]
 API: Get User Audit History
 +++++++++++++++++++++++++++
+
+[[api-add-artifact-audit-entry]]
 API: Add Artifact Audit Entry
 +++++++++++++++++++++++++++++
+
+[[api-get-artifact-audit-entry]]
 API: Get Artifact Audit Entry
 +++++++++++++++++++++++++++++
