@@ -35,20 +35,25 @@ Overlord implementation:
 
 [[api-get-service-document]]
 API: Get Service Document
-+++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/servicedocument
+----
 Retrieves the service document.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#     |#Response#
+|GET           |N/A           |Atom Service Document
+|=============================
 
 The service document contains a workspace for each of the S-RAMP data models supported by the 
 server.
 
-[width="50%",options="header"]
-|=============================
-|#HTTP Method# |#Request#                      |#Response#
-|GET           |N/A                            |Atom Service Document
-|=============================
-
-*#Example Response#*
+'Example Response'
 ----
+HTTP/1.1 200 OK
+
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <app:service xmlns:atom="http://www.w3.org/2005/Atom" xmlns:app="http://www.w3.org/2007/app">
     <app:workspace>
@@ -82,80 +87,325 @@ TIP: The above example only includes the Core data model and thus the service do
 
 [[api-publish-artifact]]
 API: Publish Artifact
-+++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~
+Publishes a new artifact into the repository.
+
+There are three ways this endpoint can be invoked, depending on the type of artifact being published:
+
+* Document Style Artifact
+* Non-Document Style Artifact
+* Document Style Artifact with Meta Data
+
+Publish a Document Style Artifact
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----
+  /s-ramp/{model}/{type}
+----
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#         |#Response#
+|POST          |Binary File       |Atom Entry
+|=============================
+
+Publishing a document style artifact is simply a matter of POSTing the binary content of the document 
+to the appropriate endpoint.
+
+'Example Request'
+
+----
+POST /s-ramp/core/Document HTTP/1.1
+
+This is a simple text document, uploaded as an artifact
+into S-RAMP.
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:entry xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+  xmlns:xlink="http://www.w3.org/1999/xlink" s-ramp:derived="false">
+  <atom:title>test.txt</atom:title>
+  <atom:link
+    href="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e/media"
+    rel="alternate" type="text/plain" />
+  <atom:link href="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e"
+    rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+  <atom:link
+    href="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e/media"
+    rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+  <atom:link href="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e"
+    rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+  <atom:category label="Document" scheme="x-s-ramp:2010:type" term="Document" />
+  <atom:category label="Document" scheme="x-s-ramp:2010:model" term="core" />
+  <atom:updated>2013-05-14T13:43:09.708-04:00</atom:updated>
+  <atom:id>05778de3-be85-4696-b5dc-d889a27f1f6e</atom:id>
+  <atom:published>2013-05-14T13:43:09.708-04:00</atom:published>
+  <atom:author>
+    <atom:name>ewittman</atom:name>
+  </atom:author>
+  <atom:content
+    src="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e/media"
+    type="text" />
+  <s-ramp:artifact>
+    <s-ramp:Document artifactType="Document" contentSize="69" contentType="text/plain"
+      createdBy="&lt;anonymous&gt;" createdTimestamp="2013-05-14T13:43:09.708-04:00" lastModifiedBy="&lt;anonymous&gt;"
+      lastModifiedTimestamp="2013-05-14T13:43:09.708-04:00" name="test.txt" uuid="05778de3-be85-4696-b5dc-d889a27f1f6e" />
+  </s-ramp:artifact>
+</atom:entry>
+----
+
+Publish a Non-Document Style Artifact
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----
+  /s-ramp/{model}/{type}
+----
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#        |#Response#
+|POST          |Atom Entry       |Atom Entry
+|=============================
+
+Publishing a non-document style artifact requires an Atom Entry (which contains an 's-ramp:artifact'
+child element) to be POSTed to the appropriate endpoint.  The appropriate endpoint is based on the
+desired artifact model and type.
+
+'Example Request'
+
+----
+POST /s-ramp/ext/MyArtifact HTTP/1.1
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:entry xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+  xmlns:xlink="http://www.w3.org/1999/xlink" s-ramp:derived="false">
+  <atom:title>Example Artifact</atom:title>
+  <s-ramp:artifact>
+    <s-ramp:ExtendedArtifactType extendedType="MyArtifact"
+      artifactType="ExtendedArtifactType" name="My Artifact One" />
+  </s-ramp:artifact>
+</atom:entry>
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<atom:entry xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0" xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:atom="http://www.w3.org/2005/Atom" s-ramp:derived="false" s-ramp:extendedType="MavenPom">
+  <atom:title>pom.xml</atom:title>
+  <atom:link href="http://example.org/s-ramp/ext/MavenPom/5f4cbf1e-cafb-4479-8867-fc5df5f21867/media"
+    rel="alternate" type="application/xml" />
+  <atom:link href="http://example.org/s-ramp/ext/MavenPom/5f4cbf1e-cafb-4479-8867-fc5df5f21867" rel="self"
+    type="application/atom+xml;type=&quot;entry&quot;" />
+  <atom:link href="http://example.org/s-ramp/ext/MavenPom/5f4cbf1e-cafb-4479-8867-fc5df5f21867/media"
+    rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+  <atom:link href="http://example.org/s-ramp/ext/MavenPom/5f4cbf1e-cafb-4479-8867-fc5df5f21867" rel="edit"
+    type="application/atom+xml;type=&quot;entry&quot;" />
+  <atom:category label="Extended Document" scheme="x-s-ramp:2010:type" term="MavenPom" />
+  <atom:category label="Extended Document" scheme="x-s-ramp:2010:model" term="ext" />
+  <atom:updated>2013-05-14T13:49:20.645-04:00</atom:updated>
+  <atom:id>5f4cbf1e-cafb-4479-8867-fc5df5f21867</atom:id>
+  <atom:published>2013-05-14T13:49:20.645-04:00</atom:published>
+  <atom:author>
+    <atom:name>ewittman</atom:name>
+  </atom:author>
+  <atom:content type="application/xml"
+    src="http://example.org/s-ramp/ext/MavenPom/5f4cbf1e-cafb-4479-8867-fc5df5f21867/media" />
+  <s-ramp:artifact>
+    <s-ramp:ExtendedDocument extendedType="MavenPom" contentType="application/xml"
+      contentSize="4748" artifactType="ExtendedDocument" name="pom.xml" createdBy="&lt;anonymous&gt;"
+      uuid="5f4cbf1e-cafb-4479-8867-fc5df5f21867" createdTimestamp="2013-05-14T13:49:20.645-04:00"
+      lastModifiedTimestamp="2013-05-14T13:49:20.645-04:00" lastModifiedBy="&lt;anonymous&gt;"
+      s-ramp:contentType="application/xml" s-ramp:contentSize="4748" />
+  </s-ramp:artifact>
+</atom:entry>
+----
+
+
+Publish a Document Style Artifact with Meta-Data
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+----
+  /s-ramp/{model}/{type}
+----
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#                |#Response#
+|POST          |Multipart/Related        |Atom Entry
+|=============================
+
+Sometimes it is convenient to publish an artifact and update its meta-data in a single request.  This
+can be done by POSTing a multipart/related request to the server at the appropriate endpoint.  The
+first part in the request must be an Atom Entry (containing the meta-data being set), while the second 
+part must be the binary content.  The appropriate endpoint is based on the desired artifact model and 
+type.
+
+'Example Request'
+
+----
+POST /s-ramp/core/Document HTTP/1.1
+Content-Type: multipart/related;boundary="===============1605871705==";
+type="application/atom+xml"
+MIME-Version: 1.0
+
+--===============1605871705==
+Content-Type: application/atom+xml; charset="utf-8"
+MIME-Version: 1.0
+
+<?xml version="1.0"?>
+<entry xmlns="http://www.w3.org/2005/Atom"
+       xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0">
+  <title type="text">myfile.txt</title>
+  <summary type="text">The description of my text file.</summary>
+  <category term="Document" label="Document"
+            scheme="urn:x-s-ramp:2013urn:x-s-ramp:2013:type" />
+  <s-ramp:artifact xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <s-ramp:Document name="myfile.txt" version="1.0"
+                     description="The description of my text file." >
+      <s-ramp:classifiedBy>
+        http://example.org/ontologies/regions.owl/Maine
+      </s-ramp:classifiedBy>
+      <s-ramp:property>
+        <propertyName>foo</propertyName>
+        <propertyValue>pity him</propertyValue>
+      </s-ramp:property>
+    </s-ramp:Document>
+  </s-ramp:artifact>
+</entry>
+--===============1605871705==
+Content-Type: application/xml
+MIME-Version: 1.0
+
+This is a simple text document, uploaded as an artifact
+into S-RAMP.
+--===============1605871705==--
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:entry xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+  xmlns:xlink="http://www.w3.org/1999/xlink" s-ramp:derived="false">
+  <atom:title>test.txt</atom:title>
+  <atom:link
+    href="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e/media"
+    rel="alternate" type="text/plain" />
+  <atom:link href="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e"
+    rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+  <atom:link
+    href="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e/media"
+    rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+  <atom:link href="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e"
+    rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+  <atom:category label="Document" scheme="x-s-ramp:2010:type" term="Document" />
+  <atom:category label="Document" scheme="x-s-ramp:2010:model" term="core" />
+  <atom:updated>2013-05-14T13:43:09.708-04:00</atom:updated>
+  <atom:id>05778de3-be85-4696-b5dc-d889a27f1f6e</atom:id>
+  <atom:published>2013-05-14T13:43:09.708-04:00</atom:published>
+  <atom:author>
+    <atom:name>ewittman</atom:name>
+  </atom:author>
+  <atom:content
+    src="http://example.org/s-ramp/core/Document/05778de3-be85-4696-b5dc-d889a27f1f6e/media"
+    type="text" />
+  <s-ramp:artifact>
+    <s-ramp:Document artifactType="Document" contentSize="69" contentType="text/plain"
+      name="myfile.txt" uuid="05778de3-be85-4696-b5dc-d889a27f1f6e">
+      description="The description of my text file." version="1.0"
+      createdBy="&lt;anonymous&gt;" createdTimestamp="2013-05-14T13:43:09.708-04:00" 
+      lastModifiedBy="&lt;anonymous&gt;" lastModifiedTimestamp="2013-05-14T13:43:09.708-04:00" 
+      <s-ramp:classifiedBy>
+        http://example.org/ontologies/regions.owl/Maine
+      </s-ramp:classifiedBy>
+      <s-ramp:property>
+        <propertyName>foo</propertyName>
+        <propertyValue>pity him</propertyValue>
+      </s-ramp:property>
+    </s-ramp:Document>
+  </s-ramp:artifact>
+</atom:entry>
+----
+
 
 [[api-update-artifact]]
 API: Update Artifact
-++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~
 
 [[api-update-artifact-content]]
 API: Update Artifact Content
-++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [[api-get-artifact]]
 API: Get Artifact
-+++++++++++++++++
+~~~~~~~~~~~~~~~~~
 
 [[api-get-artifact-content]]
 API: Get Artifact Content
-+++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [[api-delete-artifact]]
 API: Delete Artifact
-++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~
 
 [[api-get-artifact-feed-by-model]]
 API: Get Artifact Feed (by model)
-+++++++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [[api-get-artifact-feed-by-type]]
 API: Get Artifact Feed (by type)
-++++++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [[api-query]]
 API: Query
-++++++++++
+~~~~~~~~~~
 
 [[api-query-1]]
 API: Query
-++++++++++
+~~~~~~~~~~
 
 [[api-batch-processing]]
 API: Batch Processing
-+++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~
 
 [[api-add-ontology]]
 API: Add Ontology
-+++++++++++++++++
+~~~~~~~~~~~~~~~~~
 
 [[api-list-ontologies]]
 API: List Ontologies
-++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~
 
 [[api-update-ontology]]
 API: Update Ontology
-++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~
 
 [[api-get-ontology]]
 API: Get Ontology
-+++++++++++++++++
+~~~~~~~~~~~~~~~~~
 
 [[api-delete-ontology]]
 API: Delete Ontology
-++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~
 
 [[api-get-artifact-audit-history]]
 API: Get Artifact Audit History
-+++++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [[api-get-user-audit-history]]
 API: Get User Audit History
-+++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [[api-add-artifact-audit-entry]]
 API: Add Artifact Audit Entry
-+++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [[api-get-artifact-audit-entry]]
 API: Get Artifact Audit Entry
-+++++++++++++++++++++++++++++
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
