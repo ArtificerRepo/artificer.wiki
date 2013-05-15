@@ -337,6 +337,51 @@ HTTP/1.1 200 OK
 [[api-update-artifact]]
 API: Update Artifact
 ~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/{model}/{type}/{uuid}
+----
+Updates an artifact's meta data.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#     |#Response#
+|PUT           |Atom Entry    |N/A
+|=============================
+
+This endpoint is used to update a single artifact's meta data, including core properties, custom
+properties, classifiers, and relationships.  Typically the client should first retrieve the 
+artifact (e.g. by invoking the Get Artifact endpoint), make changes to the artifact, then issue
+a PUT request to the Update Artifact endpoint.
+
+'Example Request'
+----
+PUT /s-ramp/core/Document/098da465-2eae-49b7-8857-eb447f03ac02 HTTP/1.1
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<atom:entry xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0" xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:atom="http://www.w3.org/2005/Atom">
+  <atom:title>pom.xml</atom:title>
+  <atom:updated>2013-05-15T08:12:01.985-04:00</atom:updated>
+  <atom:id>098da465-2eae-49b7-8857-eb447f03ac02</atom:id>
+  <atom:published>2013-05-15T08:12:01.985-04:00</atom:published>
+  <atom:author>
+    <atom:name>ewittman</atom:name>
+  </atom:author>
+  <atom:summary>Sample description of my document.</atom:summary>
+  <s-ramp:artifact>
+    <s-ramp:Document contentType="text/plain" contentSize="4748" artifactType="Document"
+      name="myfile.txt" description="Sample description of my document." createdBy="ewittman"
+      uuid="098da465-2eae-49b7-8857-eb447f03ac02" createdTimestamp="2013-05-15T08:12:01.985-04:00"
+      lastModifiedTimestamp="2013-05-15T08:12:01.985-04:00" lastModifiedBy="ewittman">
+      <s-ramp:property>
+        <s-ramp:propertyName>foo</s-ramp:propertyName>
+        <s-ramp:propertyValue>bar</s-ramp:propertyValue>
+      </s-ramp:property>
+    </s-ramp:Document>
+  </s-ramp:artifact>
+</atom:entry>
+----
+
 
 [[api-update-artifact-content]]
 API: Update Artifact Content
