@@ -32,13 +32,16 @@
      </copyright>
 
      <revhistory>
+     <revision>
+          <revnumber>0.2.0</revnumber>
+          <date>May 2013</date>
+          <authorinitials>KS & EW</authorinitials>
+          <revremark>2nd Draft</revremark>
+     </revision>
      <revision>
-     <revnumber>0.1.1</revnumber>
-     <date>Feb 2013</date>
-     <authorinitials>KS</authorinitials>
-     <revremark>
-       1st Draft
-     </revremark>
+          <revnumber>0.1.1</revnumber>
+          <date>Feb 2013</date>
+          <authorinitials>KS</authorinitials>
+          <revremark>1st Draft</revremark>
      </revision>
-
      </revhistory>

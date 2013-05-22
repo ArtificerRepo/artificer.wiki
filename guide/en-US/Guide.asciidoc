@@ -17,14 +17,25 @@ include::GuideIntroduction.asciidoc[]
 
 include::GuideGettingStarted.asciidoc[]
 
-include::GuideSrampDataStructures.asciidoc[]
+include::GuideSrampDataModels.asciidoc[]
+
+include::GuideSrampQueryLanguage.asciidoc[]
 
 include::GuideSrampRestAPI.asciidoc[]
+
+include::GuideOverlordSrampImplementation.asciidoc[]
+
+include::GuideOverlordSrampRestAPIEndpoints.asciidoc[]
+
+include::GuideOverlordSrampBrowser.asciidoc[]
+
+include::GuideOverlordSrampCLI.asciidoc[]
 
 include::GuideSrampSamples.asciidoc[]
 
 include::GuideSOAGovernance.asciidoc[]
 
+include::GuideApiManagement.asciidoc[]
 
 :numbered!:
 
