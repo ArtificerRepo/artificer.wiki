@@ -221,3 +221,33 @@ Atom Feed (1 entries)
 s-ramp> 
 ....
 don't forget to use the surrounding quotes, and a `.` after `submit` as required by XPath2.
+
+To obtain all the artifacts that were derived from an artifact you can use
+....
+/s-ramp[relatedDocument[@uuid = '<uuid>'
+....
+In this case we use the uuid of a wsdl and get all the artifacts derived from the wsdl
+....
+s-ramp:query "/s-ramp[relatedDocument[@uuid = '15a94308-a088-4a03-ad83-e60239af74e4']]"
+Querying the S-RAMP repository:
+	/s-ramp[relatedDocument[@uuid = '15a94308-a088-4a03-ad83-e60239af74e4']]
+Atom Feed (16 entries)
+  Idx                    Type Name
+  ---                    ---- ----
+    1          OperationInput submitOrder                             
+    2             WsdlService OrderService                            
+    3             SoapAddress soap:address                            
+    4   BindingOperationInput wsdl:input                              
+    5             SoapBinding soap:binding                            
+    6                    Part parameters                              
+    7                 Binding OrderServiceBinding                     
+    8  BindingOperationOutput wsdl:output                             
+    9                 Message submitOrderResponse                     
+   10         OperationOutput submitOrderResponse                     
+   11        BindingOperation submitOrder                             
+   12                 Message submitOrder                             
+   13               Operation submitOrder                             
+   14                    Port OrderServicePort                        
+   15                    Part parameters                              
+   16                PortType OrderService  
+....
