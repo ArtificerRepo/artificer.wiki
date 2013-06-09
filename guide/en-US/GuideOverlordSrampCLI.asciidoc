@@ -251,3 +251,20 @@ Atom Feed (16 entries)
    15                    Part parameters                              
    16                PortType OrderService  
 ....
+
+To get a list of all artifacts that were extracted from another archive use
+....
+s-ramp:query "/s-ramp[expandedFromDocument[@uuid = '<uuid>']
+....
+let's say we uploaded a jar file containing switchyard artifacts, with uddi '67c6f2d3-0f10-4f0d-ada6-d85f92f02a33':
+....
+s-ramp:query "/s-ramp[expandedFromDocument[@uuid = '67c6f2d3-0f10-4f0d-ada6-d85f92f02a33']]"
+Querying the S-RAMP repository:
+	/s-ramp[expandedFromDocument[@uuid = '67c6f2d3-0f10-4f0d-ada6-d85f92f02a33']]
+Atom Feed (5 entries)
+  Idx                    Type Name
+  ---                    ---- ----
+    1             XmlDocument switchyard.xml                          
+    2             XmlDocument beans.xml                                                        
+    3             XmlDocument faces-config.xml                         
+....
