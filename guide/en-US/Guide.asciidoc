@@ -31,6 +31,8 @@ include::GuideOverlordSrampBrowser.asciidoc[]
 
 include::GuideOverlordSrampCLI.asciidoc[]
 
+include::GuideOverlordSrampMaven.asciidoc[]
+
 include::GuideSrampSamples.asciidoc[]
 
 include::GuideSOAGovernance.asciidoc[]
