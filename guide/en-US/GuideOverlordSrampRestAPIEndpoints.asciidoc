@@ -386,71 +386,951 @@ PUT /s-ramp/core/Document/098da465-2eae-49b7-8857-eb447f03ac02 HTTP/1.1
 [[api-update-artifact-content]]
 API: Update Artifact Content
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/{model}/{type}/{uuid}/media
+----
+Updates an artifact's content.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#      |#Response#
+|PUT           |Binary Content |N/A
+|=============================
+
+This endpoint is used to update a single artifact's content, regardless if the artifact is
+a text document or some sort of binary.  The body of the request should be the new binary
+content of the artifact.
+
+'Example Request'
+----
+PUT /s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media HTTP/1.1
+
+Some file content goes here.
+----
+
 
 [[api-get-artifact]]
 API: Get Artifact
 ~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/{model}/{type}/{uuid}
+----
+Retrieves an artifact's meta data.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#     |#Response#
+|GET           |N/A           |Atom Entry (full)
+|=============================
+
+This endpoint is used to retrieve the full meta-data for a single artifact in the
+repository.  The data is returned wrapped up in an Atom Entry document.  The Atom Entry
+will contain an extended XML element containing the S-RAMP artifact data.
+
+'Example Request'
+----
+PUT /s-ramp/xsd/ComplexTypeDeclaration/0104e848-fe91-4d93-a307-fb69ec9fd638 HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:entry xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0" xmlns:xlink="http://www.w3.org/1999/xlink" s-ramp:derived="true">
+<atom:title>submitOrderResponseType</atom:title>
+<atom:link href="http://localhost:8080/s-ramp-server/s-ramp/xsd/ComplexTypeDeclaration/0104e848-fe91-4d93-a307-fb69ec9fd638" rel="self" type="application/atom+xml;type=&quot;entry&quot;"/>
+<atom:link href="http://localhost:8080/s-ramp-server/s-ramp/xsd/ComplexTypeDeclaration/0104e848-fe91-4d93-a307-fb69ec9fd638/media" rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;"/>
+<atom:link href="http://localhost:8080/s-ramp-server/s-ramp/xsd/ComplexTypeDeclaration/0104e848-fe91-4d93-a307-fb69ec9fd638" rel="edit" type="application/atom+xml;type=&quot;entry&quot;"/>
+<atom:category label="XML Schema Complex Type Declaration" scheme="x-s-ramp:2010:type" term="ComplexTypeDeclaration"/>
+<atom:category label="XML Schema Complex Type Declaration" scheme="x-s-ramp:2010:model" term="xsd"/>
+<atom:updated>2013-07-22T12:19:23.554-04:00</atom:updated>
+<atom:id>0104e848-fe91-4d93-a307-fb69ec9fd638</atom:id>
+<atom:published>2013-07-22T12:19:22.630-04:00</atom:published>
+<atom:author>
+<atom:name>&lt;anonymous&gt;</atom:name>
+</atom:author>
+<s-ramp:artifact>
+<s-ramp:ComplexTypeDeclaration artifactType="ComplexTypeDeclaration" createdBy="&lt;anonymous&gt;" createdTimestamp="2013-07-22T12:19:22.630-04:00" lastModifiedBy="&lt;anonymous&gt;" lastModifiedTimestamp="2013-07-22T12:19:23.554-04:00" name="submitOrderResponseType" namespace="urn:switchyard-quickstart-demo:multiapp:1.0" uuid="0104e848-fe91-4d93-a307-fb69ec9fd638">
+<s-ramp:relatedDocument artifactType="XsdDocument">fe7b72ec-5ad9-436c-b7aa-0391da5cc972</s-ramp:relatedDocument>
+</s-ramp:ComplexTypeDeclaration>
+</s-ramp:artifact>
+</atom:entry>
+----
+
 
 [[api-get-artifact-content]]
 API: Get Artifact Content
 ~~~~~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/{model}/{type}/{uuid}/media
+----
+Retrieves an artifact's content.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#     |#Response#
+|GET           |N/A           |Binary artifact content
+|=============================
+
+This endpoint is used to retrieve the full content of a single artifact in the
+repository.  If the artifact is not a Document style artifact, this call will
+fail.  Otherwise it will return the full artifact content.  For example, if the
+artifact is a PdfDocument, then this call will return the PDF file.
+
+'Example Request'
+----
+GET /s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+Artifact/file content returned here.
+----
+
 
 [[api-delete-artifact]]
 API: Delete Artifact
 ~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/{model}/{type}/{uuid}
+----
+Deletes an artifact.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#     |#Response#
+|DELETE        |N/A           |N/A
+|=============================
+
+This endpoint is used to delete a single artifact from the repository.  If the
+artifact does not exist or is a derived artifact, then this will fail.  This
+might also fail if other artifacts have relationships with it.  Otherwise this
+artifact (and all of its derived artifacts) will be deleted.
+
+'Example Request'
+----
+DELETE /s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0 HTTP/1.1
+----
+
 
 [[api-get-artifact-feed-by-model]]
 API: Get Artifact Feed (by model)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/{model}
+----
+Retrieves an Atom feed of all artifacts in a given model.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#     |#Response#
+|GET           |N/A           |Atom Feed
+|=============================
+
+This endpoint is used to retrieve an Atom feed of all artifacts in a single
+S-RAMP model.  The feed contains Atom summary Entries - one for each artifact
+in the feed.  Standard paging options apply.
+
+'Example Request'
+----
+GET /s-ramp/core HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:feed xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+  s-ramp:itemsPerPage="100" s-ramp:provider="JBoss Overlord" s-ramp:startIndex="0" s-ramp:totalResults="5">
+  <atom:title>S-RAMP Feed</atom:title>
+  <atom:subtitle>Ad Hoc query feed</atom:subtitle>
+  <atom:updated>2013-07-22T12:50:16.605-04:00</atom:updated>
+  <atom:id>1647967f-a6f4-4e9c-82d3-ac422fb152f3</atom:id>
+  <atom:author>
+    <atom:name>anonymous</atom:name>
+  </atom:author>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>sramp.sh</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      rel="alternate" type="application/x-sh" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="Document" scheme="x-s-ramp:2010:type" term="Document" />
+    <atom:category label="Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:22:01.953-04:00</atom:updated>
+    <atom:id>0f6f9b6b-9952-4059-ab70-7ee3442ddcf0</atom:id>
+    <atom:published>2013-07-22T12:21:49.499-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      type="application/x-sh" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>beans.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:27.660-04:00</atom:updated>
+    <atom:id>20474032-9536-4cef-812c-4fea432fdebd</atom:id>
+    <atom:published>2013-07-22T12:19:27.644-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>forge.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:25.576-04:00</atom:updated>
+    <atom:id>2c21a9d3-0d09-41d8-8783-f3e795d8690d</atom:id>
+    <atom:published>2013-07-22T12:19:25.555-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>route.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:25.602-04:00</atom:updated>
+    <atom:id>5b653bfe-4f58-451e-b738-394e61c0c5f9</atom:id>
+    <atom:published>2013-07-22T12:19:25.577-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>beans.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:21.498-04:00</atom:updated>
+    <atom:id>a3f9d4d7-0f95-4219-85f6-84df445ef270</atom:id>
+    <atom:published>2013-07-22T12:19:21.376-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      type="application/xml" />
+  </atom:entry>
+</atom:feed>
+----
+
 
 [[api-get-artifact-feed-by-type]]
 API: Get Artifact Feed (by type)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/{model}/{type}
+----
+Retrieves an Atom feed of all artifacts of a specific type.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#     |#Response#
+|GET           |N/A           |Atom Feed
+|=============================
+
+This endpoint is used to retrieve an Atom feed of all artifacts of a specific
+S-RAMP type.  The feed contains Atom summary Entries - one for each artifact
+in the feed.  Standard paging options (as query params) apply.
+
+'Example Request'
+----
+GET /s-ramp/core/Document HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:feed xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+  s-ramp:itemsPerPage="100" s-ramp:provider="JBoss Overlord" s-ramp:startIndex="0" s-ramp:totalResults="5">
+  <atom:title>S-RAMP Feed</atom:title>
+  <atom:subtitle>Ad Hoc query feed</atom:subtitle>
+  <atom:updated>2013-07-22T12:50:16.605-04:00</atom:updated>
+  <atom:id>1647967f-a6f4-4e9c-82d3-ac422fb152f3</atom:id>
+  <atom:author>
+    <atom:name>anonymous</atom:name>
+  </atom:author>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>sramp.sh</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      rel="alternate" type="application/x-sh" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="Document" scheme="x-s-ramp:2010:type" term="Document" />
+    <atom:category label="Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:22:01.953-04:00</atom:updated>
+    <atom:id>0f6f9b6b-9952-4059-ab70-7ee3442ddcf0</atom:id>
+    <atom:published>2013-07-22T12:21:49.499-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      type="application/x-sh" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>beans.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:27.660-04:00</atom:updated>
+    <atom:id>20474032-9536-4cef-812c-4fea432fdebd</atom:id>
+    <atom:published>2013-07-22T12:19:27.644-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>forge.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:25.576-04:00</atom:updated>
+    <atom:id>2c21a9d3-0d09-41d8-8783-f3e795d8690d</atom:id>
+    <atom:published>2013-07-22T12:19:25.555-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>route.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:25.602-04:00</atom:updated>
+    <atom:id>5b653bfe-4f58-451e-b738-394e61c0c5f9</atom:id>
+    <atom:published>2013-07-22T12:19:25.577-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>beans.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:21.498-04:00</atom:updated>
+    <atom:id>a3f9d4d7-0f95-4219-85f6-84df445ef270</atom:id>
+    <atom:published>2013-07-22T12:19:21.376-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      type="application/xml" />
+  </atom:entry>
+</atom:feed>
+----
+
 
 [[api-query]]
 API: Query
 ~~~~~~~~~~
+----
+  /s-ramp
+----
+Performs an S-RAMP query and returns an Atom feed containing the matching artifacts.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#     |#Response#
+|GET           |N/A           |Atom Feed
+|=============================
+
+This endpoint is used to perform an S-RAMP query and return an Atom Feed of the 
+results.  Ordering and paging is supported.  The query and other parameters are
+passed as query params in the request.  The feed contains Atom summary Entries - 
+one for each artifact in the feed.
+
+'Example Request'
+----
+GET /s-ramp?query=/s-ramp/core/Document HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:feed xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+  s-ramp:itemsPerPage="100" s-ramp:provider="JBoss Overlord" s-ramp:startIndex="0" s-ramp:totalResults="5">
+  <atom:title>S-RAMP Feed</atom:title>
+  <atom:subtitle>Ad Hoc query feed</atom:subtitle>
+  <atom:updated>2013-07-22T12:50:16.605-04:00</atom:updated>
+  <atom:id>1647967f-a6f4-4e9c-82d3-ac422fb152f3</atom:id>
+  <atom:author>
+    <atom:name>anonymous</atom:name>
+  </atom:author>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>sramp.sh</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      rel="alternate" type="application/x-sh" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="Document" scheme="x-s-ramp:2010:type" term="Document" />
+    <atom:category label="Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:22:01.953-04:00</atom:updated>
+    <atom:id>0f6f9b6b-9952-4059-ab70-7ee3442ddcf0</atom:id>
+    <atom:published>2013-07-22T12:21:49.499-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      type="application/x-sh" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>beans.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:27.660-04:00</atom:updated>
+    <atom:id>20474032-9536-4cef-812c-4fea432fdebd</atom:id>
+    <atom:published>2013-07-22T12:19:27.644-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>forge.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:25.576-04:00</atom:updated>
+    <atom:id>2c21a9d3-0d09-41d8-8783-f3e795d8690d</atom:id>
+    <atom:published>2013-07-22T12:19:25.555-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>route.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:25.602-04:00</atom:updated>
+    <atom:id>5b653bfe-4f58-451e-b738-394e61c0c5f9</atom:id>
+    <atom:published>2013-07-22T12:19:25.577-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>beans.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:21.498-04:00</atom:updated>
+    <atom:id>a3f9d4d7-0f95-4219-85f6-84df445ef270</atom:id>
+    <atom:published>2013-07-22T12:19:21.376-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      type="application/xml" />
+  </atom:entry>
+</atom:feed>
+----
+
 
 [[api-query-1]]
 API: Query
 ~~~~~~~~~~
+----
+  /s-ramp
+----
+Performs an S-RAMP query and returns an Atom feed containing the matching artifacts.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#     |#Response#
+|POST          |FormData      |Atom Feed
+|=============================
+
+This endpoint is used to perform an S-RAMP query and return an Atom Feed of the 
+results.  Ordering and paging is supported.  The query and other parameters are
+passed as form data params in the request body.  The feed contains Atom summary 
+Entries - one for each artifact in the feed.
+
+'Example Request'
+----
+POST /s-ramp HTTP/1.1
+
+--ac709f11-bfc5-48df-8918-e58b254d0490
+Content-Disposition: form-data; name="query"
+Content-Type: text/plain
+
+core/Document
+--ac709f11-bfc5-48df-8918-e58b254d0490
+Content-Disposition: form-data; name="startIndex"
+Content-Type: text/plain
+
+0
+--ac709f11-bfc5-48df-8918-e58b254d0490
+Content-Disposition: form-data; name="count"
+Content-Type: text/plain
+
+100
+--ac709f11-bfc5-48df-8918-e58b254d0490
+Content-Disposition: form-data; name="orderBy"
+Content-Type: text/plain
+
+uuid
+--ac709f11-bfc5-48df-8918-e58b254d0490
+Content-Disposition: form-data; name="ascending"
+Content-Type: text/plain
+
+true
+--ac709f11-bfc5-48df-8918-e58b254d0490--
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:feed xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+  s-ramp:itemsPerPage="100" s-ramp:provider="JBoss Overlord" s-ramp:startIndex="0" s-ramp:totalResults="5">
+  <atom:title>S-RAMP Feed</atom:title>
+  <atom:subtitle>Ad Hoc query feed</atom:subtitle>
+  <atom:updated>2013-07-22T12:50:16.605-04:00</atom:updated>
+  <atom:id>1647967f-a6f4-4e9c-82d3-ac422fb152f3</atom:id>
+  <atom:author>
+    <atom:name>anonymous</atom:name>
+  </atom:author>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>sramp.sh</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      rel="alternate" type="application/x-sh" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="Document" scheme="x-s-ramp:2010:type" term="Document" />
+    <atom:category label="Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:22:01.953-04:00</atom:updated>
+    <atom:id>0f6f9b6b-9952-4059-ab70-7ee3442ddcf0</atom:id>
+    <atom:published>2013-07-22T12:21:49.499-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
+      type="application/x-sh" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>beans.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:27.660-04:00</atom:updated>
+    <atom:id>20474032-9536-4cef-812c-4fea432fdebd</atom:id>
+    <atom:published>2013-07-22T12:19:27.644-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>forge.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:25.576-04:00</atom:updated>
+    <atom:id>2c21a9d3-0d09-41d8-8783-f3e795d8690d</atom:id>
+    <atom:published>2013-07-22T12:19:25.555-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>route.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:25.602-04:00</atom:updated>
+    <atom:id>5b653bfe-4f58-451e-b738-394e61c0c5f9</atom:id>
+    <atom:published>2013-07-22T12:19:25.577-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
+      type="application/xml" />
+  </atom:entry>
+  <atom:entry s-ramp:derived="false">
+    <atom:title>beans.xml</atom:title>
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      rel="alternate" type="application/xml" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270"
+      rel="self" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      rel="edit-media" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:link href="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270"
+      rel="edit" type="application/atom+xml;type=&quot;entry&quot;" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:type" term="XmlDocument" />
+    <atom:category label="XML Document" scheme="x-s-ramp:2010:model" term="core" />
+    <atom:updated>2013-07-22T12:19:21.498-04:00</atom:updated>
+    <atom:id>a3f9d4d7-0f95-4219-85f6-84df445ef270</atom:id>
+    <atom:published>2013-07-22T12:19:21.376-04:00</atom:published>
+    <atom:author>
+      <atom:name>&lt;anonymous&gt;</atom:name>
+    </atom:author>
+    <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
+      type="application/xml" />
+  </atom:entry>
+</atom:feed>
+----
+
 
 [[api-batch-processing]]
 API: Batch Processing
 ~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp
+----
+Performs an S-RAMP query and returns an Atom feed containing the matching artifacts.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#            |#Response#
+|POST          |multipart/form-data  |Atom Feed
+|=============================
+
+This endpoint is used to perform an S-RAMP query and return an Atom Feed of the 
+results.  Ordering and paging is supported.  The query and other parameters are
+passed as form data params in the request body.  The feed contains Atom summary 
+Entries - one for each artifact in the feed.
+
 
 [[api-add-ontology]]
 API: Add Ontology
 ~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/ontology
+----
+Adds a new ontology (*.owl file) to the repository.  This allows artifacts to be classified using
+the classes defined in the ontology.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#            |#Response#
+|POST          |application/rdf+xml  |Atom Entry
+|=============================
+
+This endpoint is used to add an ontology to the repository.  The body of the request
+must be the OWL Lite formatted ontology (see the S-RAMP specification for more details).
+The response is an Atom Entry containing meta-data about the ontology, most importantly
+the UUID of the ontology (which can be later used to update or delete it).
+
 
 [[api-list-ontologies]]
 API: List Ontologies
 ~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/ontology
+----
+Retrieves, as an Atom feed, all ontologies currently known to the repository.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#            |#Response#
+|GET           |N/A                  |Atom Feed
+|=============================
+
+This endpoint is used to retrieve all ontologies known to the repository as an
+Atom Feed of Entries, with one Entry for each ontology.  Full information about
+the ontology can subsequently be retrieved by calling the Get Ontology endpoint.
+
 
 [[api-update-ontology]]
 API: Update Ontology
 ~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/ontology/{uuid}
+----
+Updates an existing ontology by its UUID.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#            |#Response#
+|PUT           |application/rdf+xml  |N/A
+|=============================
+
+This endpoint is used to update a single ontology in the repository.  The request body
+must be a new version of the ontology in OWL Lite RDF format.  Note that this might 
+fail if the ontology changes in an incompatible way (e.g. a class is removed that is 
+currently in use).
+
 
 [[api-get-ontology]]
 API: Get Ontology
 ~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/ontology/{uuid}
+----
+Returns the OWL representation of an ontology (wrapped in an Atom Entry).
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#            |#Response#
+|GET           |N/A                  |Atom Entry
+|=============================
+
+This endpoint is used to get the full ontology (by its UUID) in OWL Lite (RDF)
+format, wrapped in an Atom Entry.  The response body is an Atom Entry with a single
+extension element that is the ontology RDF.  This will fail if no ontology exists
+with the given UUID.
+
 
 [[api-delete-ontology]]
 API: Delete Ontology
 ~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/ontology/{uuid}
+----
+Deletes an ontology from the repository.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#            |#Response#
+|DELETE        |N/A                  |N/A
+|=============================
+
+This endpoint is used to delete a single ontology from the repository.  This might 
+fail if the ontology is currently in-use (at least one artifact is classified by
+at least one class defined by the ontology).
+
 
 [[api-get-artifact-audit-history]]
 API: Get Artifact Audit History
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/audit/artifact/{artifactUuid}
+----
+Retrieves an Atom feed containing all of the audit entries for a single artifact.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#            |#Response#
+|GET           |N/A                  |Atom Feed
+|=============================
+
+This endpoint is used to get a feed of the audit history of a single artifact.  The
+request URL can include standard paging parameters.  The response is an Atom Feed
+where each Entry in the feed represents a single audit event in the history of the
+artifact.  A followup call must be made to the Get Artifact Audit Entry endpoint
+in order to retrieve full detail information about the audit event.  This call 
+might fail if no artifact exits with the given UUID.
+
 
 [[api-get-user-audit-history]]
 API: Get User Audit History
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/audit/user/{username}
+----
+Retrieves an Atom feed containing all of the audit entries for a specific user.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#            |#Response#
+|GET           |N/A                  |Atom Feed
+|=============================
+
+This endpoint is used to get a feed of the audit history for a single user.  The
+request URL can include standard paging parameters.  The response is an Atom Feed
+where each Entry in the feed represents a single audit event in the history of the
+artifact.  A followup call must be made to the Get Artifact Audit Entry endpoint
+in order to retrieve full detail information about the audit event.  This call 
+might fail if no user exists with the given username.
+
 
 [[api-add-artifact-audit-entry]]
 API: Add Artifact Audit Entry
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/audit/artifact/{artifactUuid}
+----
+Adds a user-defined (custom) audit entry to an artifact.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#                   |#Response#
+|POST          |application/auditEntry+xml  |Atom Entry
+|=============================
+
+This endpoint is used to add a custom audit entry to a particular artifact.
+The request must be a POST of an XML document conforming to the audit schema
+type 'auditEntry'.  This call may fail if no artifact exists with the given
+UUID.
+
 
 [[api-get-artifact-audit-entry]]
 API: Get Artifact Audit Entry
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----
+  /s-ramp/audit/artifact/{artifactUuid}/{auditEntryUuid}
+----
+Retrieves full detailed information about a single audit entry.
+
+[width="50%",options="header"]
+|=============================
+|#HTTP Method# |#Request#            |#Response#
+|GET           |N/A                  |Atom Entry
+|=============================
+
+This endpoint is used to get the full details for a single audit event for a 
+particular artifact.  The particulars of the detailed information are specific
+to the type of audit entry, so 'artifact create' detail information might be
+different from 'artifact update' detail information.  In addition, there is 
+the possibility that the detail information might be from a custom audit entry
+added by an end user.  This call might fail if the artifact does not exist or
+the audit entry does not exist.
+
