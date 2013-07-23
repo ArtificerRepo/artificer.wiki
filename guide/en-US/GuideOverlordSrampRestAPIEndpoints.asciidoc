@@ -151,7 +151,7 @@ HTTP/1.1 200 OK
     type="text" />
   <s-ramp:artifact>
     <s-ramp:Document artifactType="Document" contentSize="69" contentType="text/plain"
-      createdBy="&lt;anonymous&gt;" createdTimestamp="2013-05-14T13:43:09.708-04:00" lastModifiedBy="&lt;anonymous&gt;"
+      createdBy="eric" createdTimestamp="2013-05-14T13:43:09.708-04:00" lastModifiedBy="eric"
       lastModifiedTimestamp="2013-05-14T13:43:09.708-04:00" name="test.txt" uuid="05778de3-be85-4696-b5dc-d889a27f1f6e" />
   </s-ramp:artifact>
 </atom:entry>
@@ -217,9 +217,9 @@ HTTP/1.1 200 OK
     src="http://example.org/s-ramp/ext/MavenPom/5f4cbf1e-cafb-4479-8867-fc5df5f21867/media" />
   <s-ramp:artifact>
     <s-ramp:ExtendedDocument extendedType="MavenPom" contentType="application/xml"
-      contentSize="4748" artifactType="ExtendedDocument" name="pom.xml" createdBy="&lt;anonymous&gt;"
+      contentSize="4748" artifactType="ExtendedDocument" name="pom.xml" createdBy="eric"
       uuid="5f4cbf1e-cafb-4479-8867-fc5df5f21867" createdTimestamp="2013-05-14T13:49:20.645-04:00"
-      lastModifiedTimestamp="2013-05-14T13:49:20.645-04:00" lastModifiedBy="&lt;anonymous&gt;"
+      lastModifiedTimestamp="2013-05-14T13:49:20.645-04:00" lastModifiedBy="eric"
       s-ramp:contentType="application/xml" s-ramp:contentSize="4748" />
   </s-ramp:artifact>
 </atom:entry>
@@ -319,8 +319,8 @@ HTTP/1.1 200 OK
     <s-ramp:Document artifactType="Document" contentSize="69" contentType="text/plain"
       name="myfile.txt" uuid="05778de3-be85-4696-b5dc-d889a27f1f6e">
       description="The description of my text file." version="1.0"
-      createdBy="&lt;anonymous&gt;" createdTimestamp="2013-05-14T13:43:09.708-04:00" 
-      lastModifiedBy="&lt;anonymous&gt;" lastModifiedTimestamp="2013-05-14T13:43:09.708-04:00" 
+      createdBy="eric" createdTimestamp="2013-05-14T13:43:09.708-04:00" 
+      lastModifiedBy="eric" lastModifiedTimestamp="2013-05-14T13:43:09.708-04:00" 
       <s-ramp:classifiedBy>
         http://example.org/ontologies/regions.owl/Maine
       </s-ramp:classifiedBy>
@@ -448,10 +448,10 @@ HTTP/1.1 200 OK
 <atom:id>0104e848-fe91-4d93-a307-fb69ec9fd638</atom:id>
 <atom:published>2013-07-22T12:19:22.630-04:00</atom:published>
 <atom:author>
-<atom:name>&lt;anonymous&gt;</atom:name>
+<atom:name>eric</atom:name>
 </atom:author>
 <s-ramp:artifact>
-<s-ramp:ComplexTypeDeclaration artifactType="ComplexTypeDeclaration" createdBy="&lt;anonymous&gt;" createdTimestamp="2013-07-22T12:19:22.630-04:00" lastModifiedBy="&lt;anonymous&gt;" lastModifiedTimestamp="2013-07-22T12:19:23.554-04:00" name="submitOrderResponseType" namespace="urn:switchyard-quickstart-demo:multiapp:1.0" uuid="0104e848-fe91-4d93-a307-fb69ec9fd638">
+<s-ramp:ComplexTypeDeclaration artifactType="ComplexTypeDeclaration" createdBy="eric" createdTimestamp="2013-07-22T12:19:22.630-04:00" lastModifiedBy="eric" lastModifiedTimestamp="2013-07-22T12:19:23.554-04:00" name="submitOrderResponseType" namespace="urn:switchyard-quickstart-demo:multiapp:1.0" uuid="0104e848-fe91-4d93-a307-fb69ec9fd638">
 <s-ramp:relatedDocument artifactType="XsdDocument">fe7b72ec-5ad9-436c-b7aa-0391da5cc972</s-ramp:relatedDocument>
 </s-ramp:ComplexTypeDeclaration>
 </s-ramp:artifact>
@@ -569,7 +569,7 @@ HTTP/1.1 200 OK
     <atom:id>0f6f9b6b-9952-4059-ab70-7ee3442ddcf0</atom:id>
     <atom:published>2013-07-22T12:21:49.499-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
       type="application/x-sh" />
@@ -590,7 +590,7 @@ HTTP/1.1 200 OK
     <atom:id>20474032-9536-4cef-812c-4fea432fdebd</atom:id>
     <atom:published>2013-07-22T12:19:27.644-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
       type="application/xml" />
@@ -611,7 +611,7 @@ HTTP/1.1 200 OK
     <atom:id>2c21a9d3-0d09-41d8-8783-f3e795d8690d</atom:id>
     <atom:published>2013-07-22T12:19:25.555-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
       type="application/xml" />
@@ -632,7 +632,7 @@ HTTP/1.1 200 OK
     <atom:id>5b653bfe-4f58-451e-b738-394e61c0c5f9</atom:id>
     <atom:published>2013-07-22T12:19:25.577-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
       type="application/xml" />
@@ -653,7 +653,7 @@ HTTP/1.1 200 OK
     <atom:id>a3f9d4d7-0f95-4219-85f6-84df445ef270</atom:id>
     <atom:published>2013-07-22T12:19:21.376-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
       type="application/xml" />
@@ -715,7 +715,7 @@ HTTP/1.1 200 OK
     <atom:id>0f6f9b6b-9952-4059-ab70-7ee3442ddcf0</atom:id>
     <atom:published>2013-07-22T12:21:49.499-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
       type="application/x-sh" />
@@ -736,7 +736,7 @@ HTTP/1.1 200 OK
     <atom:id>20474032-9536-4cef-812c-4fea432fdebd</atom:id>
     <atom:published>2013-07-22T12:19:27.644-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
       type="application/xml" />
@@ -757,7 +757,7 @@ HTTP/1.1 200 OK
     <atom:id>2c21a9d3-0d09-41d8-8783-f3e795d8690d</atom:id>
     <atom:published>2013-07-22T12:19:25.555-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
       type="application/xml" />
@@ -778,7 +778,7 @@ HTTP/1.1 200 OK
     <atom:id>5b653bfe-4f58-451e-b738-394e61c0c5f9</atom:id>
     <atom:published>2013-07-22T12:19:25.577-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
       type="application/xml" />
@@ -799,7 +799,7 @@ HTTP/1.1 200 OK
     <atom:id>a3f9d4d7-0f95-4219-85f6-84df445ef270</atom:id>
     <atom:published>2013-07-22T12:19:21.376-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
       type="application/xml" />
@@ -862,7 +862,7 @@ HTTP/1.1 200 OK
     <atom:id>0f6f9b6b-9952-4059-ab70-7ee3442ddcf0</atom:id>
     <atom:published>2013-07-22T12:21:49.499-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
       type="application/x-sh" />
@@ -883,7 +883,7 @@ HTTP/1.1 200 OK
     <atom:id>20474032-9536-4cef-812c-4fea432fdebd</atom:id>
     <atom:published>2013-07-22T12:19:27.644-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
       type="application/xml" />
@@ -904,7 +904,7 @@ HTTP/1.1 200 OK
     <atom:id>2c21a9d3-0d09-41d8-8783-f3e795d8690d</atom:id>
     <atom:published>2013-07-22T12:19:25.555-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
       type="application/xml" />
@@ -925,7 +925,7 @@ HTTP/1.1 200 OK
     <atom:id>5b653bfe-4f58-451e-b738-394e61c0c5f9</atom:id>
     <atom:published>2013-07-22T12:19:25.577-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
       type="application/xml" />
@@ -946,7 +946,7 @@ HTTP/1.1 200 OK
     <atom:id>a3f9d4d7-0f95-4219-85f6-84df445ef270</atom:id>
     <atom:published>2013-07-22T12:19:21.376-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
       type="application/xml" />
@@ -1036,7 +1036,7 @@ HTTP/1.1 200 OK
     <atom:id>0f6f9b6b-9952-4059-ab70-7ee3442ddcf0</atom:id>
     <atom:published>2013-07-22T12:21:49.499-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/Document/0f6f9b6b-9952-4059-ab70-7ee3442ddcf0/media"
       type="application/x-sh" />
@@ -1057,7 +1057,7 @@ HTTP/1.1 200 OK
     <atom:id>20474032-9536-4cef-812c-4fea432fdebd</atom:id>
     <atom:published>2013-07-22T12:19:27.644-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/20474032-9536-4cef-812c-4fea432fdebd/media"
       type="application/xml" />
@@ -1078,7 +1078,7 @@ HTTP/1.1 200 OK
     <atom:id>2c21a9d3-0d09-41d8-8783-f3e795d8690d</atom:id>
     <atom:published>2013-07-22T12:19:25.555-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/2c21a9d3-0d09-41d8-8783-f3e795d8690d/media"
       type="application/xml" />
@@ -1099,7 +1099,7 @@ HTTP/1.1 200 OK
     <atom:id>5b653bfe-4f58-451e-b738-394e61c0c5f9</atom:id>
     <atom:published>2013-07-22T12:19:25.577-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/5b653bfe-4f58-451e-b738-394e61c0c5f9/media"
       type="application/xml" />
@@ -1120,7 +1120,7 @@ HTTP/1.1 200 OK
     <atom:id>a3f9d4d7-0f95-4219-85f6-84df445ef270</atom:id>
     <atom:published>2013-07-22T12:19:21.376-04:00</atom:published>
     <atom:author>
-      <atom:name>&lt;anonymous&gt;</atom:name>
+      <atom:name>eric</atom:name>
     </atom:author>
     <atom:content src="http://localhost:8080/s-ramp/core/XmlDocument/a3f9d4d7-0f95-4219-85f6-84df445ef270/media"
       type="application/xml" />
@@ -1148,6 +1148,18 @@ results.  Ordering and paging is supported.  The query and other parameters are
 passed as form data params in the request body.  The feed contains Atom summary 
 Entries - one for each artifact in the feed.
 
+'Example Request'
+----
+POST XX_TBD_XX HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+XX_TBD_XX
+----
+
 
 [[api-add-ontology]]
 API: Add Ontology
@@ -1169,6 +1181,107 @@ must be the OWL Lite formatted ontology (see the S-RAMP specification for more d
 The response is an Atom Entry containing meta-data about the ontology, most importantly
 the UUID of the ontology (which can be later used to update or delete it).
 
+'Example Request'
+----
+POST /s-ramp/ontology HTTP/1.1
+
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" 
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xml:base="http://www.example.org/sample-ontology-1.owl">
+    
+    <owl:Ontology rdf:ID="SampleOntology1">
+        <rdfs:label>Sample Ontology 1</rdfs:label>
+        <rdfs:comment>A sample ontology.</rdfs:comment>
+    </owl:Ontology>
+    
+    <owl:Class rdf:ID="All">
+        <rdfs:label>All</rdfs:label>
+    </owl:Class>
+    
+    <owl:Class rdf:ID="King">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#All" />
+        <rdfs:label>King</rdfs:label>
+        <rdfs:comment>Feudal ruler.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:ID="Imperator">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#All" />
+        <rdfs:label>Imperator</rdfs:label>
+        <rdfs:comment>Roman ruler.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:ID="Baron">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#King" />
+        <rdfs:label>Baron</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:ID="Rex">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#Imperator" />
+        <rdfs:label>Imperator</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:ID="Knight">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#Baron" />
+        <rdfs:label>Knight</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:ID="Dux">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#Rex" />
+        <rdfs:label>Dux</rdfs:label>
+    </owl:Class>
+    
+</rdf:RDF>
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:entry xmlns="http://www.w3.org/2000/01/rdf-schema#" xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:ns2="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:ns3="http://www.w3.org/2002/07/owl#">
+  <atom:title>Sample Ontology 1</atom:title>
+  <atom:id>e8fe74f3-c9c3-4678-ba76-d71158141ddd</atom:id>
+  <atom:author />
+  <atom:summary>A sample ontology.</atom:summary>
+  <ns2:RDF xml:base="http://www.example.org/sample-ontology-1.owl">
+    <ns3:Ontology ns2:ID="SampleOntology1">
+      <label>Sample Ontology 1</label>
+      <comment>A sample ontology.</comment>
+    </ns3:Ontology>
+    <ns3:Class ns2:ID="All">
+      <label>All</label>
+    </ns3:Class>
+    <ns3:Class ns2:ID="King">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-1.owl#All" />
+      <label>King</label>
+      <comment>Feudal ruler.</comment>
+    </ns3:Class>
+    <ns3:Class ns2:ID="Imperator">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-1.owl#All" />
+      <label>Imperator</label>
+      <comment>Roman ruler.</comment>
+    </ns3:Class>
+    <ns3:Class ns2:ID="Baron">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-1.owl#King" />
+      <label>Baron</label>
+    </ns3:Class>
+    <ns3:Class ns2:ID="Knight">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-1.owl#Baron" />
+      <label>Knight</label>
+    </ns3:Class>
+    <ns3:Class ns2:ID="Rex">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-1.owl#Imperator" />
+      <label>Imperator</label>
+    </ns3:Class>
+    <ns3:Class ns2:ID="Dux">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-1.owl#Rex" />
+      <label>Dux</label>
+    </ns3:Class>
+  </ns2:RDF>
+</atom:entry>
+----
+
 
 [[api-list-ontologies]]
 API: List Ontologies
@@ -1187,6 +1300,48 @@ Retrieves, as an Atom feed, all ontologies currently known to the repository.
 This endpoint is used to retrieve all ontologies known to the repository as an
 Atom Feed of Entries, with one Entry for each ontology.  Full information about
 the ontology can subsequently be retrieved by calling the Get Ontology endpoint.
+
+'Example Request'
+----
+GET /s-ramp/ontology HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:feed xmlns:atom="http://www.w3.org/2005/Atom">
+  <atom:title>S-RAMP ontology feed</atom:title>
+  <atom:updated>2013-07-23T10:58:40.356-04:00</atom:updated>
+  <atom:entry>
+    <atom:title>Sample Ontology 1</atom:title>
+    <atom:updated>2013-07-23T10:56:50.410-04:00</atom:updated>
+    <atom:id>e8fe74f3-c9c3-4678-ba76-d71158141ddd</atom:id>
+    <atom:published>2013-07-23T10:56:50.410-04:00</atom:published>
+    <atom:author>
+      <atom:name>eric</atom:name>
+    </atom:author>
+    <atom:source xml:base="http://www.example.org/sample-ontology-1.owl">
+      <atom:id>SampleOntology1</atom:id>
+    </atom:source>
+    <atom:summary>A sample ontology.</atom:summary>
+  </atom:entry>
+  <atom:entry>
+    <atom:title>Animal Kingdom</atom:title>
+    <atom:updated>2013-07-23T10:58:37.737-04:00</atom:updated>
+    <atom:id>fd0e5210-2567-409f-8df0-f851e1ce630d</atom:id>
+    <atom:published>2013-07-23T10:58:37.737-04:00</atom:published>
+    <atom:author>
+      <atom:name>eric</atom:name>
+    </atom:author>
+    <atom:source xml:base="http://www.example.org/sample-ontology-2.owl">
+      <atom:id>AnimalKingdom</atom:id>
+    </atom:source>
+    <atom:summary>Animal Kingdom Ontology</atom:summary>
+  </atom:entry>
+</atom:feed>
+----
 
 
 [[api-update-ontology]]
@@ -1208,6 +1363,63 @@ must be a new version of the ontology in OWL Lite RDF format.  Note that this mi
 fail if the ontology changes in an incompatible way (e.g. a class is removed that is 
 currently in use).
 
+'Example Request'
+----
+PUT /s-ramp/ontology/fd0e5210-2567-409f-8df0-f851e1ce630d HTTP/1.1
+
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" 
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xml:base="http://www.example.org/sample-ontology-1.owl">
+    
+    <owl:Ontology rdf:ID="SampleOntology1">
+        <rdfs:label>Sample Ontology 1</rdfs:label>
+        <rdfs:comment>A sample ontology.</rdfs:comment>
+    </owl:Ontology>
+    
+    <owl:Class rdf:ID="All">
+        <rdfs:label>All</rdfs:label>
+    </owl:Class>
+    
+    <owl:Class rdf:ID="King">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#All" />
+        <rdfs:label>King</rdfs:label>
+        <rdfs:comment>Feudal ruler.</rdfs:comment>
+    </owl:Class>
+    <owl:Class rdf:ID="Imperator">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#All" />
+        <rdfs:label>Imperator</rdfs:label>
+        <rdfs:comment>Roman ruler.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:ID="Baron">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#King" />
+        <rdfs:label>Baron</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:ID="Rex">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#Imperator" />
+        <rdfs:label>Imperator</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:ID="Knight">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#Baron" />
+        <rdfs:label>Knight</rdfs:label>
+    </owl:Class>
+    <owl:Class rdf:ID="Dux">
+        <rdfs:subClassOf rdf:resource="http://www.example.org/sample-ontology-1.owl#Rex" />
+        <rdfs:label>Dux</rdfs:label>
+    </owl:Class>
+    
+</rdf:RDF>
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+----
+
 
 [[api-get-ontology]]
 API: Get Ontology
@@ -1228,6 +1440,65 @@ format, wrapped in an Atom Entry.  The response body is an Atom Entry with a sin
 extension element that is the ontology RDF.  This will fail if no ontology exists
 with the given UUID.
 
+'Example Request'
+----
+GET /s-ramp/ontology/fd0e5210-2567-409f-8df0-f851e1ce630d HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:entry xmlns="http://www.w3.org/2000/01/rdf-schema#" xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:ns2="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:ns3="http://www.w3.org/2002/07/owl#">
+  <atom:title>Animal Kingdom</atom:title>
+  <atom:updated>2013-07-23T10:58:37.737-04:00</atom:updated>
+  <atom:id>fd0e5210-2567-409f-8df0-f851e1ce630d</atom:id>
+  <atom:published>2013-07-23T10:58:37.737-04:00</atom:published>
+  <atom:author>
+    <atom:name>eric</atom:name>
+  </atom:author>
+  <atom:summary>Animal Kingdom Ontology</atom:summary>
+  <ns2:RDF xml:base="http://www.example.org/sample-ontology-2.owl">
+    <ns3:Ontology ns2:ID="AnimalKingdom">
+      <label>Animal Kingdom</label>
+      <comment>Animal Kingdom Ontology</comment>
+    </ns3:Ontology>
+    <ns3:Class ns2:ID="Animal">
+      <label>Animal</label>
+      <comment>All animals.</comment>
+    </ns3:Class>
+    <ns3:Class ns2:ID="UnicellularAnimal">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-2.owl#Animal" />
+      <label>Unicellular Animal</label>
+      <comment>Single-celled animal.</comment>
+    </ns3:Class>
+    <ns3:Class ns2:ID="MulticellularAnimal">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-2.owl#Animal" />
+      <label>Multicellular Animal</label>
+      <comment>Multi-celled animal.</comment>
+    </ns3:Class>
+    <ns3:Class ns2:ID="Protozoa">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-2.owl#UnicellularAnimal" />
+      <label>Protozoa</label>
+    </ns3:Class>
+    <ns3:Class ns2:ID="Metazoa">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-2.owl#MulticellularAnimal" />
+      <label>Metazoa</label>
+    </ns3:Class>
+    <ns3:Class ns2:ID="Invertebrate">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-2.owl#Metazoa" />
+      <label>Invertebrate</label>
+    </ns3:Class>
+    <ns3:Class ns2:ID="Vertebrate">
+      <subClassOf ns2:resource="http://www.example.org/sample-ontology-2.owl#Metazoa" />
+      <label>Vertebrate</label>
+    </ns3:Class>
+  </ns2:RDF>
+</atom:entry>
+----
+
 
 [[api-delete-ontology]]
 API: Delete Ontology
@@ -1246,6 +1517,16 @@ Deletes an ontology from the repository.
 This endpoint is used to delete a single ontology from the repository.  This might 
 fail if the ontology is currently in-use (at least one artifact is classified by
 at least one class defined by the ontology).
+
+'Example Request'
+----
+DELETE /s-ramp/ontology/fd0e5210-2567-409f-8df0-f851e1ce630d HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+----
 
 
 [[api-get-artifact-audit-history]]
@@ -1269,6 +1550,45 @@ artifact.  A followup call must be made to the Get Artifact Audit Entry endpoint
 in order to retrieve full detail information about the audit event.  This call 
 might fail if no artifact exits with the given UUID.
 
+'Example Request'
+----
+GET /s-ramp/audit/artifact/b086c558-58d6-4837-bb38-6c3da760ae80 HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:feed xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+  s-ramp:itemsPerPage="100" s-ramp:provider="JBoss Overlord" s-ramp:startIndex="0" s-ramp:totalResults="2">
+  <atom:title>S-RAMP Audit Feed</atom:title>
+  <atom:subtitle>All Audit Entries for Artifact</atom:subtitle>
+  <atom:updated>2013-07-23T11:14:07.189-04:00</atom:updated>
+  <atom:id>bff03dd5-e55c-4528-b1aa-ee1eb471b899</atom:id>
+  <atom:entry>
+    <atom:title>artifact:update</atom:title>
+    <atom:updated>2013-07-23T11:14:03.225-04:00</atom:updated>
+    <atom:id>2947f90e-0f5a-4099-b3dc-29124c96c7d0</atom:id>
+    <atom:published>2013-07-23T11:14:03.225-04:00</atom:published>
+    <atom:author>
+      <atom:name>eric</atom:name>
+    </atom:author>
+    <atom:summary />
+  </atom:entry>
+  <atom:entry>
+    <atom:title>artifact:add</atom:title>
+    <atom:updated>2013-07-23T11:13:28.513-04:00</atom:updated>
+    <atom:id>e41404b3-9ec6-43f5-a6d8-aa6089bc6704</atom:id>
+    <atom:published>2013-07-23T11:13:28.513-04:00</atom:published>
+    <atom:author>
+      <atom:name>eric</atom:name>
+    </atom:author>
+    <atom:summary />
+  </atom:entry>
+</atom:feed>
+----
+
 
 [[api-get-user-audit-history]]
 API: Get User Audit History
@@ -1291,6 +1611,45 @@ artifact.  A followup call must be made to the Get Artifact Audit Entry endpoint
 in order to retrieve full detail information about the audit event.  This call 
 might fail if no user exists with the given username.
 
+'Example Request'
+----
+GET /s-ramp/audit/user/eric HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:feed xmlns:atom="http://www.w3.org/2005/Atom" xmlns:s-ramp="http://docs.oasis-open.org/s-ramp/ns/s-ramp-v1.0"
+  s-ramp:itemsPerPage="100" s-ramp:provider="JBoss Overlord" s-ramp:startIndex="0" s-ramp:totalResults="2">
+  <atom:title>S-RAMP Audit Feed</atom:title>
+  <atom:subtitle>All Audit Entries for Artifact</atom:subtitle>
+  <atom:updated>2013-07-23T11:16:00.545-04:00</atom:updated>
+  <atom:id>d49057a2-2f84-48aa-9c79-078b1e86680a</atom:id>
+  <atom:entry>
+    <atom:title>artifact:update</atom:title>
+    <atom:updated>2013-07-23T11:14:03.225-04:00</atom:updated>
+    <atom:id>2947f90e-0f5a-4099-b3dc-29124c96c7d0</atom:id>
+    <atom:published>2013-07-23T11:14:03.225-04:00</atom:published>
+    <atom:author>
+      <atom:name>eric</atom:name>
+    </atom:author>
+    <atom:summary />
+  </atom:entry>
+  <atom:entry>
+    <atom:title>artifact:add</atom:title>
+    <atom:updated>2013-07-23T11:13:28.513-04:00</atom:updated>
+    <atom:id>e41404b3-9ec6-43f5-a6d8-aa6089bc6704</atom:id>
+    <atom:published>2013-07-23T11:13:28.513-04:00</atom:published>
+    <atom:author>
+      <atom:name>eric</atom:name>
+    </atom:author>
+    <atom:summary />
+  </atom:entry>
+</atom:feed>
+----
+
 
 [[api-add-artifact-audit-entry]]
 API: Add Artifact Audit Entry
@@ -1310,6 +1669,24 @@ This endpoint is used to add a custom audit entry to a particular artifact.
 The request must be a POST of an XML document conforming to the audit schema
 type 'auditEntry'.  This call may fail if no artifact exists with the given
 UUID.
+
+'Example Request'
+----
+POST /s-ramp/audit/artifact/b086c558-58d6-4837-bb38-6c3da760ae80 HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<auditEntry type="custom:foo" uuid="" when="" who="">
+  <auditItem type="custom:item-type-1">
+    <property name="my-property-1" value="some-value" />
+    <property name="my-property-2" value="other-value" />
+  </auditItem>
+  <auditItem type="custom:item-type-2" />
+</auditEntry>
+----
 
 
 [[api-get-artifact-audit-entry]]
@@ -1333,4 +1710,35 @@ different from 'artifact update' detail information.  In addition, there is
 the possibility that the detail information might be from a custom audit entry
 added by an end user.  This call might fail if the artifact does not exist or
 the audit entry does not exist.
+
+'Example Request'
+----
+GET /s-ramp/audit/artifact/b086c558-58d6-4837-bb38-6c3da760ae80/2947f90e-0f5a-4099-b3dc-29124c96c7d0 HTTP/1.1
+----
+
+'Example Response'
+----
+HTTP/1.1 200 OK
+
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<atom:entry xmlns="http://downloads.jboss.org/overlord/sramp/2013/auditing.xsd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <atom:title>artifact:update</atom:title>
+  <atom:updated>2013-07-23T11:14:03.225-04:00</atom:updated>
+  <atom:id>2947f90e-0f5a-4099-b3dc-29124c96c7d0</atom:id>
+  <atom:published>2013-07-23T11:14:03.225-04:00</atom:published>
+  <atom:author>
+    <atom:name>eric</atom:name>
+  </atom:author>
+  <atom:summary />
+  <auditEntry type="artifact:update" uuid="2947f90e-0f5a-4099-b3dc-29124c96c7d0" when="2013-07-23T11:14:03.225-04:00"
+    who="eric">
+    <auditItem type="property:added">
+      <property name="sramp-properties:foo" value="bar" />
+      <property name="sramp-properties:hello" value="world" />
+    </auditItem>
+    <auditItem type="property:changed" />
+    <auditItem type="property:removed" />
+  </auditEntry>
+</atom:entry>
+----
 
