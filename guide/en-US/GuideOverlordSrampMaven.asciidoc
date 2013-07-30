@@ -3,14 +3,67 @@ Overlord S-RAMP Maven Integration
 
 Overview
 ~~~~~~~~
-TBD
+A key feature of the Overlord S-RAMP project is the integration between Maven and S-RAMP.  This 
+integration is currently primarily provided by a Maven Wagon that supports the S-RAMP Atom based
+REST API protocol.  This wagon can be used to upload deployable artifacts directly from Maven
+into a compliant S-RAMP repository.
+
+Additionally, artifacts from the S-RAMP repository can be used as dependencies in a Maven 
+project, also by using the S-RAMP Maven Wagon.
 
 
 Enabling the S-RAMP Wagon
 ~~~~~~~~~~~~~~~~~~~~~~~~~
-TBD
+In order to use the S-RAMP Wagon in a maven project, it must first be enabled in the pom.xml 
+build section.  Here's how it's done:
+
+----
+<build>
+  <extensions>
+    <extension>
+      <groupId>org.overlord.sramp</groupId>
+      <artifactId>s-ramp-wagon</artifactId>
+      <version>${s-ramp-wagon.version}</version>
+    </extension>
+  </extensions>
+</build>
+----
+
 
 Deploying to S-RAMP
 ~~~~~~~~~~~~~~~~~~~
-TBD
+Once the wagon is enabled, then URLs with a schema of "sramp" can be used in the pom.xml's
+distributionManagement section.  For example:
 
+----
+<distributionManagement>
+  <repository>
+    <id>local-sramp-repo</id>
+    <name>S-RAMP Releases Repository</name>
+    <url>sramp://localhost:8080/s-ramp-server/</url>
+  </repository>
+  <snapshotRepository>
+    <id>local-sramp-repo-snapshots</id>
+    <name>S-RAMP Snapshots Repository</name>
+    <url>sramp://localhost:8080/s-ramp-server/</url>
+  </snapshotRepository>
+</distributionManagement>
+----
+
+With these settings, maven deployments will be sent directly to the S-RAMP repository using
+the S-RAMP API.  Note that artifacts will be added to the S-RAMP repository with an artifact
+type based on the maven type of the project.  This behavior can be overridden by adding a
+query parameter to the repository URL in the pom.xml.  For example:
+
+----
+<distributionManagement>
+  <repository>
+    <id>local-sramp-repo</id>
+    <name>S-RAMP Releases Repository</name>
+    <url>sramp://localhost:8080/s-ramp-server/?artifactType=SwitchYardApplication</url>
+  </repository>
+</distributionManagement>
+----
+
+The above example will cause the maven artifact to be uploaded with an S-RAMP artifact type 
+of "SwitchYardApplication".

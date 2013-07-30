@@ -268,3 +268,29 @@ Atom Feed (3 entries)
     2             XmlDocument beans.xml                                                        
     3             XmlDocument faces-config.xml                         
 ....
+
+
+Extending the S-RAMP CLI
+~~~~~~~~~~~~~~~~~~~~~~~~
+The S-RAMP CLI has a number of built-in commands that are ready to be used.  However, it is 
+also possible to extend the CLI with new custom commands.  This section describes how to do 
+it.
+
+New CLI commands are contributed by creating a class that implements the 'ShellCommandProvider'
+interface.  The provider will indicate a namespace for its commands along with a Map of 
+commands (command name -> command).  The provider and command implementations should be 
+packaged up into a JAR along with a file named:
+
+----
+META-INF/services/org.overlord.sramp.shell.api.ShellCommandProvider
+----
+
+The JAR must be made available to the S-RAMP CLI, either by putting it on the classpath,
+or else by putting it in the following directory:
+
+----
+~/.s-ramp/commands
+----
+
+For a working example of a custom S-RAMP CLI command, there is a demo in the S-RAMP 
+distribution called *s-ramp-demos-shell-command*.
