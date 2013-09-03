@@ -67,3 +67,40 @@ query parameter to the repository URL in the pom.xml.  For example:
 
 The above example will cause the maven artifact to be uploaded with an S-RAMP artifact type 
 of "SwitchYardApplication".
+
+Adding S-RAMP Artifacts as Dependencies
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Additionally (after enabling the wagon [see above]), artifacts from the S-RAMP repository can be used as dependencies in your maven project.
+
+First, the S-RAMP repository must be configured in the maven project as a maven repository.  This can be done with the following markup in the pom.xml.
+
+----
+<repositories>
+  <repository>
+    <id>local-sramp-repo</id>
+    <name>Local S-RAMP Repository</name>
+    <url>sramp://localhost:8080/s-ramp-server</url>
+    <layout>default</layout>
+  </repository>
+</repositories>
+----
+
+Once the repository is configured, an S-RAMP artifact can be referenced as a dependency in two ways.  First, if the artifact was added to S-RAMP using the maven integration to deploy it, then the artifact in S-RAMP will contain maven specific properties, allowing it to be referenced as a dependency using those maven specific properties.  In this case, simply add the dependency as you normally would in a maven project.  For example:
+
+----
+<dependency>
+  <groupId>org.overlord.sramp.wiki</groupId>
+  <artifactId>s-ramp-wiki-example</artifactId>
+  <version>1.0</version>
+</dependency>
+----
+
+However, even if an artifact was added to the S-RAMP repository in some other way (and therefore does not have any maven specific properties) it can be used as a dependency.  In this case, you can reference the dependency by using its S-RAMP artifact model, type, and UUID.  The model and type are used to make up a maven groupId, while the UUID becomes the maven artifactId.  The version information is not used (but still required in the pom.xml).  For example, if a JAR is added to the S-RAMP repository and you wish to use it as a dependency, your pom.xml might contain the following dependency.
+
+----
+<dependency>
+  <groupId>ext.JavaArchive</groupId>
+  <artifactId>8744-437487-4734525-382345-923424</artifactId>
+  <version>1.0</version>
+</dependency>
+----
