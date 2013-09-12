@@ -63,6 +63,79 @@ sramp.config.auditing.enabled
 sramp.config.auditing.enabled-derived
 ----
 
+
+Security (Authentication)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+The S-RAMP repository Atom API is protected using standard web application security
+and JAAS on the backend.  When deploying to an application server, security should
+be configured according to the specifics of the container.  Typically the API would
+be protected by a simple BASIC authentication scheme, but in some more advanced 
+configurations it would be appropriate to use OAuth or SAML Bearer Token authentication
+mechanisms.
+
+When deploying into JBoss, the S-RAMP distribution adds a JBoss security domain named
+"overlord-jaxrs".  This security domain is configured to accept either a username
+and password (standard BASIC authentication) or a SAML Assertion (bearer token auth).
+If invoking the Atom API directly, then typically BASIC authentication would be used.
+When invoking the Atom API from an application that has already authenticated the 
+user in some way, then it is appropriate to use SAML.  For example, the S-RAMP CLI
+application uses BASIC authentication when invoking the S-RAMP Atom API.  The S-RAMP
+Browser (a web application) requires the user be authenticated into it, and thus is
+able to use SAML rather than propagate user credentials.
+
+When using simple BASIC authentication, the security domain must be configured with a
+source of users and passwords.  By default this information can be configured by 
+modifying the following file:
+
+----
+jboss-eap-6.1/standalone/configuration/overlord-idp-users.properties
+----
+
+Alternative mechanisms can be used by making changes to the security domains configured
+in the JBoss configuration.  For example:
+
+----
+jboss-eap-6.1/standalone/configuration/standalone.sh
+----
+
+The relevant section looks something like this:
+
+----
+<security-domain name="overlord-jaxrs" cache-type="default">
+  <authentication>
+    <login-module code="org.overlord.commons.auth.jboss7.SAMLBearerTokenLoginModule" flag="sufficient">
+      <module-option name="allowedIssuers" value="/s-ramp-ui,/s-ramp-governance,/dtgov-ui,/gadget-web" />
+    </login-module>
+    <login-module code="UsersRoles" flag="sufficient">
+      <module-option name="usersProperties" value="${jboss.server.config.dir}/overlord-idp-users.properties" />
+      <module-option name="rolesProperties" value="${jboss.server.config.dir}/overlord-idp-roles.properties" />
+    </login-module>
+  </authentication>
+</security-domain>
+----
+
+For example, the UsersRoles login module could be replaced with a LDAP login module.
+
+
+Security (Authorization)
+^^^^^^^^^^^^^^^^^^^^^^^^
+When accessing the S-RAMP Atom API, the authenticated user must have certain roles.
+Because the implementation leverages ModeShape as its persistence store by default,
+the authenticated user must have the following JAAS role, which is required by 
+ModeShape:
+
+----
+admin.sramp
+----
+
+Additionally, the S-RAMP Atom API web application requires that the user has the
+following role:
+
+----
+overlorduser
+----
+
+
 Extending: Custom Deriver
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 As mentioned earlier in this guide.  part of the S-RAMP specification is the concept of 
