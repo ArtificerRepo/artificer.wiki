@@ -66,7 +66,14 @@ query parameter to the repository URL in the pom.xml.  For example:
 ----
 
 The above example will cause the maven artifact to be uploaded with an S-RAMP artifact type 
-of "SwitchYardApplication".
+of "SwitchYardApplication" whenever a maven deployment or release build is performed.
+
+For example, the following maven command could be run to deploy the maven artifact directly into s-ramp:
+
+----
+mvn clean deploy
+----
+
 
 Adding S-RAMP Artifacts as Dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
