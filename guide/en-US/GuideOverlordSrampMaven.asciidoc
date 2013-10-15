@@ -111,3 +111,29 @@ However, even if an artifact was added to the S-RAMP repository in some other wa
   <version>1.0</version>
 </dependency>
 ----
+
+A Note About Authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Whenever the S-RAMP Maven integration features are used, it is likely that you will need to provide valid authentication credentials.  There are two available mechanisms to provide these credentials.  First, you may provide the S-RAMP repository username and password in the http://maven.apache.org/settings.html[Maven settings.xml] file.  If no credentials are found there, then you will be prompted to enter them when they are needed during the build.
+
+An example of providing credentials in the settings.xml file:
+
+----
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                      http://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <servers>
+    <server>
+      <id>local-sramp-repo</id>
+      <username>admin</username>
+      <password>ADMIN_PASSWORD</password>
+    </server>
+    <server>
+      <id>local-sramp-repo-snapshots</id>
+      <username>admin</username>
+      <password>ADMIN_PASSWORD</password>
+    </server>
+  </servers>
+</settings>
+----
