@@ -1,6 +1,7 @@
 .Contents
 ****
 link:GuideGettingStarted[Getting Started] +
+link:GuideUserManagement[User Management] +
 link:GuideIntroduction[Introduction] +
 link:GuideSrampDataModels[S-RAMP Data Models] +
 link:GuideSrampQueryLanguage[S-RAMP Query Language] +

@@ -2,7 +2,7 @@ Getting Started
 ---------------
 
 Prerequisites
-~~~~~~~~~~~~
+~~~~~~~~~~~~~
 
 The S-RAMP application is written in Java. To get started make sure your system has the following:
 
