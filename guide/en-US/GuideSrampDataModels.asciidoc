@@ -1,4 +1,3 @@
-
 S-RAMP Data Models
 ------------------
 
@@ -167,4 +166,44 @@ domain:
 |WebXmlDocument         |ExtendedDocument      |displayName
 |ServletFilter          |ExtendedArtifactType  |displayName, filterClass
 |Servlet                |ExtendedArtifactType  |servletClass, loadOnStartup
+|=============================
+
+
+Teiid Data Models (Teiid)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The Teiid model adds Teiid-related artifact types, derived artifacts, and relationships. There are artifact types for the following Teiid resources: VDBs (`*.vdb`), models (`*.xml`), VDB manifests (usually named `vdb.xml`), and VDB configuration files (`ConfigurationInfo.def`). Teiid resources should be added to the repository using the corresponding artifact types listed in the following table:
+
+[width="75%",options="header"]
+|=============================
+|Artifact Type               |Parent Type                     |Properties
+|TeiidVdb                    |                                |
+|TeiidModel                  |ExtendedArtifactType            |description, maxSetSize, mmuuid, modelType, nameInSource, primaryMetamodelUri, producerName, producerVersion, visible
+|TeiidVdbConfigInfo          |ExtendedArtifactType            |
+|TeiidVdbManifest            |ExtendedArtifactType            |description, preview, UseConnectorMetadata, vdbVersion, <custom properties>
+|TeiidVdbDataPolicy          |<derived from TeiidVdbManifest> |anyAuthenticated, description, roleNames, tempTableCreatable
+|TeiidVdbEntry               |<derived from TeiidVdbManifest> |description, <custom properties>
+|TeiidVdbImportVdb           |<derived from TeiidVdbManifest> |importDataPolicies, vdbVersion
+|TeiidVdbPermission          |<derived from TeiidVdbManifest> |alterable, condition, creatable, deletable, executable, languagable, mask, readable, updatable
+|TeiidVdbSchema              |<derived from TeiidVdbManifest> |builtIn, checksum, description, indexName, metadata, metadataType, modelClass, modelUuid, pathInVdb, schemaType, visible, <custom properties>
+|TeiidVdbSource              |<derived from TeiidVdbManifest> |jndiName, translatorName
+|TeiidVdbTranslator          |<derived from TeiidVdbManifest> |description, translatorType, <custom properties>
+|TeiidVdbValidationError     |<derived from TeiidVdbManifest> |message, severity
+|=============================
+
+When a `TeiidVDB` or a `TeiidVdbManifest` artifact type is added to the repository, relationships between it and its derived artifacts are created. Note that the `TeiidVdbContains` relationship is the inverse of the `expandedFromDocument` relationship. Here is a list of the Teiid relationship types:
+
+[width="75%",options="header"]
+|=============================
+|Relationship Type               |Source Type              |Target Type               |Multiplicity
+|TeiidVdbContains                |TeiidVdbManifest         |TeiidVdbDataPolicy, TeiidVdbEntry, TeiidVdbSchema, TeiidVdbTranslator, TeiidVdbImportVdb                                                 |1 to many
+|TeiidVdbDataPolicyPermissions   |TeiidVdbDataPolicy       |TeiidVdbPermission        |1 to many
+|TeiidVdbPermissionDataPolicy    |TeiidVdbPermission       |TeiidVdbDataPolicy        |1 to 1
+|TeiidVdbSchemaSources           |TeiidVdbSchema           |TeiidVdbSource            |1 to 1
+|TeiidVdbSchemaValidationErrors  |TeiidVdbSchema           |TeiidVdbValidationError   |1 to many
+|TeiidVdbSourceSchemas           |TeiidVdbSource           |TeiidVdbSchema            |1 to many
+|TeiidVdbSourceTranslator        |TeiidVdbSource           |TeiidVdbTranslator        |1 to 1 
+|TeiidVdbTranslatorSources       |TeiidVdbTranslator       |TeiidVdbSource            |1 to many  
+|TeiidVdbValidationErrorSource   |TeiidVdbValidationError  |TeiidVdbSource            |1 to 1
+|expandedFromDocument            |TeiidVdbDataPolicy, TeiidVdbEntry, TeiidVdbSchema, TeiidVdbTranslator, TeiidVdbImportVdb  | TeiidVdbManifest |many to 1
 |=============================
