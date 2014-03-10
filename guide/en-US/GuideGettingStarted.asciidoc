@@ -69,7 +69,7 @@ should see the GUI dashboard and be able to navigate to either the Artifacts or 
 .Welcome screen of the s-ramp-ui.
 image::images/srampui.png[Screenshot of the s-ramp-ui]
 
-You can click on `Browse Artifacts` and see a list of files related to the S-RAMP default workflows.
+You can click on `Artifacts` and see a list of files related to the S-RAMP default workflows.
 
 Alternatively you can fire up the `s-ramp shell` in the `bin` directory of the distribution:
 ....

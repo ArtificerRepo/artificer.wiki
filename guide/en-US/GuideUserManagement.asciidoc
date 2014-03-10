@@ -61,6 +61,21 @@ yes/no? no
 ----
 
 
+JBoss Fuse 6.1
+^^^^^^^^^^^^^^
+When running S-RAMP in JBoss Fuse 6.1, the user credentials are stored in a plain text properties
+file in the `etc` directory.
+
+.etc/users.properties
+....
+#user=password,role1,role2
+admin=ADMIN_PASSWORD,overlorduser,admin.sramp
+...
+
+Simply add users to this file and restart Fuse.  Make sure you include the necessary roles of `overlorduser`
+and `admin.sramp` in any user you create.
+
+
 Tomcat 7
 ^^^^^^^^
 When running S-RAMP in Tomcat 7, the source of authentication is an XML configuration file located
