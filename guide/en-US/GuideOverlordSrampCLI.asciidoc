@@ -24,7 +24,10 @@ Connecting to S-RAMP server
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 To connect the shell to the server type `connect` and hit the tab key. It should auto-complete
 to say `s-ramp:connect http://localhost:8080/s-ramp-server` and when hitting the return key
-the cursor should go from red to green. Of course you will need to update the server and port information if your S-RAMP repository runs elsewhere.
+you will be prompted for user credentials.  If everything is successful, the cursor should go 
+from red to green.  Of course you will need to update the server and port information if your 
+S-RAMP repository runs elsewhere.
+
 
 Browsing the S-RAMP repository
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -173,8 +176,6 @@ s-ramp>
 
 Querying the S-RAMP Repository using XPath2 Syntax
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-TBD - reference to generic section on XPath2 query syntax
-
 S-RAMP supports an XPath2 Syntax for querying. For example to obtain all WSDL models in the repository use
 ....
 s-ramp> s-ramp:query /s-ramp/wsdl/WsdlDocument
@@ -268,6 +269,9 @@ Atom Feed (3 entries)
     2             XmlDocument beans.xml                                                        
     3             XmlDocument faces-config.xml                         
 ....
+
+For more information about querying the repository see the 'S-RAMP Query Language' section 
+of this guide.
 
 
 Extending the S-RAMP CLI
