@@ -15,60 +15,65 @@ Download, Installation and Configuration
 
 The `s-ramp-<version>.zip` (or tar.gz) archive can be downloaded from the http://www.jboss.org/overlord[http://www.jboss.org/overlord]
 website. Grab the latest, extract the archive and run:
+
 ....
 ant install
 ....
-The first thing this does is to download indexterm:[download] http://www.jboss.org/jbpm[jBPM], http://www.jboss.org/resteasy[RESTEasy] and 
-http://www.jboss.org/modeshape[ModeShape] from sourceforge. 
 
-NOTE: This download is slow and can take up to 15 minutes.
+The installer will ask you to choose a runtime platform.  Currently the following platforms are supported:
 
-The downloads will be stored in the jbpm5 directory, so future installs will be faster. In this same directory it will create a `jbpm-installer` directory with jBPM and a sub-directory containing the application server `jboss-as-7.1.1.Final`.
-The application server has ModeShape and RESTEasy indexterm:[install]ed as modules. Next run:
-....
-ant configure
-....
-This will add some S-RAMP specific services to jBPM.  It deploys the `s-ramp-server.war`, the `s-ramp-ui.war` and the `governance.war`.  Finally, it points jBPM to obtain its workflow data from the S-RAMP repository, rather than BRMS/Drools-Guvnor. At this point we want to populate the S-RAMP repository with some initial data.  For this the repository needs to be up and running.  Go ahead and start the JBoss application server by running:
-....
-ant start
-....
-If your system support the `tail` command, you can run:
-....
-ant tail
-....
-This will monitor the startup process. It should be ready as soon as you see the following in the application server console output:
-....
-[exec] 12:00:13,905 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-ui.war"
-[exec] 12:00:13,910 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-server.war"
-[exec] 12:00:13,915 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "s-ramp-governance.war"
-[exec] 12:00:13,918 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-human-task-war.war"
-[exec] 12:00:13,922 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console.war"
-[exec] 12:00:13,925 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-gwt-console-server.war"
-[exec] 12:00:13,928 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "jbpm-form-builder.war"
-[exec] 12:00:13,931 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "drools-guvnor.war"
-[exec] 12:00:13,933 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) JBAS018559: Deployed "designer.war"
-....
-TIP: S-RAMP can be configured to use a remote jBPM server, so to cut down on bootup time you can deploy the S-RAMP applications on a dedicated application server.
+* JBoss EAP 6.1
+* JBoss Fuse 6.1
+* Tomcat 7
 
-Now you can upload the indexterm:[bootstrap data] by running:
+Simply follow the installer instructions to install onto the platform of your choice.  We recommend installing
+into a clean version of which platform you choose, to minimize the risk of colliding with other projects.
+
+Note that you must have already downloaded and installed the platform on which you wish to run, with the 
+exception of Tomcat 7 (which the installer will download for you if you choose).
+
+Finally, please make sure the admin password you choose (the installer will prompt you for this) contains
+letters, numbers, and punctuation (and is at least 8 characters long).  The installer does not currently
+validate these password requirements, but violating them may cause difficulties when installing on certain 
+platforms.
+
 ....
-ant upload
+TIP: Read the installer output carefully - extra instructions are given for certain platforms.
 ....
-This completes the installation process.
+
+Once S-RAMP is installed on your preferred platform, you should be able to go ahead and start it up.  The
+instructions for starting the server depend on the chosen platform:
+
+.Tomcat 7
+....
+bin/startup.sh
+....
+
+.JBoss EAP 6.1
+....
+bin/standalone.sh
+....
+
+.JBoss Fuse 6.1
+....
+bin/fuse
+....
 
 Check your Installation
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 To make sure your installation works you can fire up the http://localhost:8080/s-ramp-ui[s-ramp-ui]. You
-should see the GUI as shown in <<figure-gs-screenshot-of-the-s-ramp-ui>>:
+should see the GUI dashboard and be able to navigate to either the Artifacts or Ontologies management pages:
 
 [[figure-gs-screenshot-of-the-s-ramp-ui]]
 .Welcome screen of the s-ramp-ui.
 image::images/srampui.png[Screenshot of the s-ramp-ui]
 
-You can click on `Browse Artifacts` and see a list of files related to the S-RAMP default workflows. Alternatively you can fire up the `s-ramp shell` in the `bin` directory of the distribution:
+You can click on `Browse Artifacts` and see a list of files related to the S-RAMP default workflows.
+
+Alternatively you can fire up the `s-ramp shell` in the `bin` directory of the distribution:
 ....
-./s-ramp.sh
+./bin/s-ramp.sh
 **********************************************************************
            _____       ______  ___ ___  ________  
           /  ___|      | ___ \/ _ \|  \/  | ___ \ 
@@ -82,24 +87,19 @@ You can click on `Browse Artifacts` and see a list of files related to the S-RAM
 **********************************************************************
 s-ramp>
 ....
+
 To connect the shell to the server type `connect` and hit the tab key. It should auto-complete
 to say `s-ramp:connect http://localhost:8080/s-ramp-server` and when hitting the return key
-the cursor should go from red to green. To browse the artifacts in the repository run the following query:
+you should be prompted for user credentials.  Use 'admin' and whatever password you entered
+during installation.  If this succeeds, the shell cursor/prompt will go from red to green. To 
+browse the artifacts in the repository (there will likely not be any) run the following query:
+
 ....
-s-ramp> s-ramp:query /s-ramp
+s-ramp> s-ramp:query "/s-ramp"
 Querying the S-RAMP repository:
 	/s-ramp
-Atom Feed (9 entries)
+Atom Feed (0 entries)
   Idx                    Type Name
   ---                    ---- ----
-    1           ImageDocument user-properties.png
-    2                Document overlord.demo.CheckDeployment-taskform.flt
-    3         BrmsPkgDocument SRAMPPackage.pkg
-    4           ImageDocument overlord.demo.SimpleReleaseProcess-image.png
-    5           ImageDocument run-build-install.png
-    6                Document overlord.demo.SimpleReleaseProcess-taskform.flt
-    7           ImageDocument audio-input-microphone-3.png
-    8            BpmnDocument overlord.demo.SimpleReleaseProcess.bpmn 
-    9            TextDocument HttpClientWorkDefinitions.wid
 ....
 In later chapters will go into more detail, but if this all worked you can be sure that your installation is in good working order.
