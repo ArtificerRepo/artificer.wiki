@@ -25,7 +25,7 @@ TIP: if the ModeShape repository name is changed, the above 'admin.sramp' role w
 Adding a User
 ~~~~~~~~~~~~~
 
-JBoss EAP 6.1
+JBoss EAP 6
 ^^^^^^^^^^^^^
 By default S-RAMP uses the standard EAP Application Realm configuration as its authentication source.
 This means that adding users is a simple matter of using the existing EAP *add-user* script.  If 
@@ -34,9 +34,9 @@ script.  Both of these scripts can be found in EAP's 'bin' directory.
 
 Here is an example of how to add an S-RAMP user using the *add-user.sh* script:
 ----
-[user@host jboss-eap-6.1]$ pwd
-/home/user/FSW6/jboss-eap-6.1
-[user@host jboss-eap-6.1]$ ./bin/add-user.sh
+[user@host jboss-eap-6.x]$ pwd
+/home/user/FSW6/jboss-eap-6.x
+[user@host jboss-eap-6.x]$ ./bin/add-user.sh
 
 What type of user do you wish to add?
  a) Management User (mgmt-users.properties)
@@ -51,10 +51,10 @@ Re-enter Password : P4SSW0RD!
 What roles do you want this user to belong to? (Please enter a comma separated list, or leave blank for none)[  ]: overlorduser,admin.sramp
 About to add user 'fitzuser' for realm 'ApplicationRealm'
 Is this correct yes/no? yes
-Added user 'fitzuser' to file '/home/user/FSW6/jboss-eap-6.1/standalone/configuration/application-users.properties'
-Added user 'fitzuser' to file '/home/user/FSW6/jboss-eap-6.1/domain/configuration/application-users.properties'
-Added user 'fitzuser' with roles overlorduser,admin.sramp to file '/home/user/FSW6/jboss-eap-6.1/standalone/configuration/application-roles.properties'
-Added user 'fitzuser' with roles overlorduser,admin.sramp to file '/home/user/FSW6/jboss-eap-6.1/domain/configuration/application-roles.properties'
+Added user 'fitzuser' to file '/home/user/FSW6/jboss-eap-6.x/standalone/configuration/application-users.properties'
+Added user 'fitzuser' to file '/home/user/FSW6/jboss-eap-6.x/domain/configuration/application-users.properties'
+Added user 'fitzuser' with roles overlorduser,admin.sramp to file '/home/user/FSW6/jboss-eap-6.x/standalone/configuration/application-roles.properties'
+Added user 'fitzuser' with roles overlorduser,admin.sramp to file '/home/user/FSW6/jboss-eap-6.x/domain/configuration/application-roles.properties'
 Is this new user going to be used for one AS process to connect to another AS process?
 e.g. for a slave host controller connecting to the master or for a Remoting connection for server to server EJB calls.
 yes/no? no
