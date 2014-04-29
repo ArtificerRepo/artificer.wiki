@@ -42,7 +42,7 @@ Security (Authentication)
 The S-RAMP Browser is protected using standard web application security mechanisms
 configured in the web.xml.
 
-When deployed to JBoss EAP 6.1, the UI uses SAML based single-sign-on (SSO) as the
+When deployed to JBoss EAP 6, the UI uses SAML based single-sign-on (SSO) as the
 actual authentication mechanism.  The SSO is provided via an Overlord SAML IDP
 web appliation (which is shared across all Overlord UI projects).
 
