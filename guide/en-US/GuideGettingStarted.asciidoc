@@ -22,7 +22,7 @@ ant install
 
 The installer will ask you to choose a runtime platform.  Currently the following platforms are supported:
 
-* JBoss EAP 6.1
+* JBoss EAP 6
 * JBoss Fuse 6.1
 * Tomcat 7
 
@@ -49,7 +49,7 @@ instructions for starting the server depend on the chosen platform:
 bin/startup.sh
 ....
 
-.JBoss EAP 6.1
+.JBoss EAP 6
 ....
 bin/standalone.sh
 ....
