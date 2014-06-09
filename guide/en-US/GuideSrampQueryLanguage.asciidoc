@@ -31,6 +31,7 @@ provide the following table of examples of a range of queries:
 |/s-ramp                                                                |All artifacts.
 |/s-ramp/core                                                           |All Core Model artifacts.
 |/s-ramp/xsd/XsdDocument                                                |All XsdDocument artifacts.
+|/s-ramp/xsd/XsdDocument[@my-prop]                                      |All XsdDocument artifacts that have the custom property 'my-prop' defined (with any value).
 |/s-ramp/xsd/XsdDocument[@name=\'core.xsd']                              |XsdDocument artifacts named 'core.xsd'.
 |/s-ramp/xsd/XsdDocument[@name=\'core.xsd' and @version=\'1.0']           |XsdDocument artifacts named 'core.xsd' and versioned as '1.0'.
 |/s-ramp/soa[@myCustomProperty=\'foo']                                   |SOA artifacts with a custom property named 'myCustomProperty' that has value 'foo'.
