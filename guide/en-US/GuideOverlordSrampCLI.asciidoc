@@ -298,3 +298,54 @@ or else by putting it in the following directory:
 
 For a working example of a custom S-RAMP CLI command, there is a demo in the S-RAMP 
 distribution called *s-ramp-demos-shell-command*.
+
+Running Commands in Batch
+~~~~~~~~~~~~~~~~~~~~~~~~~
+An interesting thing you can do with the S-RAMP CLI is to use it as a batch processor.
+To do this, simply create a text file with all of the commands you wish to run in a
+batch (one per line) and then ask the S-RAMP CLI to execute the batch.  For example,
+a batch of commands may look like this:
+
+----
+# Connect to S-RAMP
+connect http://localhost:8080/s-ramp-server admin admin123!
+
+# Upload an ontology
+ontology:upload /path/to/data/my-ontology.owl
+
+# Add some artifact content
+upload /path/to/artifact-content.ext
+property set property-foo Bar
+updateMetaData
+----
+
+To execute the batch, simply do:
+
+----
+sramp.sh -f /path/to/cli-commands.txt
+----
+
+Batch File Property Interpolation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Note that it is possible to use Ant style property replacements within your
+S-RAMP CLI batch file.  The CLI will look for property values as System 
+Properties, or by passing in the path to a Java Properties file to the CLI
+via a "-propertiesFile" option.
+
+We support simply property replacement as well as property replacement with
+defaults.  For example:
+
+----
+# Connect to S-RAMP
+connect ${sramp.endpoint:http://localhost:8080/s-ramp-server} ${sramp.username:admin} ${sramp.password:admin123!}
+upload ${resource.path}
+----
+
+The above batch file allows whoever is using it (via the S-RAMP CLI) to set 
+the following properties either via System Properties or via a passed-in 
+properties file:
+
+* resource.path - (required)
+* sramp.endpoint - (optional, defaults to http://localhost:8080/s-ramp-server)
+* sramp.username - (optional, defaults to admin)
+* sramp.password - (optional, defaults to admin123!)
