@@ -169,8 +169,8 @@ domain:
 |=============================
 
 
-Java Data Model (Teiid)
-~~~~~~~~~~~~~~~~~~~~~~~
+Java Data Model
+~~~~~~~~~~~~~~~
 
 The S-RAMP server adds a custom (ext) model for dealing with Java artifacts.  The following
 table lists the Java artifact types that are supported out of the box.  These artifacts can
