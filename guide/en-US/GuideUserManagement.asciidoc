@@ -98,3 +98,14 @@ file look like this:
   <user username="fitzuser" password="P4SSW0RD!" roles="tomcat,overlorduser,admin.sramp"/>
 </tomcat-users>
 ----
+
+
+Jetty 8
+^^^^^^^
+When running in Jetty 8, the users are configured in the $JETTY_HOME/etc/realm.properties
+file.  The format is the same as the above Fuse 6 documentation:
+
+----
+username=password123!,overlorduser,admin.sramp
+----
+

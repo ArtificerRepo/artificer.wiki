@@ -84,18 +84,18 @@ Browser (a web application) requires the user be authenticated into it, and thus
 able to use SAML rather than propagate user credentials.
 
 When using simple BASIC authentication, the security domain must be configured with a
-source of users and passwords.  By default this information can be configured by 
-modifying the following file:
+source of users and passwords.  For example, in JBoss EAP this information can be 
+configured by modifying the following files:
 
 ----
-jboss-eap-6.x/standalone/configuration/overlord-idp-users.properties
+jboss-eap-6.x/standalone/configuration/application-users.properties
 ----
 
 Alternative mechanisms can be used by making changes to the security domains configured
 in the JBoss configuration.  For example:
 
 ----
-jboss-eap-6.x/standalone/configuration/standalone.sh
+jboss-eap-6.x/standalone/configuration/standalone.xml
 ----
 
 The relevant section looks something like this:
@@ -103,18 +103,15 @@ The relevant section looks something like this:
 ----
 <security-domain name="overlord-jaxrs" cache-type="default">
   <authentication>
-    <login-module code="org.overlord.commons.auth.jboss7.SAMLBearerTokenLoginModule" flag="sufficient">
-      <module-option name="allowedIssuers" value="/s-ramp-ui,/s-ramp-governance,/dtgov-ui,/gadget-web" />
-    </login-module>
-    <login-module code="UsersRoles" flag="sufficient">
-      <module-option name="usersProperties" value="${jboss.server.config.dir}/overlord-idp-users.properties" />
-      <module-option name="rolesProperties" value="${jboss.server.config.dir}/overlord-idp-roles.properties" />
+    <login-module code="RealmDirect" flag="required">
+      <module-option name="password-stacking" value="useFirstPass"/>
     </login-module>
   </authentication>
 </security-domain>
 ----
 
-For example, the UsersRoles login module could be replaced with a LDAP login module.
+For example, the RealmDirect (which passes through the authentication to the Application
+Realm) login module could be replaced with a LDAP login module.
 
 
 Security (Authorization)
