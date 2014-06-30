@@ -4,9 +4,10 @@ Overlord S-RAMP Maven Integration
 Overview
 ~~~~~~~~
 A key feature of the Overlord S-RAMP project is the integration between Maven and S-RAMP.  Currently
-there are two mechanisms provided to integrate with Maven.  The first mechanism is a custom S-RAMP
+there are several mechanisms provided to integrate with Maven.  The first mechanism is a custom S-RAMP
 Maven Wagon that adds support for the S-RAMP Atom based REST API protocol.  The second mechanism is
-an HTTP servlet which acts as a facade in front of the S-RAMP repository.
+an HTTP servlet which acts as a facade in front of the S-RAMP repository.  Finally, there is a "maven"
+namespace in the S-RAMP Shell (CLI) providing integration between the CLI and Maven.
 
 The S-RAMP Maven Wagon can be used to upload deployable artifacts directly from Maven into a 
 compliant S-RAMP repository.  It allows a number of options including specifying the Artifact Type
@@ -217,3 +218,20 @@ An example of providing credentials in the settings.xml file:
   </servers>
 </settings>
 ----
+
+
+Maven Integration in the CLI
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+_Note_:  For more general information about the S-RAMP Shell please see the S-RAMP CLI chapter 
+in this guide.
+
+Another available mechanism for integrating with maven is the S-RAMP CLI's "maven" command 
+namespace.  For help on the maven commands in the CLI, run the S-RAMP shell (sramp.sh) and 
+type the following from the resulting prompt:
+
+----
+help maven
+----
+
+Using the maven CLI commands is often a good choice if you wish to incorporate maven related
+S-RAMP operations into a script of some kind.

@@ -39,82 +39,101 @@ system property (e.g. JAVA_OPTS) with the following name:
 
 Security (Authentication)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
-The S-RAMP Browser is protected using standard web application security mechanisms
+The S-RAMP Browser is protected using web application security mechanisms
 configured in the web.xml.
 
-When deployed to JBoss EAP 6, the UI uses SAML based single-sign-on (SSO) as the
-actual authentication mechanism.  The SSO is provided via an Overlord SAML IDP
-web appliation (which is shared across all Overlord UI projects).
+By default, the UI uses SAML based single-sign-on (SSO) as the actual authentication 
+mechanism.  The SSO is provided via an Overlord SAML IDP web appliation (which is 
+shared across all Overlord UI projects).
+
+The Overlord SAML IDP is a simple web application that leverages the web app
+container's FORM authentication support and then implements the SAML SSO Web
+Browser protocol.  This allows other web applications (called Service Providers)
+to leverage the IDP as a source of authentication.
 
 Overlord SSO is enabled in the S-RAMP Browser UI web application by configuring
-the web app to use a JBoss security domain named "overlord-sp" (i.e. an Overlord
-Service Provider).  This security domain is configured in the JBoss standalone.xml
-config file like this:
+a SAML SP servlet filter to protect the UI's html host page.  This filter
+implements the Service Provider side of the SAML SSO protocol and is configured
+in the web.xml like so:
 
 ----
-<security-domain name="overlord-sp" cache-type="default">
-  <authentication>
-    <login-module code="org.picketlink.identity.federation.bindings.jboss.auth.SAML2LoginModule"
-                  flag="required" />
-  </authentication>
-</security-domain>
+  <filter>
+    <filter-name>AuthenticationFilter</filter-name>
+    <filter-class>org.picketlink.identity.federation.web.filters.SPFilter</filter-class>
+    <init-param>
+      <param-name>ROLES</param-name>
+      <param-value>overlorduser</param-value>
+    </init-param>
+  </filter>
+  <filter-mapping>
+    <filter-name>AuthenticationFilter</filter-name>
+    <url-pattern>/</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>AuthenticationFilter</filter-name>
+    <url-pattern>/index.html</url-pattern>
+  </filter-mapping>
 ----
 
-As you can see, the security domain is configured to use SAML2.  Additionally, the 
-S-RAMP Browser UI web application includes a file called 'jboss-web.xml' which 
-includes the following markup:
+This protects the UI's host page (index.html) and requires that any user logging
+in must have the 'overlorduser' role.
 
-----
-  <valve>
-    <class-name>org.picketlink.identity.federation.bindings.tomcat.sp.ServiceProviderAuthenticator</class-name>
-  </valve>
-----
-
-These two classes work together with the IDP web application to provide web based 
+This SPFilter class works together with the IDP web application to provide web based 
 single-sign-on.  This functionality is provided by the PicketLink project, which
 also requires one final bit of configuration via a 'picketlink.xml' file also
-included in the WEB-INF folder of the web appliation:
+included in the WEB-INF folder of the Service Provider web application:
 
 ----
 <PicketLink xmlns="urn:picketlink:identity-federation:config:2.1">
   <PicketLinkSP xmlns="urn:picketlink:identity-federation:config:2.1" ServerEnvironment="tomcat"
     BindingType="REDIRECT" RelayState="someURL">
     <IdentityURL>${overlord-idp.url::/overlord-idp/}</IdentityURL>
-    <ServiceURL>${s-ramp-ui.url::/s-ramp-ui/}</ServiceURL>
+    <ServiceURL>${dtgov-ui.url::/dtgov-ui/}</ServiceURL>
   </PicketLinkSP>
   <Handlers xmlns="urn:picketlink:identity-federation:handler:config:2.1">
     <Handler class="org.picketlink.identity.federation.web.handlers.saml2.SAML2LogOutHandler" />
     <Handler class="org.picketlink.identity.federation.web.handlers.saml2.SAML2AuthenticationHandler" />
-    <Handler class="org.picketlink.identity.federation.web.handlers.saml2.RolesGenerationHandler" />
+    <Handler class="org.overlord.commons.auth.handlers.RoleCachingHandler" />
   </Handlers>
 </PicketLink>
 ----
 
 All of the above configuration enables SAML based SSO for the Browser web app.
-It's worth pointing out that the IDP web app is configured to use a JBoss 
-security domain called "overlord-idp".  Its configuration looks something like:
+It's worth pointing out that the IDP web app is configured to use the application
+container's local mechanism for authentication and authorization.  So you should
+look up the details of this for whatever platform you are running.
+
+When running in JBoss EAP, the Overlord IDP is configured to use the following
+security domain (configured in standalone.xml):
 
 ----
 <security-domain name="overlord-idp" cache-type="default">
   <authentication>
-    <login-module code="UsersRoles" flag="required">
-      <module-option name="usersProperties" value="${jboss.server.config.dir}/overlord-idp-users.properties" />
-      <module-option name="rolesProperties" value="${jboss.server.config.dir}/overlord-idp-roles.properties" />
+    <login-module code="RealmDirect" flag="required">
+      <module-option name="password-stacking" value="useFirstPass"/>
     </login-module>
   </authentication>
 </security-domain>
 ----
 
-The default login module is a simple file based configuration.  As a result, you
-can manage users by modifying the following two files:
+This security domain passes through authentication to the JBoss Application
+security realm.  By default, the Application Realm is configured like this:
 
 ----
-${jboss.server.config.dir}/overlord-idp-users.properties
-${jboss.server.config.dir}/overlord-idp-roles.properties
+<security-realm name="ApplicationRealm">
+    <authentication>
+        <local default-user="$local" allowed-users="*" skip-group-loading="true"/>
+        <properties path="application-users.properties" relative-to="jboss.server.config.dir"/>
+    </authentication>
+    <authorization>
+        <properties path="application-roles.properties" relative-to="jboss.server.config.dir"/>
+    </authorization>
+</security-realm>
 ----
 
-Note that the configuration files are the same ones used by the S-RAMP repository
-security configuration.
+This uses simple property files to configure the users and groups.  It is recommended
+for most production systems to replace this with some other approach, such as an LDAP
+configuration.
 
 
 Security (Authorization)
