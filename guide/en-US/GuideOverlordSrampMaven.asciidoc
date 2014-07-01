@@ -3,7 +3,7 @@ Overlord S-RAMP Maven Integration
 
 Overview
 ~~~~~~~~
-A key feature of the Overlord S-RAMP project is the integration between Maven and S-RAMP.  Currently
+A key feature of the Overlord S-RAMP project is its integration with Maven.  Currently
 there are several mechanisms provided to integrate with Maven.  The first mechanism is a custom S-RAMP
 Maven Wagon that adds support for the S-RAMP Atom based REST API protocol.  The second mechanism is
 an HTTP servlet which acts as a facade in front of the S-RAMP repository.  Finally, there is a "maven"
