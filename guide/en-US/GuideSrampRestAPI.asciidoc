@@ -98,13 +98,13 @@ GET /s-ramp
 The following parameters are supported (all parameters except the 'query' param have
 reasonable defaults):
 
-*'query': The S-RAMP query.
-*'startPage': The page to start from.
-*'startIndex': The index number to start from.
-*'count': The number of artifacts to return.
-*'orderBy': The sort order to use when creating the feed.
-*'ascending': The sort direction to use when creating the feed.
-*'propertyName': Additional custom property to return for each artifact in the feed.  This property can be included multiple times.
+* 'query': The S-RAMP query.
+* 'startPage': The page to start from.
+* 'startIndex': The index number to start from.
+* 'count': The number of artifacts to return.
+* 'orderBy': The sort order to use when creating the feed.
+* 'ascending': The sort direction to use when creating the feed.
+* 'propertyName': Additional custom property to return for each artifact in the feed.  This property can be included multiple times.
 
 
 Feeds
@@ -120,12 +120,12 @@ GET /s-ramp/{model}/{type}
 
 The following parameters are supported (all parameters have reasonable defaults):
 
-*'startPage': The page to start from.
-*'startIndex': The index number to start from.
-*'count': The number of artifacts to return.
-*'orderBy': The sort order to use when creating the feed.
-*'ascending': The sort direction to use when creating the feed.
-*'propertyName': Additional custom property to return for each artifact in the feed.  This property can be included multiple times.
+* 'startPage': The page to start from.
+* 'startIndex': The index number to start from.
+* 'count': The number of artifacts to return.
+* 'orderBy': The sort order to use when creating the feed.
+* 'ascending': The sort direction to use when creating the feed.
+* 'propertyName': Additional custom property to return for each artifact in the feed.  This property can be included multiple times.
 
 
 Getting Full Artifact
