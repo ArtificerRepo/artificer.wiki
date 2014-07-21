@@ -351,7 +351,7 @@ properties file:
 * sramp.password - (optional, defaults to admin123!)
 
 Log-to-File
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~
 Rather than creating batch files by hand, the S-RAMP CLI includes a "log-to-file" option.  All commands executed during the CLI session will be logged to a file, directly usable as a batch file in the future.
 
 ----
