@@ -36,9 +36,7 @@ exception of Tomcat 7 and Jetty 8 (which the installer will download for you if 
 Finally, please make sure the admin password you choose (the installer will prompt you for this) contains
 letters, numbers, and punctuation (and is at least 8 characters long).
 
-....
 TIP: Read the installer output carefully - extra instructions are given for certain platforms.
-....
 
 Once S-RAMP is installed on your preferred platform, you should be able to go ahead and start it up.  The
 instructions for starting the server depend on the chosen platform:
