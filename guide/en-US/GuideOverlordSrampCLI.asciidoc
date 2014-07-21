@@ -349,3 +349,11 @@ properties file:
 * sramp.endpoint - (optional, defaults to http://localhost:8080/s-ramp-server)
 * sramp.username - (optional, defaults to admin)
 * sramp.password - (optional, defaults to admin123!)
+
+Log-to-File
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Rather than creating batch files by hand, the S-RAMP CLI includes a "log-to-file" option.  All commands executed during the CLI session will be logged to a file, directly usable as a batch file in the future.
+
+----
+sramp.sh -l /path/to/cli-commands.txt
+----
