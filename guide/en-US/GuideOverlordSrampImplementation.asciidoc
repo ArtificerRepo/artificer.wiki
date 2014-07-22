@@ -64,6 +64,25 @@ sramp.config.auditing.enabled-derived
 ----
 
 
+Configuring (EAP)
+^^^^^^^^^^^^^^^^^
+When running in JBoss EAP this same configuration information is instead stored in the 
+*JBOSS/standalone/configuration/standalone.xml* file under the 
+*urn:jboss:domain:overlord-configuration:1.0* subsystem. For example:
+
+----
+    <subsystem xmlns="urn:jboss:domain:overlord-configuration:1.0">
+      <configurations>
+        <configuration name="sramp">
+          <properties>
+            <property name="sramp.config.auditing.enabled" value="true" />
+            <property name="sramp.config.auditing.enabled-derived" value="true" />
+          </properties>
+        </configuration>
+      </configurations>
+    </subsystem>
+----
+
 Security (Authentication)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 The S-RAMP repository Atom API is protected using standard web application security

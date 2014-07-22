@@ -13,6 +13,7 @@ The browser is a web based application built using GWT and Errai, and is compati
 with all modern web browsers.  Additionally, it is capable of scaling the interface
 down to a size that is useful on a smart phone.
 
+
 Configuration
 ~~~~~~~~~~~~~
 The UI can be configured via an external properties file named *sramp-ui.properties*
@@ -35,6 +36,33 @@ Alternatively, a configuration file location can be provided by setting a Java
 system property (e.g. JAVA_OPTS) with the following name:
 
 *sramp-ui.config.file.name*
+
+
+Configuration (EAP)
+~~~~~~~~~~~~~~~~~~~
+When running in JBoss EAP this same configuration information is instead stored in the 
+*JBOSS/standalone/configuration/standalone.xml* file under the 
+*urn:jboss:domain:overlord-configuration:1.0* subsystem. For example:
+
+----
+    <subsystem xmlns="urn:jboss:domain:overlord-configuration:1.0">
+      <configurations>
+        <configuration name="sramp-ui">
+          <properties>
+            <property name="s-ramp-ui.atom-api.endpoint" value="${overlord.baseUrl}/s-ramp-server" />
+            <property name="s-ramp-ui.atom-api.authentication.provider" value="org.overlord.sramp.ui.server.api.SAMLBearerTokenAuthenticationProvider" />
+            <property name="s-ramp-ui.atom-api.authentication.saml.issuer" value="/s-ramp-ui" />
+            <property name="s-ramp-ui.atom-api.authentication.saml.service" value="/s-ramp-server" />
+            <property name="s-ramp-ui.atom-api.authentication.saml.sign-assertions" value="true" />
+            <property name="s-ramp-ui.atom-api.authentication.saml.keystore" value="${overlord.auth.saml-keystore}" />
+            <property name="s-ramp-ui.atom-api.authentication.saml.keystore-password" value="${overlord.auth.saml-keystore-password}" />
+            <property name="s-ramp-ui.atom-api.authentication.saml.key-alias" value="${overlord.auth.saml-key-alias}" />
+            <property name="s-ramp-ui.atom-api.authentication.saml.key-password" value="${overlord.auth.saml-key-alias-password}" />
+          </properties>
+        </configuration>
+      </configurations>
+    </subsystem>
+----
 
 
 Security (Authentication)
