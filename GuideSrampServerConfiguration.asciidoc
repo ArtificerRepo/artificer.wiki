@@ -11,7 +11,8 @@ By default, S-RAMP uses a simple file-based H2 datasource.  However, any existin
 JBoss EAP 6.x
 ^^^^^^^^^^^^^
 
-Standalone modes: JBOSS_HOME/standalone/configuration/standalone*.xml
+* Standalone modes: JBOSS_HOME/standalone/configuration/standalone*.xml
+* Domain mode: JBOSS_HOME/domain/configuration/domain.xml (note that the cache-container will need updated for ALL profiles)
 ----
       <cache-container name="modeshape">
         <local-cache name="sramp">
@@ -27,3 +28,5 @@ Standalone modes: JBOSS_HOME/standalone/configuration/standalone*.xml
         </local-cache>
       </cache-container>
 ----
+
+Domain mode: JBOSS_HOME/domain/configuration/domain.xml
