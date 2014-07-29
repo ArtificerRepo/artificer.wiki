@@ -14,6 +14,7 @@ JBoss EAP 6.x
 * Standalone modes: JBOSS_HOME/standalone/configuration/standalone*.xml
 * Domain mode: JBOSS_HOME/domain/configuration/domain.xml (note that the cache-container will need updated for ALL profiles)
 ----
+      ...
       <cache-container name="modeshape">
         <local-cache name="sramp">
           <locking isolation="NONE"/>
@@ -27,6 +28,41 @@ JBoss EAP 6.x
           </string-keyed-jdbc-store>
         </local-cache>
       </cache-container>
+      ...
 ----
 
-Domain mode: JBOSS_HOME/domain/configuration/domain.xml
+Apache Tomcat 7
+^^^^^^^^^^^^^^^
+
+TOMCAT_HOME/conf/sramp-modeshape.json:
+----
+    ...
+    },"storage": {
+        "cacheName": "sramp",
+        "cacheConfiguration" : "infinispan-configuration-webapp.xml",
+        "binaryStorage": {
+            "type"  : "database",
+            "dataSourceJndiName" : "[DATASOURCE JNDI NAME]",
+            "minimumBinarySizeInBytes" : "${application.min.binary.size:4096}"
+        }
+    },
+    ...
+----
+
+JBoss Fuse 6.1
+^^^^^^^^^^^^^^^
+
+FUSE_HOME/etc/sramp-modeshape.json:
+----
+    ...
+    },"storage": {
+        "cacheName": "sramp",
+        "cacheConfiguration" : "infinispan-configuration-webapp.xml",
+        "binaryStorage": {
+            "type"  : "database",
+            "dataSourceJndiName" : "osgi:service/javax.sql.DataSource/(osgi.jndi.service.name=[DATASOURCE JNDI NAME])",
+            "minimumBinarySizeInBytes" : "${application.min.binary.size:4096}"
+        }
+    },
+    ...
+----
