@@ -1,1 +1,15 @@
-Coming soon.
+Overlord S-RAMP Server Configuration
+------------------------------------
+
+Out-of-the-box, Overlord S-RAMP provides a useful, default server configuration.  However, if you'd like to mold it into an existing setup, here are a few areas that can be modified.
+
+Datasource
+~~~~~~~~~~
+
+By default, S-RAMP uses a simple file-based H2 datasource.  However, any existing datasource can be used.  Swap-out the datasource's JNDI name in the following locations, based on your platform:
+
+JBoss EAP 6.x
+^^^^^^^^^^^^^
+
+For standalone modes:
+
