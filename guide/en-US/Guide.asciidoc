@@ -28,6 +28,8 @@ include::GuideOverlordSrampMaven.asciidoc[]
 
 include::GuideSrampSamples.asciidoc[]
 
+include::GuideSrampServerConfiguration.asciidoc[]
+
 :numbered!:
 
 [bibliography]
