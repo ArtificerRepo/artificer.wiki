@@ -9,7 +9,7 @@ Datasource
 By default, S-RAMP uses a simple file-based H2 datasource.  However, any existing datasource can be used.  Swap-out the datasource's JNDI name in the following locations, based on your platform:
 
 JBoss EAP 6
-^^^^^^^^^^^^^
+^^^^^^^^^^^
 
 * Standalone modes: JBOSS_HOME/standalone/configuration/standalone*.xml
 * Domain mode: JBOSS_HOME/domain/configuration/domain.xml (note that the cache-container will need updated for ALL profiles)
@@ -32,7 +32,7 @@ JBoss EAP 6
 ----
 
 Tomcat 7
-^^^^^^^^^^^^^^^
+^^^^^^^^
 
 TOMCAT_HOME/conf/sramp-modeshape.json:
 ----
@@ -50,7 +50,7 @@ TOMCAT_HOME/conf/sramp-modeshape.json:
 ----
 
 Jetty 8
-^^^^^^^^^^^^^^^
+^^^^^^^
 
 JETTY_HOME/etc/sramp-modeshape.json:
 ----
@@ -68,7 +68,7 @@ JETTY_HOME/etc/sramp-modeshape.json:
 ----
 
 JBoss Fuse 6.1
-^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^
 
 * Standalone mode: FUSE_HOME/etc/sramp-modeshape.json
 * Fuse Fabric: FUSE_HOME/fabric/import/fabric/configs/versions/1.0/profiles/overlord/sramp.profile/sramp-modeshape.json
