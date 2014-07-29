@@ -85,3 +85,9 @@ JBoss Fuse 6.1
     },
     ...
 ----
+
+WARNINGS
+~~~~~~~~
+
+* Between runs, the ModeShape repository name cannot be changed.  The name is used on multiple paths used for binary storage, search indexes, etc.  Attempting to do so, without changing all necessary paths, will result in ModeShape failures during startup.
+* Similarly, between runs, the Infinispan "local-cache" name (and accompanying "cacheName" in the ModeShape config) cannot be changed.  ModeShape includes a hash of the cache name within its node IDs, so changing the name is guaranteed to break your repository.
